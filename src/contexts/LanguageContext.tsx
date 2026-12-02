@@ -69,6 +69,8 @@ const translations = {
     'pricing.pro.feature4': 'Free Updates Forever',
     'pricing.pro.feature5': 'Advanced Customization',
     'pricing.pro.cta': 'Get Lifetime Access',
+    'pricing.checkout.errorTitle': 'Could not start checkout',
+    'pricing.checkout.errorDesc': 'Please check the domain and try again. If the problem persists, contact us.',
 
     // FAQ
     'faq.title': 'Frequently Asked Questions',
@@ -177,6 +179,8 @@ const translations = {
     'pricing.pro.feature4': 'Atualizações Gratuitas',
     'pricing.pro.feature5': 'Customização Avançada',
     'pricing.pro.cta': 'Comprar Acesso Vitalício',
+    'pricing.checkout.errorTitle': 'Não foi possível iniciar o pagamento',
+    'pricing.checkout.errorDesc': 'Confira o domínio e tente novamente. Se o problema continuar, fale conosco.',
 
     // FAQ
     'faq.title': 'Perguntas Frequentes',
