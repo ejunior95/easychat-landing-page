@@ -18,12 +18,14 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 import FormAI from "./FormAi";
 
 
 export const Pricing = () => {
   const { t, language } = useLanguage();
+  const { toast } = useToast();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [domain, setDomain] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -52,12 +54,18 @@ export const Pricing = () => {
         })
       });
 
-      const data = await response.json();
-      if (data.url) {
-        window.location.href = data.url;
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.url) {
+        throw new Error(`checkout failed: HTTP ${response.status}`);
       }
+      window.location.href = data.url;
     } catch (error) {
       console.error("Erro ao iniciar checkout", error);
+      toast({
+        variant: "destructive",
+        title: t('pricing.checkout.errorTitle'),
+        description: t('pricing.checkout.errorDesc'),
+      });
     } finally {
       setIsLoading(false);
     }

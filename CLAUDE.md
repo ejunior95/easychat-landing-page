@@ -13,7 +13,7 @@ npm run lint       # ESLint
 
 - Não há testes. **Verificação após mudanças: `npm run lint` e `npm run build`.** Para checar tipos explicitamente: `npx tsc -p tsconfig.app.json --noEmit`.
 - O TypeScript é **não-strict** (`strict: false`, `strictNullChecks: false`, `noImplicitAny: false`); o build passa com erros de tipo que o editor não acusa. Não afrouxe mais; código novo deve ser tipado como se fosse strict.
-- Deploy na Vercel a partir de `main`; `vercel.json` reescreve todas as rotas para `index.html` (SPA).
+- Deploy na Vercel: **Production** = `main` (https://easychat.ia.br); **Preview** = qualquer outra branch/PR, com URL dinâmica, servindo de ambiente de dev. As variáveis `VITE_*` são definidas por escopo na Vercel: Production → API prod + Stripe live; Preview → API dev do Railway + Price IDs de test. `vercel.json` reescreve todas as rotas para `index.html` (SPA).
 
 ## Variáveis de ambiente (`import.meta.env`)
 
