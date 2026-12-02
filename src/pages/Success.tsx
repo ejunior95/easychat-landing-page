@@ -32,7 +32,21 @@ const Success = () => {
       return;
     }
 
+    // O webhook do Stripe costuma levar poucos segundos; depois de ~1 min, desiste e mostra o erro.
+    const MAX_ATTEMPTS = 30;
+    const RETRY_MS = 2000;
+    let attempts = 0;
+    let cancelled = false;
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const fail = () => {
+      setError(language === 'pt' ? "Erro ao recuperar sua licença. Verifique seu e-mail." : "Error retrieving your license. Please check your email.");
+      setLoading(false);
+    };
+
     const fetchLicense = async () => {
+      if (cancelled) return;
+      attempts += 1;
       try {
         const response = await fetch(`${baseUrl}/license?session_id=${sessionId}`, {
             method: 'GET',
@@ -47,21 +61,27 @@ const Success = () => {
         }
 
         const data = await response.json();
+        if (cancelled) return;
         setLicense(data);
         triggerConfetti();
         setLoading(false);
       } catch (err: any) {
-        if(err.message === "Processing") {
-            setTimeout(fetchLicense, 2000);
+        if (cancelled) return;
+        if (err.message === "Processing" && attempts < MAX_ATTEMPTS) {
+            retryTimer = setTimeout(fetchLicense, RETRY_MS);
         } else {
             console.error(err);
-            setError(language === 'pt' ? "Erro ao recuperar sua licença. Verifique seu e-mail." : "Error retrieving your license. Please check your email.");
-            setLoading(false);
+            fail();
         }
       }
     };
 
     fetchLicense();
+
+    return () => {
+      cancelled = true;
+      if (retryTimer) clearTimeout(retryTimer);
+    };
   }, [sessionId, baseUrl, navigate, language]);
 
   const triggerConfetti = () => {
