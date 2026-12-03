@@ -2,48 +2,88 @@
 <html lang="en">
 
 <head>
-  <title>EasyChat - Secure AI Chat Widget for React</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
-  <link rel="canonical" href="https://easychat.ia.br/" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EasyChat — AI chat widget for React, with the AI included</title>
+  <link rel="canonical" href="https://easychat.ia.br/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <!-- Cor da barra do navegador = fundo do tema (--background em src/index.css) -->
+  <meta name="theme-color" content="#09090B" />
 
-
-  <meta name="title" content="EasyChat - Secure AI Chat Widget for React">
   <meta name="description"
-    content="Add a secure, customizable, and mobile-responsive AI chat widget to your React app in minutes. Built-in proxy support to protect your API keys.">
+    content="Add an AI assistant to your React site in minutes: hosted AI, streaming replies, domain-locked license and full customization. 7-day free trial.">
   <meta name="keywords"
-    content="react chat widget, ai chatbot, secure chatbot, streaming, react component, typescript, easy-chat, ai integration, web development">
+    content="react chat widget, ai chatbot, chatbot for website, ai assistant, react component, typescript, next.js, streaming, easychat">
   <meta name="author" content="Edvaldo de Ramos Junior">
   <meta name="robots" content="index, follow">
 
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EasyChat">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
   <meta property="og:url" content="https://easychat.ia.br/">
-  <meta property="og:title" content="EasyChat - The Secure AI Widget for React">
+  <meta property="og:title" content="EasyChat — AI chat widget for React, with the AI included">
   <meta property="og:description"
-    content="Plug & Play AI chat component. Hide your API keys, customize themes, and ship AI features today.">
+    content="One component, one key: an AI assistant on your React site in minutes. No backend, no API keys in the front end. 7-day free trial.">
   <meta property="og:image" content="https://easychat.ia.br/og-image.jpg">
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://easychat.ia.br/">
-  <meta property="twitter:title" content="EasyChat - The Secure AI Widget for React">
-  <meta property="twitter:description"
-    content="Plug & Play AI chat component. Hide your API keys, customize themes, and ship AI features today.">
-  <meta property="twitter:image" content="https://easychat.ia.br/og-image.jpg">
-  <meta name="theme-color" content="#0067E2" />
 
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EasyChat — AI chat widget for React, with the AI included">
+  <meta name="twitter:description"
+    content="One component, one key: an AI assistant on your React site in minutes. No backend, no API keys in the front end. 7-day free trial.">
+  <meta name="twitter:image" content="https://easychat.ia.br/og-image.jpg">
+
+  <!-- Preços sincronizados à mão com src/config/plans.ts -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "EasyChat",
+    "url": "https://easychat.ia.br/",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Web",
-    "offers": {
-      "@type": "Offer",
-      "price": "29.90",
-      "priceCurrency": "USD"
-    },
-    "description": "Secure AI Chat Widget for React applications."
+    "description": "AI chat widget for React with hosted AI, streaming replies and a domain-locked license.",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Starter",
+        "price": "9.00",
+        "priceCurrency": "USD",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "9.00",
+          "priceCurrency": "USD",
+          "billingDuration": "P1M"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro",
+        "price": "19.00",
+        "priceCurrency": "USD",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "19.00",
+          "priceCurrency": "USD",
+          "billingDuration": "P1M"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Business",
+        "price": "49.00",
+        "priceCurrency": "USD",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "49.00",
+          "priceCurrency": "USD",
+          "billingDuration": "P1M"
+        }
+      }
+    ]
   }
   </script>
 </head>

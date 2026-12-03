@@ -1,222 +1,313 @@
-import { useEffect, useState } from "react";
-import { useSearchParams, useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
+import { useEffect, useState, type ReactNode } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import confetti from "canvas-confetti";
-import { Check, Copy, Loader2, AlertCircle, ArrowRight, ShieldCheck } from "lucide-react";
+import { AlertCircle, ArrowRight, Check, Copy, ExternalLink, Loader2 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { Logo } from "@/components/brand/Logo";
+import { CodeWindow } from "@/components/landing/CodeWindow";
+import { CopyCommand } from "@/components/landing/CopyCommand";
+import { Reveal } from "@/components/landing/Reveal";
+import { useCopy } from "@/components/landing/useCopy";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "@/components/ui/sonner";
+import { BRAND_PRIMARY_HEX, BRAND_VIOLET_HEX } from "@/config/brand";
+import { API_BASE_URL, STRIPE_PORTAL_URL } from "@/config/env";
+import { DOCS_URL, INSTALL_COMMAND } from "@/config/links";
+import { PLAN_NAMES, isPlanId } from "@/config/plans";
+import { isLocalHost } from "@/lib/domain";
+import { formatDate, formatNumber } from "@/lib/format";
 
-interface LicenseData {
+/** Resposta de `GET /license` (contrato no CLAUDE.md da raiz do workspace). */
+interface LicenseResponse {
   key: string;
   domains: string[];
+  billing: "lifetime" | "subscription";
+  plan: string;
+  subscriptionStatus: string | null;
+  currentPeriodEnd: string | null;
+  trialEnd: string | null;
+  cancelAtPeriodEnd: boolean;
+  /** null = sem teto. */
+  monthlyQuota: number | null;
+  trialQuota: number | null;
+  maxDomains: number | null;
 }
+
+type State = { status: "loading" } | { status: "error" } | { status: "ready"; license: LicenseResponse };
+
+// O webhook do Stripe costuma levar poucos segundos; depois de ~1 min, desiste e mostra o erro
+const MAX_ATTEMPTS = 30;
+const RETRY_MS = 2000;
+
+function celebrate() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const end = Date.now() + 2500;
+  const colors = [BRAND_PRIMARY_HEX, BRAND_VIOLET_HEX, "#ffffff"];
+  const frame = () => {
+    confetti({ particleCount: 3, angle: 60, spread: 60, origin: { x: 0, y: 0.7 }, colors });
+    confetti({ particleCount: 3, angle: 120, spread: 60, origin: { x: 1, y: 0.7 }, colors });
+    if (Date.now() < end) requestAnimationFrame(frame);
+  };
+  frame();
+}
+
+const PageShell = ({ children }: { children: ReactNode }) => (
+  <div className="relative isolate min-h-screen overflow-hidden bg-background text-foreground">
+    <div className="bg-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+    <div className="bg-glow pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px]" aria-hidden="true" />
+    <header className="container flex h-16 max-w-3xl items-center">
+      <Link to="/" className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <Logo />
+      </Link>
+    </header>
+    <main id="main" className="container max-w-3xl pb-20 pt-8 sm:pt-12">
+      {children}
+    </main>
+  </div>
+);
 
 const Success = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { toast } = useToast();
-  const { language } = useLanguage();
-  
-  const [loading, setLoading] = useState(true);
-  const [license, setLicense] = useState<LicenseData | null>(null);
-  const [error, setError] = useState("");
-  
   const sessionId = searchParams.get("session_id");
-  const baseUrl = import.meta.env.VITE_BASE_URL;
+  const [state, setState] = useState<State>({ status: "loading" });
 
   useEffect(() => {
     if (!sessionId) {
-      navigate("/");
+      navigate("/", { replace: true });
+      return;
+    }
+    if (!API_BASE_URL) {
+      console.error("[success] VITE_BASE_URL não definida");
+      setState({ status: "error" });
       return;
     }
 
-    // O webhook do Stripe costuma levar poucos segundos; depois de ~1 min, desiste e mostra o erro.
-    const MAX_ATTEMPTS = 30;
-    const RETRY_MS = 2000;
+    const controller = new AbortController();
     let attempts = 0;
-    let cancelled = false;
     let retryTimer: ReturnType<typeof setTimeout> | undefined;
 
-    const fail = () => {
-      setError(language === 'pt' ? "Erro ao recuperar sua licença. Verifique seu e-mail." : "Error retrieving your license. Please check your email.");
-      setLoading(false);
-    };
-
-    const fetchLicense = async () => {
-      if (cancelled) return;
+    const poll = async () => {
       attempts += 1;
       try {
-        const response = await fetch(`${baseUrl}/license?session_id=${sessionId}`, {
-            method: 'GET',
-            headers: {
-                'Content-Type': 'application/json'
-            }
-        });
-
-        if (!response.ok) {
-            if(response.status === 404) throw new Error("Processing");
-            throw new Error("Failed to fetch license");
+        const response = await fetch(
+          `${API_BASE_URL}/license?session_id=${encodeURIComponent(sessionId)}`,
+          { signal: controller.signal },
+        );
+        if (response.status === 404 && attempts < MAX_ATTEMPTS) {
+          retryTimer = setTimeout(poll, RETRY_MS);
+          return;
         }
-
-        const data = await response.json();
-        if (cancelled) return;
-        setLicense(data);
-        triggerConfetti();
-        setLoading(false);
-      } catch (err: any) {
-        if (cancelled) return;
-        if (err.message === "Processing" && attempts < MAX_ATTEMPTS) {
-            retryTimer = setTimeout(fetchLicense, RETRY_MS);
-        } else {
-            console.error(err);
-            fail();
-        }
+        if (!response.ok) throw new Error(`GET /license respondeu ${response.status}`);
+        const license = (await response.json()) as LicenseResponse;
+        setState({ status: "ready", license });
+        celebrate();
+      } catch (error) {
+        if (controller.signal.aborted) return;
+        console.error("[success]", error);
+        setState({ status: "error" });
       }
     };
 
-    fetchLicense();
-
+    void poll();
     return () => {
-      cancelled = true;
-      if (retryTimer) clearTimeout(retryTimer);
+      controller.abort();
+      clearTimeout(retryTimer);
     };
-  }, [sessionId, baseUrl, navigate, language]);
+  }, [sessionId, navigate]);
 
-  const triggerConfetti = () => {
-    const duration = 3 * 1000;
-    const animationEnd = Date.now() + duration;
-    const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
-
-    const randomInRange = (min: number, max: number) => Math.random() * (max - min) + min;
-
-    const interval: any = setInterval(function() {
-      const timeLeft = animationEnd - Date.now();
-
-      if (timeLeft <= 0) {
-        return clearInterval(interval);
-      }
-
-      const particleCount = 50 * (timeLeft / duration);
-      confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
-      confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
-    }, 250);
-  };
-
-  const handleCopy = () => {
-    if (license?.key) {
-      navigator.clipboard.writeText(license.key);
-      toast({
-        title: language === 'pt' ? "Copiado!" : "Copied!",
-        description: language === 'pt' ? "Chave de licença copiada para a área de transferência." : "License key copied to clipboard.",
-      });
-    }
-  };
-
-  if (loading) {
+  if (state.status === "loading") {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-background p-4 text-center">
-        <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
-        <h2 className="text-xl font-semibold animate-pulse">
-          {language === 'pt' ? "Finalizando seu pedido..." : "Finalizing your order..."}
-        </h2>
-        <p className="text-muted-foreground mt-2">
-          {language === 'pt' ? "Estamos gerando sua chave de licença segura." : "We are generating your secure license key."}
-        </p>
-      </div>
+      <PageShell>
+        <LoadingState />
+      </PageShell>
     );
   }
-
-  if (error) {
+  if (state.status === "error") {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background p-4">
-        <Card className="w-full max-w-md border-destructive/50">
-          <CardHeader>
-            <div className="mx-auto w-12 h-12 bg-destructive/10 rounded-full flex items-center justify-center mb-4">
-              <AlertCircle className="h-6 w-6 text-destructive" />
-            </div>
-            <CardTitle className="text-center text-destructive">Ops!</CardTitle>
-            <CardDescription className="text-center">{error}</CardDescription>
-          </CardHeader>
-          <CardFooter className="justify-center">
-            <Button onClick={() => navigate("/contact")} variant="outline">
-              {language === 'pt' ? "Fale Conosco" : "Contact Support"}
-            </Button>
-          </CardFooter>
-        </Card>
-      </div>
+      <PageShell>
+        <ErrorState />
+      </PageShell>
     );
   }
+  return (
+    <PageShell>
+      <LicenseDetails license={state.license} />
+    </PageShell>
+  );
+};
+
+const LoadingState = () => {
+  const { t } = useLanguage();
+  return (
+    <div role="status" className="flex flex-col items-center py-24 text-center">
+      <Loader2 className="mb-6 h-10 w-10 animate-spin text-primary" aria-hidden="true" />
+      <h1 className="text-2xl font-semibold tracking-tight">{t("success.loading.title")}</h1>
+      <p className="mt-2 max-w-md text-muted-foreground">{t("success.loading.desc")}</p>
+    </div>
+  );
+};
+
+const ErrorState = () => {
+  const { t } = useLanguage();
+  return (
+    <div role="alert" className="mx-auto max-w-lg rounded-xl border border-destructive/40 bg-card p-8 text-center">
+      <AlertCircle className="mx-auto mb-4 h-10 w-10 text-destructive" aria-hidden="true" />
+      <h1 className="text-xl font-semibold">{t("success.error.title")}</h1>
+      <p className="mt-2 text-muted-foreground">{t("success.error.desc")}</p>
+      <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+        <Button asChild>
+          <Link to="/contact">{t("success.error.cta")}</Link>
+        </Button>
+        <Button asChild variant="outline">
+          <Link to="/">{t("success.home")}</Link>
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+const LicenseDetails = ({ license }: { license: LicenseResponse }) => {
+  const { t, language } = useLanguage();
+  const { copied, copy } = useCopy();
+
+  const isSubscription = license.billing === "subscription";
+  const trialing = license.subscriptionStatus === "trialing";
+  const planName = isPlanId(license.plan) ? PLAN_NAMES[license.plan] : license.plan;
+  const sites = license.domains.filter((domain) => !isLocalHost(domain));
+
+  const title = !isSubscription
+    ? t("success.title.lifetime")
+    : trialing
+      ? t("success.title.trial")
+      : t("success.title.active");
+
+  let periodNote: string | null = null;
+  if (trialing && license.trialEnd) {
+    periodNote = t("success.trialEnds", {
+      date: formatDate(license.trialEnd, language),
+      count: formatNumber(license.trialQuota ?? 0, language),
+    });
+  } else if (license.currentPeriodEnd) {
+    const date = formatDate(license.currentPeriodEnd, language);
+    periodNote = license.cancelAtPeriodEnd ? t("success.endsOn", { date }) : t("success.renews", { date });
+  }
+
+  const handleCopy = async () => {
+    if (await copy(license.key)) toast.success(t("success.copied"), { description: t("success.copyToast") });
+  };
+
+  const snippet = `import { EasyChat } from '@ejunior95/easy-chat';
+import '@ejunior95/easy-chat/dist/style.css';
+
+export function App() {
+  return (
+    <EasyChat
+      config={{
+        licenseKey: "${license.key}",
+        systemPrompt: "...",
+      }}
+    />
+  );
+}`;
 
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4 relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-background to-background -z-10" />
-      
-      <motion.div 
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5 }}
-        className="w-full max-w-lg"
-      >
-        <div className="text-center mb-8 space-y-2">
-          <div className="mx-auto w-16 h-16 bg-green-500/10 rounded-full flex items-center justify-center mb-6 ring-1 ring-green-500/20">
-            <Check className="h-8 w-8 text-green-500" />
-          </div>
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
-            {language === 'pt' ? "Pagamento Confirmado!" : "Payment Successful!"}
-          </h1>
-          <p className="text-muted-foreground text-lg">
-            {language === 'pt' ? "Bem-vindo ao time EasyChat Pro." : "Welcome to the EasyChat Pro team."}
-          </p>
+    <div className="space-y-10">
+      <Reveal className="space-y-3 text-center">
+        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-success/15">
+          <Check className="h-7 w-7 text-success" aria-hidden="true" />
         </div>
+        <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+        <p className="text-muted-foreground sm:text-lg">
+          {isSubscription ? t("success.subtitle", { plan: planName }) : t("success.subtitleLifetime")}
+        </p>
+      </Reveal>
 
-        <Card className="border-primary/20 shadow-glow bg-card/50 backdrop-blur-sm">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-sm font-medium text-muted-foreground uppercase tracking-wider">
-              <ShieldCheck className="h-4 w-4 text-primary" />
-              {language === 'pt' ? "Sua Chave de Licença" : "Your License Key"}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            <div className="relative group">
-              <div className="bg-background border border-input rounded-lg p-4 font-mono text-lg text-center break-all selection:bg-primary/20">
-                {license?.key}
+      <Reveal delay={0.05}>
+        <section aria-labelledby="license-key-label" className="rounded-xl border bg-card p-6 shadow-card">
+          <h2 id="license-key-label" className="text-sm font-medium text-muted-foreground">
+            {t("success.key.label")}
+          </h2>
+          <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <code className="flex-1 break-all rounded-lg border bg-background px-4 py-3 font-mono text-base sm:text-lg">
+              {license.key}
+            </code>
+            <Button onClick={handleCopy} variant="outline" className="shrink-0">
+              {copied ? (
+                <Check className="mr-2 h-4 w-4 text-success" aria-hidden="true" />
+              ) : (
+                <Copy className="mr-2 h-4 w-4" aria-hidden="true" />
+              )}
+              {copied ? t("success.copied") : t("success.copy")}
+            </Button>
+          </div>
+          <p className="mt-3 text-sm text-muted-foreground">{t("success.emailNote")}</p>
+
+          <dl className="mt-6 grid gap-6 border-t pt-6 sm:grid-cols-2">
+            {isSubscription && (
+              <div>
+                <dt className="text-sm font-medium text-muted-foreground">{t("success.plan.label")}</dt>
+                <dd className="mt-1.5 space-y-1">
+                  <p className="flex items-center gap-2 font-medium">
+                    {planName}
+                    {trialing && (
+                      <Badge variant="outline" className="border-primary/30 text-primary">
+                        {t("success.trialBadge")}
+                      </Badge>
+                    )}
+                  </p>
+                  {license.monthlyQuota !== null && (
+                    <p className="text-sm text-muted-foreground">
+                      {t("success.plan.quota", { count: formatNumber(license.monthlyQuota, language) })}
+                    </p>
+                  )}
+                  {periodNote && <p className="text-sm text-muted-foreground">{periodNote}</p>}
+                </dd>
               </div>
-              <Button 
-                onClick={handleCopy}
-                className="absolute right-2 top-2 h-8 px-3 opacity-0 group-hover:opacity-100 transition-opacity"
-                variant="secondary"
-                size="sm"
-              >
-                <Copy className="h-3.5 w-3.5 mr-1" />
-                {language === 'pt' ? "Copiar" : "Copy"}
-              </Button>
+            )}
+            <div>
+              <dt className="text-sm font-medium text-muted-foreground">{t("success.domains.label")}</dt>
+              <dd className="mt-1.5">
+                <ul className="flex flex-wrap gap-2">
+                  {sites.map((domain) => (
+                    <li key={domain} className="rounded-md border bg-background px-2.5 py-1 font-mono text-sm">
+                      {domain}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-xs text-muted-foreground">{t("success.domains.local")}</p>
+              </dd>
             </div>
+          </dl>
+        </section>
+      </Reveal>
 
-            <div className="bg-muted/50 rounded-lg p-4 text-sm space-y-2">
-              <p className="font-medium text-foreground">
-                {language === 'pt' ? "Domínios autorizados:" : "Authorized domains:"}
-              </p>
-              <ul className="list-disc list-inside text-muted-foreground">
-                {license?.domains.map((d, i) => (
-                  <li key={i}>{d}</li>
-                ))}
-              </ul>
-            </div>
-          </CardContent>
-          <CardFooter className="flex flex-col gap-3">
-            <Button className="w-full h-11 text-base" onClick={() => window.open('https://www.npmjs.com/package/@ejunior95/easy-chat', '_blank')}>
-              {language === 'pt' ? "Ler Documentação" : "Read Documentation"}
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-            <Button variant="ghost" className="w-full" onClick={() => navigate("/")}>
-              {language === 'pt' ? "Voltar ao Início" : "Back to Home"}
-            </Button>
-          </CardFooter>
-        </Card>
-      </motion.div>
+      <Reveal delay={0.1} className="space-y-4">
+        <h2 className="text-xl font-semibold tracking-tight">{t("success.install.title")}</h2>
+        <CopyCommand command={INSTALL_COMMAND} />
+        <CodeWindow code={snippet} language="tsx" title="App.tsx" />
+      </Reveal>
+
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <Button asChild>
+          <a href={DOCS_URL} target="_blank" rel="noopener noreferrer">
+            {t("success.docs")}
+            <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
+          </a>
+        </Button>
+        {isSubscription && STRIPE_PORTAL_URL && (
+          <Button asChild variant="outline">
+            <a href={STRIPE_PORTAL_URL} target="_blank" rel="noopener noreferrer">
+              {t("success.manage")}
+              <ExternalLink className="ml-1 h-4 w-4" aria-hidden="true" />
+            </a>
+          </Button>
+        )}
+        <Button asChild variant="ghost">
+          <Link to="/">{t("success.home")}</Link>
+        </Button>
+      </div>
     </div>
   );
 };

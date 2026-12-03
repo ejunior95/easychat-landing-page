@@ -1,87 +1,155 @@
+import type { ReactNode } from "react";
+import { Bot, Check, Code2, Languages, Palette, ShieldCheck, Smartphone, X, Zap } from "lucide-react";
+import { Section } from "@/components/landing/Section";
+import { SectionHeader } from "@/components/landing/SectionHeader";
+import { Reveal } from "@/components/landing/Reveal";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { motion } from "framer-motion";
-import { Zap, Shield, FileText, Smartphone, Palette, Code2 } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import type { TranslationKey } from "@/i18n";
+import { cn } from "@/lib/utils";
 
-const features = [
-  {
-    icon: Zap,
-    titleKey: 'features.plugplay.title',
-    descKey: 'features.plugplay.desc',
-  },
-  {
-    icon: Shield,
-    titleKey: 'features.secure.title',
-    descKey: 'features.secure.desc',
-  },
-  {
-    icon: FileText,
-    titleKey: 'features.markdown.title',
-    descKey: 'features.markdown.desc',
-  },
-  {
-    icon: Smartphone,
-    titleKey: 'features.responsive.title',
-    descKey: 'features.responsive.desc',
-  },
-  {
-    icon: Palette,
-    titleKey: 'features.themeable.title',
-    descKey: 'features.themeable.desc',
-  },
-  {
-    icon: Code2,
-    titleKey: 'features.typescript.title',
-    descKey: 'features.typescript.desc',
-  },
+interface TileProps {
+  icon: typeof Bot;
+  title: string;
+  description: string;
+  className?: string;
+  children?: ReactNode;
+  delay?: number;
+}
+
+const Tile = ({ icon: Icon, title, description, className, children, delay }: TileProps) => (
+  <Reveal delay={delay} className={cn("group min-w-0", className)}>
+    <article className="flex h-full flex-col gap-5 rounded-xl border bg-card/60 p-6 transition-colors hover:border-primary/30">
+      <div className="space-y-2">
+        <div className="flex h-9 w-9 items-center justify-center rounded-lg border bg-background text-primary">
+          <Icon className="h-4 w-4" aria-hidden="true" />
+        </div>
+        <h3 className="pt-2 font-semibold">{title}</h3>
+        <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
+      </div>
+      {children && <div className="mt-auto min-w-0">{children}</div>}
+    </article>
+  </Reveal>
+);
+
+const AI_SNIPPET = [
+  { text: "<EasyChat", tone: "text-primary" },
+  { text: "  config={{", tone: "text-foreground/80" },
+  { text: '    title: "Acme Support",', tone: "text-foreground/80" },
+  { text: '    systemPrompt: "You help Acme customers...",', tone: "text-foreground/80" },
+  { text: '    licenseKey: "EC-7F3A…"', tone: "text-success" },
+  { text: "  }}", tone: "text-foreground/80" },
+  { text: "/>", tone: "text-primary" },
 ];
+
+const AI_POINTS: TranslationKey[] = ["features.ai.point1", "features.ai.point2", "features.ai.point3"];
+
+/** Paleta ilustrativa do tile "sua marca" (cores que um cliente escolheria, não tokens do site). */
+const SWATCH_CLASSES = ["bg-primary", "bg-violet", "bg-success", "bg-foreground", "bg-destructive"];
 
 export const Features = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="features" className="py-16 sm:py-24 lg:py-32 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-muted-foreground/20 to-background" />
-      
-      <div className="container relative z-10 mx-auto px-4 max-w-7xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center space-y-3 sm:space-y-4 mb-12 sm:mb-16"
-        >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold">{t('features.title')}</h2>
-          <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-2xl mx-auto px-4">
-            {t('features.subtitle')}
-          </p>
-        </motion.div>
+    <Section id="features" aria-labelledby="features-title">
+      <SectionHeader
+        titleId="features-title"
+        eyebrow={t("features.eyebrow")}
+        title={t("features.title")}
+        subtitle={t("features.subtitle")}
+      />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-          {features.map((feature, index) => {
-            const Icon = feature.icon;
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-              >
-                <Card className="group h-full bg-card border-border/50 hover:border-primary/50 transition-all duration-300 hover:shadow-glow">
-                  <CardContent className="p-6 space-y-4">
-                    <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                      <Icon className="h-6 w-6 text-primary" />
-                    </div>
-                    <h3 className="text-xl font-semibold">{t(feature.titleKey)}</h3>
-                    <p className="text-muted-foreground">{t(feature.descKey)}</p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            );
-          })}
-        </div>
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-12">
+        <Tile
+          icon={Bot}
+          title={t("features.ai.title")}
+          description={t("features.ai.desc")}
+          className="md:col-span-2 lg:col-span-8 lg:row-span-2"
+        >
+          <ul className="mb-5 flex flex-wrap gap-2">
+            {AI_POINTS.map((key) => (
+              <li key={key} className="inline-flex items-center gap-1.5 rounded-full border bg-background/60 px-3 py-1 text-xs">
+                <Check className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                {t(key)}
+              </li>
+            ))}
+          </ul>
+          <pre
+            className="overflow-x-auto rounded-lg border bg-background/80 p-4 font-mono text-[12.5px] leading-6"
+            aria-hidden="true"
+          >
+            {AI_SNIPPET.map((line) => (
+              <div key={line.text} className={line.tone}>
+                {line.text}
+              </div>
+            ))}
+          </pre>
+        </Tile>
+
+        <Tile
+          icon={Zap}
+          title={t("features.streaming.title")}
+          description={t("features.streaming.desc")}
+          className="lg:col-span-4"
+          delay={0.05}
+        >
+          <p className="rounded-lg rounded-bl-sm bg-muted px-3 py-2 text-xs leading-relaxed" aria-hidden="true">
+            {t("features.streaming.sample")}
+            <span className="ml-0.5 inline-block h-3 w-[2px] translate-y-0.5 animate-caret bg-foreground/70" />
+          </p>
+        </Tile>
+
+        <Tile
+          icon={ShieldCheck}
+          title={t("features.domain.title")}
+          description={t("features.domain.desc")}
+          className="lg:col-span-4"
+          delay={0.1}
+        >
+          <ul className="space-y-1.5 font-mono text-xs" aria-hidden="true">
+            <li className="flex items-center justify-between rounded-md border bg-background/60 px-3 py-1.5">
+              <span>yourstore.com</span>
+              <span className="flex items-center gap-1 text-success">
+                <Check className="h-3 w-3" /> {t("features.domain.allowed")}
+              </span>
+            </li>
+            <li className="flex items-center justify-between rounded-md border bg-background/60 px-3 py-1.5">
+              <span className="text-muted-foreground">copycat.site</span>
+              <span className="flex items-center gap-1 text-destructive">
+                <X className="h-3 w-3" /> {t("features.domain.blocked")}
+              </span>
+            </li>
+          </ul>
+        </Tile>
+
+        <Tile icon={Palette} title={t("features.brand.title")} description={t("features.brand.desc")} className="lg:col-span-3">
+          <div className="flex gap-2" aria-hidden="true">
+            {SWATCH_CLASSES.map((swatch) => (
+              <span key={swatch} className={cn("h-6 w-6 rounded-full ring-2 ring-background", swatch)} />
+            ))}
+          </div>
+        </Tile>
+        <Tile
+          icon={Languages}
+          title={t("features.i18n.title")}
+          description={t("features.i18n.desc")}
+          className="lg:col-span-3"
+          delay={0.05}
+        />
+        <Tile
+          icon={Code2}
+          title={t("features.markdown.title")}
+          description={t("features.markdown.desc")}
+          className="lg:col-span-3"
+          delay={0.1}
+        />
+        <Tile
+          icon={Smartphone}
+          title={t("features.mobile.title")}
+          description={t("features.mobile.desc")}
+          className="lg:col-span-3"
+          delay={0.15}
+        />
       </div>
-    </section>
+    </Section>
   );
 };

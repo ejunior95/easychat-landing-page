@@ -1,79 +1,63 @@
-import { LanguageProvider, useLanguage } from "@/contexts/LanguageContext";
-import { Navigation } from "@/components/Navigation";
-import { Footer } from "@/components/Footer";
-import { motion } from "framer-motion";
-import { Mail, MessageCircle } from "lucide-react";
-import { Card } from "@/components/ui/card";
+import { ArrowUpRight, Mail, MessageCircle, type LucideIcon } from "lucide-react";
+import { PageLayout } from "@/components/landing/PageLayout";
+import { Reveal } from "@/components/landing/Reveal";
+import { Section } from "@/components/landing/Section";
+import { SectionHeader } from "@/components/landing/SectionHeader";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { CONTACT_EMAIL, WHATSAPP_LABEL, WHATSAPP_URL } from "@/config/links";
 
-const ContactContent = () => {
+interface Channel {
+  icon: LucideIcon;
+  title: string;
+  detail: string;
+  href: string;
+  external: boolean;
+}
+
+const Contact = () => {
   const { t } = useLanguage();
 
+  const channels: Channel[] = [
+    { icon: MessageCircle, title: t("contact.whatsapp"), detail: WHATSAPP_LABEL, href: WHATSAPP_URL, external: true },
+    { icon: Mail, title: t("contact.email"), detail: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}`, external: false },
+  ];
+
   return (
-    <div className="min-h-screen bg-background text-foreground pt-24 pb-12 flex flex-col">
-      <div className="fixed inset-0 bg-gradient-to-tl from-primary/5 via-background to-secondary/5 -z-10" />
-
-      <div className="container mx-auto px-4 max-w-4xl flex-1 flex flex-col justify-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center space-y-6 mb-12"
-        >
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">
-            {t('contact.title')}
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            {t('contact.desc')}
-          </p>
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto w-full">
-
-          <motion.a
-            href="https://wa.me/5515988309658"
-            target="_blank"
-            rel="noopener noreferrer"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 }}
-            className="block group"
-          >
-            <Card className="h-full p-8 flex flex-col items-center justify-center text-center bg-card/50 backdrop-blur border-border/50 hover:border-green-500/50 hover:bg-green-500/5 transition-all cursor-pointer group-hover:shadow-glow">
-              <div className="h-16 w-16 rounded-2xl bg-green-500/10 flex items-center justify-center mb-6 text-green-500 group-hover:scale-110 transition-transform">
-                <MessageCircle size={32} />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">{t('contact.whatsapp')}</h3>
-              <p className="text-muted-foreground">+55 (15) 98830-9658</p>
-            </Card>
-          </motion.a>
-
-          {/* Email Card */}
-          <motion.a
-            href="mailto:contato@easychat.ia.br"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3 }}
-            className="block group"
-          >
-            <Card className="h-full p-8 flex flex-col items-center justify-center text-center bg-card/50 backdrop-blur border-border/50 hover:border-primary/50 hover:bg-primary/5 transition-all cursor-pointer group-hover:shadow-glow">
-              <div className="h-16 w-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
-                <Mail size={32} />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">{t('contact.email')}</h3>
-              <p className="text-muted-foreground">contato@easychat.ia.br</p>
-            </Card>
-          </motion.a>
+    <PageLayout>
+      <Section aria-labelledby="contact-title" containerClassName="max-w-3xl">
+        <SectionHeader
+          as="h1"
+          titleId="contact-title"
+          eyebrow={t("contact.eyebrow")}
+          title={t("contact.title")}
+          subtitle={t("contact.desc")}
+        />
+        <div className="grid gap-4 sm:grid-cols-2">
+          {channels.map(({ icon: Icon, title, detail, href, external }, index) => (
+            <Reveal key={href} delay={index * 0.06}>
+              <a
+                href={href}
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="group flex h-full flex-col rounded-xl border bg-card p-6 transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <div className="mb-6 flex items-center justify-between">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border bg-background text-primary">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <ArrowUpRight
+                    className="h-4 w-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
+                    aria-hidden="true"
+                  />
+                </div>
+                <h2 className="font-medium">{title}</h2>
+                <p className="mt-1 font-mono text-sm text-muted-foreground">{detail}</p>
+              </a>
+            </Reveal>
+          ))}
         </div>
-      </div>
-    </div>
+      </Section>
+    </PageLayout>
   );
 };
-
-const Contact = () => (
-  <LanguageProvider>
-    <Navigation />
-    <ContactContent />
-    <Footer />
-  </LanguageProvider>
-);
 
 export default Contact;
