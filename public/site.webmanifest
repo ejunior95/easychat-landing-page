@@ -1,10 +1,10 @@
 {
-  "name": "EasyChat - AI Chat Widget",
+  "name": "EasyChat — AI chat widget for React",
   "short_name": "EasyChat",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0067E2",
+  "background_color": "#09090B",
+  "theme_color": "#09090B",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -15,6 +15,11 @@
       "src": "/android-chrome-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ]
 }

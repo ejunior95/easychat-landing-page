@@ -1,0 +1,350 @@
+import type { TranslationKey } from "./en";
+
+/** Mesmas chaves do `en.ts` (o tipo obriga): chave nova entra nos dois arquivos. */
+export const pt: Record<TranslationKey, string> = {
+  // Acessibilidade
+  "a11y.skip": "Pular para o conteúdo",
+
+  // Navegação
+  "nav.home": "Início do EasyChat",
+  "nav.features": "Recursos",
+  "nav.playground": "Playground",
+  "nav.pricing": "Preços",
+  "nav.faq": "FAQ",
+  "nav.docs": "Docs",
+  "nav.about": "Sobre",
+  "nav.contact": "Contato",
+  "nav.account": "Minha assinatura",
+  "nav.cta": "Teste grátis",
+  "nav.openMenu": "Abrir menu",
+  "nav.language": "Mudar idioma",
+
+  // Hero
+  "hero.badge": "Novo: planos mensais com {days} dias grátis",
+  "hero.title": "Um assistente de IA no seu site React",
+  "hero.titleHighlight": "em 2 minutos",
+  "hero.subtitle":
+    "Um componente, uma chave de licença. Sem backend para construir e sem chave de API de IA para gerenciar: a IA já vem incluída.",
+  "hero.cta.primary": "Começar teste grátis",
+  "hero.cta.secondary": "Ver documentação",
+  "hero.trust": "{days} dias grátis · cancele quando quiser · código MIT",
+
+  // Copiar
+  "copy.copy": "Copiar",
+  "copy.copied": "Copiado!",
+  "copy.installLabel": "Copiar o comando de instalação",
+
+  // Conversa de demonstração do hero
+  "demo.label": "Exemplo de conversa com o widget do EasyChat",
+  "demo.botName": "Assistente da loja",
+  "demo.status": "Online",
+  "demo.user1": "Vocês entregam no Rio de Janeiro?",
+  "demo.bot1":
+    "Sim! A entrega para o Rio leva de 3 a 5 dias úteis, e o frete é grátis em compras acima de R$ 199.",
+  "demo.user2": "E se não servir, posso trocar?",
+  "demo.bot2": "Claro. Você tem 30 dias para trocar ou devolver, e a primeira troca é por nossa conta.",
+  "demo.placeholder": "Digite sua mensagem…",
+
+  // Faixa de tecnologias
+  "tech.label": "Funciona com a sua stack",
+
+  // Recursos
+  "features.eyebrow": "Recursos",
+  "features.title": "Tudo que um chat de atendimento precisa. Nada para você construir.",
+  "features.subtitle":
+    "O widget, a IA e a camada de segurança já vêm prontos. Você só escreve o prompt.",
+  "features.ai.title": "IA incluída",
+  "features.ai.desc":
+    "Sua chave de licença libera a IA hospedada. Sem conta na OpenAI, sem backend e sem chaves no navegador.",
+  "features.ai.point1": "Sem backend para manter",
+  "features.ai.point2": "Sem chave de API no navegador",
+  "features.ai.point3": "Respostas mensais incluídas no plano",
+  "features.streaming.title": "Respostas em tempo real",
+  "features.streaming.desc":
+    "As respostas aparecem palavra por palavra, com botão de parar, como nos apps de chat que seus visitantes já usam.",
+  "features.streaming.sample": "Claro! O plano Pro inclui 5.000 respostas por mês e até 3 sites.",
+  "features.domain.title": "Travada no seu domínio",
+  "features.domain.desc":
+    "Cada licença só funciona nos sites que você cadastrou: uma chave copiada não serve em nenhum outro lugar.",
+  "features.domain.allowed": "autorizado",
+  "features.domain.blocked": "bloqueado",
+  "features.brand.title": "A sua marca",
+  "features.brand.desc": "Cores, título, avatar, posição e tema claro, escuro ou do sistema.",
+  "features.i18n.title": "Português e inglês",
+  "features.i18n.desc": "Textos da interface nos dois idiomas, trocáveis em tempo real.",
+  "features.markdown.title": "Markdown e código",
+  "features.markdown.desc": "Listas, tabelas, links e blocos de código aparecem formatados.",
+  "features.mobile.title": "Tela cheia no celular",
+  "features.mobile.desc": "Janela flutuante no desktop, tela cheia no celular.",
+
+  // Como funciona
+  "how.eyebrow": "Como funciona",
+  "how.title": "No ar em três passos",
+  "how.subtitle": "Do checkout à primeira resposta no seu site em poucos minutos.",
+  "how.step1.title": "Assine e receba sua chave",
+  "how.step1.desc":
+    "Escolha um plano, informe o domínio do seu site e comece o teste grátis. A chave de licença aparece na tela e chega por e-mail.",
+  "how.step2.title": "Instale e configure",
+  "how.step2.desc":
+    "Adicione o componente, cole a chave e descreva o seu negócio no prompt do sistema.",
+  "how.step3.title": "Publique",
+  "how.step3.desc":
+    "Faça o deploy como sempre. O assistente atende seus visitantes 24 horas por dia, com as cores da sua marca.",
+
+  // Playground
+  "playground.eyebrow": "Playground",
+  "playground.title": "Teste com as suas configurações",
+  "playground.subtitle":
+    "Mude as opções e o chat de demonstração no canto da tela muda na hora. O código fica pronto para copiar.",
+  "playground.settings": "Configurações",
+  "playground.reset": "Restaurar",
+  "playground.field.title": "Título",
+  "playground.field.subtitle": "Subtítulo",
+  "playground.field.initialMessage": "Mensagem inicial",
+  "playground.field.theme": "Tema",
+  "playground.field.language": "Idioma do widget",
+  "playground.field.position": "Posição",
+  "playground.field.color": "Cor primária",
+  "playground.theme.dark": "Escuro",
+  "playground.theme.light": "Claro",
+  "playground.theme.system": "Sistema",
+  "playground.language.pt": "Português",
+  "playground.language.en": "Inglês",
+  "playground.position.bottomRight": "Inferior direita",
+  "playground.position.bottomLeft": "Inferior esquerda",
+  "playground.position.topRight": "Superior direita",
+  "playground.position.topLeft": "Superior esquerda",
+  "playground.color.preset": "Usar a cor {color}",
+  "playground.color.custom": "Cor personalizada",
+  "playground.hint": "O chat de demonstração está no canto da tela. As respostas dele são simuladas.",
+  "playground.tab.code": "Código",
+  "playground.tab.install": "Instalação",
+  "playground.default.title": "Meu Assistente",
+  "playground.default.subtitle": "Responde na hora",
+  "playground.default.initialMessage": "Olá! Mude as configurações e veja a mágica ✨",
+  "playground.code.licenseComment": "Sua chave de licença EasyChat (IA incluída, sem backend)",
+  "playground.code.proxyComment": "...ou o seu próprio backend:",
+  "playground.install.step1": "1. Instale o pacote",
+  "playground.install.step2": "2. Importe o CSS uma vez (ex.: no main.tsx ou no app/layout.tsx)",
+  "playground.install.step3": "3. Adicione o componente com a sua chave de licença (veja a aba Código)",
+
+  // Casos de uso
+  "usecases.eyebrow": "Casos de uso",
+  "usecases.title": "Um widget, vários atendimentos",
+  "usecases.subtitle": "Exemplos do que o assistente faz com um bom prompt do sistema.",
+  "usecases.example": "Exemplo",
+  "usecases.prompt": "Prompt sugerido",
+  "usecases.store.title": "Loja virtual",
+  "usecases.store.desc": "Responde sobre frete, tamanhos e trocas, e indica o produto certo.",
+  "usecases.store.user": "O tênis preto veste normal?",
+  "usecases.store.bot":
+    "Ele é um pouco justo: a maioria dos clientes compra um número acima. Quer a tabela de medidas?",
+  "usecases.store.prompt":
+    "Você é o assistente da Loja Acme. Responda sobre frete (grátis acima de R$ 199, de 3 a 5 dias), trocas (30 dias) e tamanhos. Seja breve e simpático.",
+  "usecases.saas.title": "Suporte de SaaS",
+  "usecases.saas.desc": "Explica recursos e planos e guia o usuário nas tarefas mais comuns.",
+  "usecases.saas.user": "Como convido minha equipe?",
+  "usecases.saas.bot":
+    "Vá em Configurações → Equipe → Convidar e informe os e-mails. Os convites valem por 7 dias.",
+  "usecases.saas.prompt":
+    "Você é o assistente de suporte do TaskFlow, um app de gestão de projetos. Responda só sobre o produto, passo a passo. Se não souber, sugira o e-mail suporte@taskflow.com.",
+  "usecases.services.title": "Serviços com agendamento",
+  "usecases.services.desc":
+    "Tira dúvidas sobre serviços e preços e leva o visitante para a página de agendamento.",
+  "usecases.services.user": "Tem horário no sábado?",
+  "usecases.services.bot":
+    "Atendemos aos sábados, das 9h às 13h. Reserve seu horário na nossa página de agendamento e receba a confirmação por e-mail.",
+  "usecases.services.prompt":
+    "Você é o assistente da Clínica Sorriso. Informe os horários (seg. a sex., das 8h às 18h; sáb., das 9h às 13h), serviços e valores, e sempre convide o visitante a agendar em clinicasorriso.com.br/agendar.",
+
+  // Preços
+  "pricing.eyebrow": "Preços",
+  "pricing.title": "Planos simples, que crescem com você",
+  "pricing.subtitle": "IA incluída em todos os planos. Comece com {days} dias grátis e cancele quando quiser.",
+  "pricing.billing.label": "Período de cobrança",
+  "pricing.billing.month": "Mensal",
+  "pricing.billing.year": "Anual",
+  "pricing.billing.yearBadge": "2 meses grátis",
+  "pricing.currency.label": "Moeda",
+  "pricing.perMonth": "/mês",
+  "pricing.perYear": "/ano",
+  "pricing.yearEquivalent": "Equivale a {price}/mês",
+  "pricing.popular": "Mais escolhido",
+  "pricing.plan.starter.desc": "Para um site pessoal ou um pequeno negócio.",
+  "pricing.plan.pro.desc": "Para negócios em crescimento e agências com alguns sites.",
+  "pricing.plan.business.desc": "Para sites com muito tráfego e agências com muitos clientes.",
+  "pricing.feature.replies": "{count} respostas de IA por mês",
+  "pricing.feature.sitesOne": "1 site (domínio e subdomínios)",
+  "pricing.feature.sitesMany": "Até {count} sites",
+  "pricing.feature.ai": "IA incluída, sem chave de API",
+  "pricing.feature.widget": "Streaming, temas e Markdown",
+  "pricing.feature.support": "Suporte por e-mail",
+  "pricing.cta": "Começar {days} dias grátis",
+  "pricing.ctaNote": "Cartão necessário. Cancele antes do fim do teste e não pague nada.",
+  "pricing.free.title": "Open Source",
+  "pricing.free.price": "Grátis",
+  "pricing.free.desc":
+    "Use o componente com o seu próprio backend e provedor de IA. Licença MIT, sem chave de licença.",
+  "pricing.free.cta": "Ver no npm",
+  "pricing.compare.toggle": "Comparar planos",
+  "pricing.compare.feature": "Recurso",
+  "pricing.compare.replies": "Respostas de IA por mês",
+  "pricing.compare.sites": "Sites",
+  "pricing.compare.ai": "IA incluída",
+  "pricing.compare.widget": "Streaming, temas e Markdown",
+  "pricing.compare.trial": "{days} dias grátis",
+  "pricing.compare.support": "Suporte por e-mail",
+  "pricing.compare.included": "Incluído",
+  "pricing.trust.stripe": "Pagamento seguro pelo Stripe",
+  "pricing.trust.cancel": "Cancele quando quiser, em poucos cliques",
+  "pricing.trust.trial": "{days} dias grátis para testar",
+  "pricing.lifetimeNote": "Já tem licença vitalícia? Ela continua valendo, sem você precisar fazer nada.",
+  "pricing.canceled.title": "Pagamento cancelado",
+  "pricing.canceled.desc": "Nenhuma cobrança foi feita. Você pode escolher um plano de novo quando quiser.",
+
+  // Checkout
+  "checkout.title": "Configure o plano {plan}",
+  "checkout.description":
+    "Em quais sites você vai usar o EasyChat? A licença funciona nesses domínios, nos subdomínios e em localhost.",
+  "checkout.domains.label": "Domínios dos sites",
+  "checkout.domains.hint": "{used} de {max} sites. Pressione Enter ou vírgula para adicionar.",
+  "checkout.domains.placeholder": "exemplo.com.br",
+  "checkout.domains.add": "Adicionar",
+  "checkout.domains.remove": "Remover {domain}",
+  "checkout.error.invalid": "Informe um domínio válido, como exemplo.com.br.",
+  "checkout.error.local": "localhost e 127.0.0.1 já estão incluídos.",
+  "checkout.error.duplicate": "Esse domínio já está na lista.",
+  "checkout.error.limit": "O plano {plan} permite até {max} site(s). Escolha um plano maior para mais.",
+  "checkout.summary.title": "Resumo",
+  "checkout.summary.plan": "Plano",
+  "checkout.summary.price": "Valor",
+  "checkout.summary.note":
+    "Sites novos ganham {days} dias grátis. O Stripe mostra o valor final antes do pagamento.",
+  "checkout.extraSites": "Precisa de mais sites depois? É só responder o e-mail da licença.",
+  "checkout.submit": "Ir para o pagamento",
+  "checkout.processing": "Redirecionando…",
+  "checkout.cancel": "Cancelar",
+  "checkout.errorTitle": "Não foi possível iniciar o pagamento",
+  "checkout.errorDesc": "Confira os domínios e tente novamente. Se o problema continuar, fale com a gente.",
+
+  // FAQ
+  "faq.eyebrow": "FAQ",
+  "faq.title": "Perguntas frequentes",
+  "faq.subtitle": "Não achou sua resposta? Pergunte ao EasyBot no canto da tela ou fale com a gente.",
+  "faq.billing.q": "Como funcionam a cobrança e o teste grátis?",
+  "faq.billing.a":
+    "Os planos são cobrados por mês ou por ano no cartão, pelo Stripe. Sites que nunca tiveram licença ganham {days} dias grátis: você só paga se não cancelar antes do fim do teste. O teste inclui até {replies} respostas de IA.",
+  "faq.reply.q": "O que conta como uma resposta?",
+  "faq.reply.a":
+    "Cada resposta que a IA envia a um visitante conta como uma. Respostas que falham antes de aparecer qualquer texto não contam, nem as mensagens que os visitantes digitam.",
+  "faq.quota.q": "O que acontece quando a cota do mês acaba?",
+  "faq.quota.a":
+    "O chat pausa e os visitantes veem um aviso neutro de \"assistente indisponível\", sem cobrança extra. A cota renova todo dia 1º, ou na hora se você mudar para um plano maior.",
+  "faq.change.q": "Posso trocar de plano ou cancelar?",
+  "faq.change.a":
+    "Sim, quando quiser, no portal da assinatura (o link está no e-mail da licença). Ao cancelar, o chat continua funcionando até o fim do período já pago.",
+  "faq.sites.q": "Como adiciono ou troco sites?",
+  "faq.sites.a":
+    "Cada site é um domínio com os subdomínios, e localhost sempre funciona. Você escolhe os domínios no checkout. Para adicionar ou trocar sites depois, responda o e-mail da licença ou fale com a gente.",
+  "faq.lifetime.q": "Comprei a licença vitalícia. O que muda?",
+  "faq.lifetime.a":
+    "Nada: sua chave, seu site e seu chat continuam funcionando. As licenças vitalícias só passam a ter um limite de uso justo e generoso, avisado antes por e-mail.",
+  "faq.ownBackend.q": "Posso usar meu próprio backend e provedor de IA?",
+  "faq.ownBackend.a":
+    "Sim. O componente é grátis e tem licença MIT: aponte api.proxyUrl para o seu servidor e use qualquer provedor, sem licença. Os planos são para quem quer a IA hospedada.",
+  "faq.frameworks.q": "Funciona com Next.js?",
+  "faq.frameworks.a":
+    "Sim. Funciona com React 18 e 19 no Next.js (App Router e Pages Router), Vite, Remix e Astro. O pacote já vem com a diretiva \"use client\".",
+  "faq.data.q": "O que acontece com as conversas dos visitantes?",
+  "faq.data.a":
+    "Não guardamos o conteúdo das mensagens. De cada resposta, só registramos metadados técnicos (horário, quantidade de tokens, domínio de origem, IP e navegador) para cobrança e prevenção de abuso.",
+
+  // CTA final
+  "finalCta.title": "Coloque um assistente de IA no seu site hoje",
+  "finalCta.subtitle": "{days} dias grátis, instalação em minutos, cancele quando quiser.",
+  "finalCta.primary": "Começar teste grátis",
+  "finalCta.secondary": "Fale com a gente",
+
+  // Rodapé
+  "footer.tagline": "O widget de chat com IA para React, com a IA incluída.",
+  "footer.product": "Produto",
+  "footer.developers": "Desenvolvedores",
+  "footer.docs": "Documentação",
+  "footer.npm": "Pacote npm",
+  "footer.company": "Empresa",
+  "footer.about": "Sobre",
+  "footer.contact": "Contato",
+  "footer.account": "Conta",
+  "footer.manage": "Gerenciar assinatura",
+  "footer.support": "Suporte por e-mail",
+  "footer.rights": "Todos os direitos reservados.",
+
+  // Chamada para o EasyBot
+  "chatCta.label": "Tire dúvidas com a IA aqui",
+
+  // EasyBot (widget de vendas da landing)
+  "bot.subtitle": "Dúvidas sobre o EasyChat?",
+  "bot.initialMessage": "Olá! Quer saber como o EasyChat funciona ou qual plano combina com você?",
+
+  // Página de sucesso
+  "success.loading.title": "Finalizando seu pedido…",
+  "success.loading.desc": "Estamos gerando sua chave de licença. Leva poucos segundos.",
+  "success.error.title": "Não conseguimos carregar sua licença",
+  "success.error.desc":
+    "Seu pagamento está seguro. A chave também é enviada para o seu e-mail; se ela não chegar em alguns minutos, fale com a gente.",
+  "success.error.cta": "Falar com o suporte",
+  "success.title.trial": "Seu teste grátis começou!",
+  "success.title.active": "Sua assinatura está ativa!",
+  "success.title.lifetime": "Pagamento confirmado!",
+  "success.subtitle": "Boas-vindas ao EasyChat {plan}.",
+  "success.subtitleLifetime": "Boas-vindas ao EasyChat.",
+  "success.key.label": "Sua chave de licença",
+  "success.copy": "Copiar",
+  "success.copied": "Copiado!",
+  "success.copyToast": "Chave de licença copiada.",
+  "success.emailNote": "Também enviamos esta chave para o seu e-mail.",
+  "success.trialBadge": "Teste grátis",
+  "success.plan.label": "Plano",
+  "success.plan.quota": "{count} respostas de IA por mês",
+  "success.trialEnds": "Grátis até {date}, com até {count} respostas.",
+  "success.renews": "Renova em {date}.",
+  "success.endsOn": "Termina em {date}.",
+  "success.domains.label": "Sites autorizados",
+  "success.domains.local": "Além de localhost e 127.0.0.1 para desenvolvimento.",
+  "success.install.title": "Adicione ao seu site",
+  "success.docs": "Ler a documentação",
+  "success.manage": "Gerenciar assinatura",
+  "success.home": "Voltar ao início",
+
+  // Sobre
+  "about.eyebrow": "Sobre",
+  "about.title": "Sobre o EasyChat",
+  "about.subtitle": "Simplificando o atendimento com IA para desenvolvedores React.",
+  "about.story.title": "Nossa história",
+  "about.story.p1":
+    "O EasyChat nasceu de uma necessidade real. Como desenvolvedores, estávamos cansados de integrações complexas só para colocar um chat de IA simples nos sites dos nossos clientes.",
+  "about.story.p2":
+    "Queríamos algo plug-and-play, seguro por padrão e totalmente personalizável, sem precisar lutar contra a biblioteca.",
+  "about.story.p3":
+    "Hoje o componente é open source, e a IA hospedada é oferecida por assinatura para continuar no ar e evoluindo.",
+  "about.values.title": "Nossos valores",
+  "about.values.simplicity.title": "Simplicidade primeiro",
+  "about.values.simplicity.desc": "Um componente e uma chave. Sem maratona de configuração.",
+  "about.values.dx.title": "Experiência do desenvolvedor",
+  "about.values.dx.desc": "Tipado, documentado e previsível, com padrões sensatos.",
+  "about.values.privacy.title": "Privacidade e segurança",
+  "about.values.privacy.desc": "As chaves ficam no servidor e o conteúdo das mensagens não é guardado.",
+
+  // Contato
+  "contact.eyebrow": "Contato",
+  "contact.title": "Fale com a gente",
+  "contact.desc": "Dúvidas sobre planos, inclusão de sites ou suporte técnico? Mande uma mensagem.",
+  "contact.whatsapp": "Conversar no WhatsApp",
+  "contact.email": "Enviar um e-mail",
+
+  // 404
+  "notFound.title": "Página não encontrada",
+  "notFound.desc":
+    "Parece que a conversa parou por aqui. A página que você procura não existe ou mudou de lugar.",
+  "notFound.cta": "Voltar ao início",
+};

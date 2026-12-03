@@ -2,49 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
+/*
+ * Sistema visual (somente tema escuro). Todas as cores em HSL, consumidas pelo Tailwind
+ * via tokens (`bg-primary`, `text-muted-foreground`...). A cor da marca também está em
+ * `src/config/brand.ts` (o widget e o <meta theme-color> precisam dela em hex): mudou
+ * `--primary`, mude lá.
+ */
 @layer base {
   :root {
-    --background: 0 0% 6%;
+    --background: 240 10% 4%;
     --foreground: 0 0% 98%;
 
-    --card: 0 0% 8%;
+    --card: 240 7% 7%;
     --card-foreground: 0 0% 98%;
 
-    --popover: 0 0% 8%;
+    --popover: 240 7% 7%;
     --popover-foreground: 0 0% 98%;
 
+    /* Ciano da marca */
     --primary: 188 95% 52%;
-    --primary-foreground: 0 0% 6%;
+    --primary-foreground: 240 10% 4%;
 
-    --secondary: 260 70% 60%;
+    /* Superfície neutra (variante `secondary` do shadcn) */
+    --secondary: 240 5% 13%;
     --secondary-foreground: 0 0% 98%;
 
-    --muted: 0 0% 12%;
-    --muted-foreground: 0 0% 60%;
+    /* Violeta do gradiente da marca */
+    --violet: 260 75% 66%;
 
-    --accent: 188 95% 52%;
-    --accent-foreground: 0 0% 6%;
+    --muted: 240 5% 11%;
+    /* ~7:1 sobre o fundo: passa no AA mesmo em texto pequeno */
+    --muted-foreground: 240 5% 68%;
 
-    --destructive: 0 84% 60%;
+    --accent: 240 5% 14%;
+    --accent-foreground: 0 0% 98%;
+
+    --success: 152 60% 50%;
+    --success-foreground: 240 10% 4%;
+
+    --destructive: 0 72% 56%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
+    --border: 240 5% 15%;
+    --input: 240 5% 17%;
     --ring: 188 95% 52%;
 
     --radius: 0.75rem;
+    --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    --gradient-primary: linear-gradient(135deg, hsl(188 95% 52%), hsl(260 70% 60%));
-    --gradient-card: linear-gradient(180deg, hsl(0 0% 10%), hsl(0 0% 6%));
-    
-    --shadow-glow: 0 0 40px hsl(188 95% 52% / 0.2);
-    --shadow-card: 0 10px 40px hsl(0 0% 0% / 0.5);
-    
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --gradient-brand: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--violet)));
+    --shadow-glow: 0 0 0 1px hsl(var(--primary) / 0.18), 0 12px 48px -12px hsl(var(--primary) / 0.35);
+    --shadow-card: 0 1px 0 0 hsl(0 0% 100% / 0.04) inset, 0 16px 48px -24px hsl(0 0% 0% / 0.8);
   }
 }
 
@@ -53,17 +61,53 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground font-sans antialiased;
+  html {
+    color-scheme: dark;
   }
 
-  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
-  
-  body {
-    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
-  code {
-    font-family: 'Fira Code', 'Courier New', monospace;
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  /* Âncoras (#pricing, #faq...) não ficam escondidas atrás da navegação fixa */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background-image: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Grade sutil que some nas bordas (fundo do hero e das seções de destaque) */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.7) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.7) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 75%);
+  }
+
+  /* Brilho difuso da marca atrás de um bloco */
+  .bg-glow {
+    background:
+      radial-gradient(40% 50% at 30% 40%, hsl(var(--primary) / 0.16), transparent 70%),
+      radial-gradient(40% 50% at 70% 60%, hsl(var(--violet) / 0.14), transparent 70%);
   }
 }
