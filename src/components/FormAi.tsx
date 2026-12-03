@@ -3,7 +3,7 @@ import { useAIForm } from '@ejunior95/formai-react';
 import { IMaskInput } from 'react-imask';
 import { Input } from "@/components/ui/input";
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Loader } from 'lucide-react';
 
 type MaskPatterns = FormAIOptions['maskPatterns'];
@@ -14,6 +14,69 @@ interface FieldTesterProps {
     onChange?: (value: string) => void;
     onValidate?: (isValid: boolean) => void;
     onEnter?: () => void;
+}
+
+// Espelha o `normalizeDomain` do back (src/common/domain.ts): aceita "https://Site.com/", "site.com:8080" etc.
+const HOSTNAME_PATTERN =
+    /^(localhost|(\d{1,3}\.){3}\d{1,3}|([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,62})$/;
+
+function isValidDomain(input: string): boolean {
+    const trimmed = input.trim().toLowerCase();
+    if (!trimmed) return false;
+    const withProtocol = /^[a-z][a-z0-9+.-]*:\/\//.test(trimmed) ? trimmed : `https://${trimmed}`;
+    try {
+        return HOSTNAME_PATTERN.test(new URL(withProtocol).hostname);
+    } catch {
+        return false;
+    }
+}
+
+/**
+ * Campo de domínio comum, usado quando o FormAI está indisponível
+ * (sem isso o modal de compra ficaria sem campo e a venda travaria).
+ */
+function FallbackDomainInput({
+    onChange,
+    onValidate,
+    onEnter,
+}: Pick<FieldTesterProps, 'onChange' | 'onValidate' | 'onEnter'>) {
+    const { language } = useLanguage();
+    const [value, setValue] = useState('');
+    const [touched, setTouched] = useState(false);
+
+    const isValid = isValidDomain(value);
+    const showError = touched && !isValid;
+
+    useEffect(() => {
+        onValidate?.(isValid);
+    }, [isValid, onValidate]);
+
+    return (
+        <div>
+            <Input
+                id="domain-input"
+                placeholder={language === 'pt' ? "exemplo.com.br" : "example.com"}
+                value={value}
+                onChange={(e) => {
+                    setValue(e.target.value);
+                    onChange?.(e.target.value);
+                }}
+                onBlur={() => setTouched(true)}
+                onKeyDown={(e) => {
+                    if (e.key !== 'Enter') return;
+                    e.preventDefault();
+                    if (isValid) onEnter?.();
+                    else setTouched(true);
+                }}
+                className={showError ? 'border-red-500' : ''}
+            />
+            {showError && (
+                <span className="text-xs text-red-500 mt-1 block">
+                    {language === 'pt' ? 'Informe um domínio válido (ex: meudominio.com).' : 'Enter a valid domain (e.g., mydomain.com).'}
+                </span>
+            )}
+        </div>
+    );
 }
 
 function FieldTester({
@@ -35,12 +98,16 @@ function FieldTester({
     });
     const { language } = useLanguage();
 
+    // FormAI indisponível (falhou ao gerar a config): o campo comum assume a validação.
+    const useFallback = !loading && !config;
+
     useEffect(() => {
+        if (useFallback) return;
         if (onValidate) {
             const isValid = !error && value && value.trim().length > 0;
             onValidate(!!isValid);
         }
-    }, [error, value, onValidate]);
+    }, [error, value, onValidate, useFallback]);
 
     const handleChange = (newValue: string) => {
         setValue(newValue);
@@ -90,9 +157,17 @@ function FieldTester({
         );
     }
 
-    if (!config) {
-        return <div className="text-red-500 text-sm">Erro: {error || "Falha na configuração."}</div>;
+    if (useFallback) {
+        return (
+            <FallbackDomainInput
+                onChange={onChange}
+                onValidate={onValidate}
+                onEnter={onEnter}
+            />
+        );
     }
+
+    if (!config) return null;
 
     // console.log('Configuração da IA: ', JSON.stringify(config, null, 2));
 
