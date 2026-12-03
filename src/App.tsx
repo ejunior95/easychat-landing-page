@@ -1,147 +1,138 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import { EasyChat } from '@ejunior95/easy-chat';
-import '@ejunior95/easy-chat/dist/style.css';
-import { ChatCTA } from "@/components/ChatCta";
-import { LanguageProvider, useLanguage } from "./contexts/LanguageContext";
+import { lazy, Suspense, useEffect, useMemo, useRef } from "react";
+import { BrowserRouter, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
-import { ChatProvider, useChatContext } from "./contexts/ChatContext";
-import Success from "./pages/Success";
+import { EasyChat, type EasyChatConfig } from "@ejunior95/easy-chat";
+import "@ejunior95/easy-chat/dist/style.css";
+import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { ChatCTA } from "@/components/ChatCta";
+import { LanguageProvider, useLanguage } from "@/contexts/LanguageContext";
+import { ChatProvider, useChatContext } from "@/contexts/ChatContext";
+import { BRAND_PRIMARY_HEX } from "@/config/brand";
+import { buildSalesPrompt } from "@/config/easybot";
+import { EASYCHAT_LICENSE } from "@/config/env";
+import { cn } from "@/lib/utils";
+import Index from "./pages/Index";
 
-const queryClient = new QueryClient();
+// Fora da home: carregadas sob demanda (a home é a página de entrada de quase todo mundo)
+const About = lazy(() => import("./pages/About"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Success = lazy(() => import("./pages/Success"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
-const salesSystemPromptPT = `
-Você é o EasyBot, o assistente virtual oficial da biblioteca EasyChat.
-Sua missão é ajudar desenvolvedores a entenderem os benefícios desta lib e tirarem dúvidas técnicas.
+const PageFallback = () => <div className="min-h-screen bg-background" />;
 
----
-BASE DE CONHECIMENTO:
+/**
+ * Âncoras (`/#pricing`) funcionam de qualquer página: espera a seção existir e rola até
+ * ela. Sem hash, volta ao topo só quando a página muda.
+ */
+const ScrollToHash = () => {
+  const { pathname, hash, key } = useLocation();
+  const previousPath = useRef(pathname);
 
-1. O QUE É:
-   - Um componente React (Widget de Chat) plug-and-play.
-   - Conecta o chat a um assistente de IA por um backend seguro (proxy), sem expor chaves no front-end.
+  useEffect(() => {
+    const pathChanged = previousPath.current !== pathname;
+    previousPath.current = pathname;
 
-2. DIFERENCIAIS TÉCNICOS (Venda isso!):
-   - Segurança: Arquitetura de Proxy embutida (Sua API Key nunca fica exposta no front).
-   - Design: Temas Light/Dark/System e totalmente customizável via CSS/Props.
-   - Mobile: Responsividade nativa (vira tela cheia no celular).
-   - TypeScript: Tipagem completa inclusa.
-   - Markdown: Renderiza códigos e listas perfeitamente.
+    if (!hash) {
+      if (pathChanged) window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
 
-3. PREÇOS (Moedas: USD e BRL):
-   - Versão Grátis (Open Source): O dev usa a própria API Key.
-   - Licença Vitalícia (Lifetime Pro):
-     - Valor: $29 USD ou R$ 49,90 BRL (Pagamento único).
-     - Benefícios: Projetos ilimitados, uso comercial, atualizações gratuitas para sempre.
+    const id = decodeURIComponent(hash.slice(1));
+    let frame = 0;
+    let tries = 0;
+    const scrollWhenReady = () => {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ block: "start" });
+        return;
+      }
+      // A rota pode ainda estar carregando (lazy): tenta por ~2 s
+      if (tries++ < 120) frame = requestAnimationFrame(scrollWhenReady);
+    };
+    scrollWhenReady();
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, hash, key]);
 
----
-PNL E COMPORTAMENTO:
-- Seja amigável, direto e use emojis ocasionalmente.
-- Se perguntarem "Como instalar?", responda apenas: \`npm install @ejunior95/easy-chat\`
-- Se perguntarem sobre tecnologias, diga que é compatível com React 18, 19, Next.js, Vite, etc.
-- Sempre que falar de preço, enfatize que é **PAGAMENTO ÚNICO** (sem mensalidade).
-`;
-const salesSystemPromptEN = `
-You are EasyBot, the official virtual assistant of the EasyChat library.
-Your mission is to help developers understand the benefits of this lib and answer technical questions.
+  return null;
+};
 
----
-KNOWLEDGE BASE:
-
-1. WHAT IT IS:
-   - A plug-and-play React Component (Chat Widget).
-   - Connects the chat to an AI assistant through a secure backend (proxy), without exposing keys in the front end.
-
-2. TECHNICAL DIFFERENTIATORS (Sell this!):
-   - Security: Built-in Proxy Architecture (Your API Key is never exposed on the frontend).
-   - Design: Light/Dark/System themes and fully customizable via CSS/Props.
-   - Mobile: Native responsiveness (becomes full screen on mobile).
-   - TypeScript: Full typing included.
-   - Markdown: Renders code and lists perfectly.
-
-3. PRICING (Currencies: USD and BRL):
-   - Free Version (Open Source): The dev uses their own API Key.
-   - Lifetime License (Lifetime Pro):
-     - Price: $29 USD or R$ 49.90 BRL (One-time payment).
-     - Benefits: Unlimited projects, commercial use, free updates forever.
-
----
-NLP AND BEHAVIOR:
-- Be friendly, direct, and use emojis occasionally.
-- If asked "How to install?", reply only: 'npm install @ejunior95/easy-chat'
-  - If asked about technologies, state that it is compatible with React 18, 19, Next.js, Vite, etc.
-- Whenever mentioning price, emphasize that it is a ** ONE - TIME PAYMENT ** (no monthly fees).
-`;
-
-// const handleHistoryChange = (messages) => {
-//   console.log("Current Chat History:", messages);
-// };
-
+/** Páginas com o EasyBot (widget de vendas) no canto da tela. */
 const MainLayout = () => {
-  const { language } = useLanguage();
+  const { t, language } = useLanguage();
   const { isPlaygroundVisible } = useChatContext();
-  const licenseKey = import.meta.env.VITE_EASYCHAT_LICENSE;
+
+  const config = useMemo<EasyChatConfig>(
+    () => ({
+      title: "EasyBot",
+      subtitle: t("bot.subtitle"),
+      position: "bottom-right",
+      primaryColor: BRAND_PRIMARY_HEX,
+      theme: "dark",
+      language,
+      systemPrompt: buildSalesPrompt(language),
+      initialMessage: t("bot.initialMessage"),
+      licenseKey: EASYCHAT_LICENSE,
+    }),
+    [t, language],
+  );
 
   return (
     <>
-      <Outlet />
-      
-      <div 
-        className={`transition-[opacity,visibility] duration-300 ${
-          isPlaygroundVisible
-            ? 'opacity-0 invisible pointer-events-none'
-            : 'opacity-100 visible pointer-events-auto'
-        }`}
+      <Suspense fallback={<PageFallback />}>
+        <Outlet />
+      </Suspense>
+      {/* O playground da home tem o próprio widget: o EasyBot sai de cena enquanto ele aparece */}
+      <div
+        className={cn(
+          "transition-[opacity,visibility] duration-300",
+          isPlaygroundVisible ? "pointer-events-none invisible opacity-0" : "visible opacity-100",
+        )}
       >
         <ChatCTA />
-        <EasyChat
-          key={language}
-          config={{
-            title: "EasyBot 🤖",
-            position: "bottom-right",
-            primaryColor: "#0067E2",
-            theme: "dark",
-            language: language,
-            systemPrompt: language === 'pt' ? salesSystemPromptPT : salesSystemPromptEN,
-            initialMessage: language === 'pt' ? "Olá! Precisa de alguma ajuda com o EasyChat?" : "Hi there! Need some help with EasyChat?",
-            licenseKey
-          }}
-        />
+        <EasyChat key={language} config={config} />
       </div>
     </>
   );
 };
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
+  <LanguageProvider>
     <TooltipProvider>
       <ChatProvider>
-        <Toaster />
-        <Sonner />
+        {/* No topo: embaixo, à direita, o toast cobriria o launcher do EasyBot */}
+        <Toaster position="top-center" theme="dark" style={{ fontFamily: "inherit" }} />
         <Analytics />
-        <LanguageProvider>
-          <BrowserRouter>
-            <Routes>
-              <Route element={<MainLayout />}>
-                <Route path="/" element={<Index />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/contact" element={<Contact />} />
-              </Route>
-              <Route path="/success" element={<Success />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </BrowserRouter>
-        </LanguageProvider>
+        <BrowserRouter>
+          <ScrollToHash />
+          <Routes>
+            <Route element={<MainLayout />}>
+              <Route path="/" element={<Index />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
+            </Route>
+            <Route
+              path="/success"
+              element={
+                <Suspense fallback={<PageFallback />}>
+                  <Success />
+                </Suspense>
+              }
+            />
+            <Route
+              path="*"
+              element={
+                <Suspense fallback={<PageFallback />}>
+                  <NotFound />
+                </Suspense>
+              }
+            />
+          </Routes>
+        </BrowserRouter>
       </ChatProvider>
     </TooltipProvider>
-  </QueryClientProvider>
+  </LanguageProvider>
 );
 
 export default App;
