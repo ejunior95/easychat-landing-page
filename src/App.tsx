@@ -26,7 +26,7 @@ BASE DE CONHECIMENTO:
 
 1. O QUE É:
    - Um componente React (Widget de Chat) plug-and-play.
-   - Funciona como um wrapper seguro para a API da OpenAI.
+   - Conecta o chat a um assistente de IA por um backend seguro (proxy), sem expor chaves no front-end.
 
 2. DIFERENCIAIS TÉCNICOS (Venda isso!):
    - Segurança: Arquitetura de Proxy embutida (Sua API Key nunca fica exposta no front).
@@ -57,7 +57,7 @@ KNOWLEDGE BASE:
 
 1. WHAT IT IS:
    - A plug-and-play React Component (Chat Widget).
-   - Works as a secure wrapper for the OpenAI API.
+   - Connects the chat to an AI assistant through a secure backend (proxy), without exposing keys in the front end.
 
 2. TECHNICAL DIFFERENTIATORS (Sell this!):
    - Security: Built-in Proxy Architecture (Your API Key is never exposed on the frontend).
@@ -94,10 +94,10 @@ const MainLayout = () => {
       <Outlet />
       
       <div 
-        className={`transition-opacity duration-300 ${
-          isPlaygroundVisible 
-            ? 'opacity-0 pointer-events-none' 
-            : 'opacity-100 pointer-events-auto'
+        className={`transition-[opacity,visibility] duration-300 ${
+          isPlaygroundVisible
+            ? 'opacity-0 invisible pointer-events-none'
+            : 'opacity-100 visible pointer-events-auto'
         }`}
       >
         <ChatCTA />
