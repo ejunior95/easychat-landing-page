@@ -3,7 +3,7 @@
   "author": "Edvaldo de Ramos Junior",
   "description": "Demo application for Easy Chat component library",
   "private": true,
-  "version": "1.0.3",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -13,7 +13,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@ejunior95/easy-chat": "^1.1.0",
+    "@ejunior95/easy-chat": "^1.2.0",
     "@ejunior95/formai-core": "^0.1.1",
     "@ejunior95/formai-react": "^0.1.1",
     "@hookform/resolvers": "^3.10.0",
