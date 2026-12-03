@@ -6,7 +6,7 @@
 
 **The secure, plug-and-play AI Chat Widget for React.**
 
-Add a ChatGPT-powered assistant to your application in seconds, without exposing your API Keys.
+Add an AI assistant to your application in seconds, without exposing your API keys.
 
 ## ✨ Features
 
@@ -14,7 +14,7 @@ Add a ChatGPT-powered assistant to your application in seconds, without exposing
 - 📝 **Markdown Support:** Bot responses are rendered with Markdown (code blocks, bold, lists, etc).
 - 🌍 **Multi-language:** Built-in support for Portuguese (pt) and English (en).
 - 🌗 **Themeable:** Built-in Dark, Light, and System modes.
-- 🔒 **Security First:** Built-in support for Proxy/Backend architecture (hide your OpenAI API Key).
+- 🔒 **Security First:** Built-in support for Proxy/Backend architecture (your AI provider key never reaches the browser).
 - 📱 **Fully Responsive:** Mobile-optimized UX with full-screen mode and smooth animations.
 - 🧠 **Smart Context:** Define your bot's personality with custom systemPrompts.
 - 💾 **History Tracking:** Access the chat history in real-time via callback.
@@ -183,7 +183,7 @@ Regarding colors, you can force a theme or let the widget respect the user's OS 
 
 ## 🔒 Architecture & Security
 
-Unlike other libraries that force you to expose your `OPENAI_API_KEY` on the frontend (which is dangerous), **Easy Chat** is designed to work with a simple Proxy Server.
+Unlike other libraries that force you to expose your AI provider API key on the frontend (which is dangerous), **Easy Chat** is designed to work with a simple Proxy Server.
 
 **How to set up the Proxy?** You can create a simple Vercel Function or Node.js server to act as a middleman. The library automatically sends custom headers if you provide keys in the config.
 

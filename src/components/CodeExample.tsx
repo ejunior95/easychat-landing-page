@@ -129,11 +129,10 @@ function App() {
           theme: "${config.theme}",
           language: "${config.language}",
           initialMessage: "${config.initialMessage}",
-          // Use your own proxy or backend
-          api: {
-            useProxy: true,
-            proxyUrl: "https://your-proxy-url.com/api" 
-          }
+          // EasyChat Pro license (official proxy, no backend needed)...
+          licenseKey: "EC-XXXXXXXXXXXXXXXXXXXXXXXX",
+          // ...or use your own backend instead:
+          // api: { proxyUrl: "https://your-proxy-url.com/api" }
         }} 
       />
     </div>
