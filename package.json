@@ -13,7 +13,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@ejunior95/easy-chat": "^1.1.0",
+    "@ejunior95/easy-chat": "^1.2.0",
     "@ejunior95/formai-core": "^0.1.1",
     "@ejunior95/formai-react": "^0.1.1",
     "@hookform/resolvers": "^3.10.0",
