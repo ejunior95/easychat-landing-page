@@ -283,7 +283,7 @@ export const pt: Record<TranslationKey, string> = {
   "chatCta.label": "Tire dúvidas com a IA aqui",
 
   // EasyBot (widget de vendas da landing)
-  "bot.subtitle": "Dúvidas sobre o EasyChat?",
+  "bot.subtitle": "Online",
   "bot.initialMessage": "Olá! Quer saber como o EasyChat funciona ou qual plano combina com você?",
 
   // Página de sucesso
