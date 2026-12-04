@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useInView } from "framer-motion";
 import { EasyChat, type EasyChatConfig } from "@ejunior95/easy-chat";
 import { Info, RotateCcw, SlidersHorizontal } from "lucide-react";
@@ -131,14 +132,19 @@ export function App() {
 
   return (
     <Section id="playground" ref={sectionRef} aria-labelledby="playground-title" className="border-t">
-      <div
-        className={cn(
-          "transition-opacity duration-500",
-          isInView ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
-        )}
-      >
-        <EasyChat key={settings.language} config={widgetConfig} />
-      </div>
+      {/* Portal no body: dentro da <section class="isolate"> o widget ficaria preso ao contexto de
+          empilhamento dela e a navbar (z-50) cobriria o botão de fechar da folha em tela cheia (mobile) */}
+      {createPortal(
+        <div
+          className={cn(
+            "transition-opacity duration-500",
+            isInView ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
+          )}
+        >
+          <EasyChat key={settings.language} config={widgetConfig} />
+        </div>,
+        document.body,
+      )}
 
       <SectionHeader
         titleId="playground-title"
