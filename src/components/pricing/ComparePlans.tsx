@@ -35,7 +35,7 @@ export const ComparePlans = () => {
       </CollapsibleTrigger>
       <CollapsibleContent>
         <div className="mt-4 overflow-x-auto rounded-xl border">
-          <table className="w-full min-w-[520px] text-sm">
+          <table className="w-full min-w-[520px] text-sm lg:text-base">
             <thead className="bg-muted/40">
               <tr>
                 <th scope="col" className="px-4 py-3 text-left font-medium">

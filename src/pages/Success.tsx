@@ -15,6 +15,7 @@ import { BRAND_PRIMARY_HEX, BRAND_VIOLET_HEX } from "@/config/brand";
 import { API_BASE_URL, STRIPE_PORTAL_URL } from "@/config/env";
 import { DOCS_URL, INSTALL_COMMAND } from "@/config/links";
 import { PLAN_NAMES, isPlanId } from "@/config/plans";
+import { quickStartSnippet } from "@/config/snippets";
 import { isLocalHost } from "@/lib/domain";
 import { formatDate, formatNumber } from "@/lib/format";
 
@@ -198,19 +199,7 @@ const LicenseDetails = ({ license }: { license: LicenseResponse }) => {
     if (await copy(license.key)) toast.success(t("success.copied"), { description: t("success.copyToast") });
   };
 
-  const snippet = `import { EasyChat } from '@ejunior95/easy-chat';
-import '@ejunior95/easy-chat/dist/style.css';
-
-export function App() {
-  return (
-    <EasyChat
-      config={{
-        licenseKey: "${license.key}",
-        systemPrompt: "...",
-      }}
-    />
-  );
-}`;
+  const snippet = quickStartSnippet(license.key);
 
   return (
     <div className="space-y-10">

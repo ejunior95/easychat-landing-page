@@ -29,7 +29,9 @@ export const en = {
     "One component, one license key. No backend to build and no AI API key to manage: the AI is included.",
   "hero.cta.primary": "Start free trial",
   "hero.cta.secondary": "Read the docs",
-  "hero.trust": "{days} days free · cancel anytime · MIT-licensed code",
+  "hero.trust.trial": "{days} days free",
+  "hero.trust.cancel": "Cancel anytime",
+  "hero.trust.mit": "Open source (MIT)",
 
   // Copiar
   "copy.copy": "Copy",
@@ -38,14 +40,17 @@ export const en = {
 
   // Conversa de demonstração do hero
   "demo.label": "Example conversation with the EasyChat widget",
+  "demo.url": "yourstore.com",
   "demo.botName": "Store assistant",
   "demo.status": "Online",
+  "demo.welcome": "Hi! I can help with shipping, returns and orders.",
   "demo.user1": "Do you ship to Rio de Janeiro?",
   "demo.bot1":
     "Yes! Delivery to Rio takes 3 to 5 business days, and shipping is free on orders over $50.",
   "demo.user2": "And can I return it if it doesn't fit?",
   "demo.bot2": "Of course. You have 30 days to exchange or return it, and the first exchange is on us.",
   "demo.placeholder": "Type your message…",
+  "demo.poweredBy": "Powered by EasyChat",
 
   // Faixa de tecnologias
   "tech.label": "Works with your stack",
@@ -126,9 +131,9 @@ export const en = {
   "playground.default.initialMessage": "Hi! Change the settings and watch me update ✨",
   "playground.code.licenseComment": "Your EasyChat license key (AI included, no backend)",
   "playground.code.proxyComment": "...or your own backend:",
-  "playground.install.step1": "1. Install the package",
-  "playground.install.step2": "2. Import the CSS once (e.g. in main.tsx or app/layout.tsx)",
-  "playground.install.step3": "3. Add the component with your license key (see the Code tab)",
+  "playground.install.step1": "Install the package",
+  "playground.install.step2": "Import the CSS once (e.g. in main.tsx or app/layout.tsx)",
+  "playground.install.step3": "Add the component with your license key",
 
   // Casos de uso
   "usecases.eyebrow": "Use cases",

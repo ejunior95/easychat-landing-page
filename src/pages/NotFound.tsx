@@ -23,7 +23,7 @@ const NotFound = () => {
           <Logo />
         </Link>
       </header>
-      <main id="main" className="container flex flex-1 items-center justify-center pb-24">
+      <main id="main" className="container flex max-w-6xl flex-1 items-center justify-center pb-24">
         <Reveal className="max-w-md space-y-5 text-center">
           <p className="text-gradient font-mono text-7xl font-semibold tracking-tight">404</p>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t("notFound.title")}</h1>

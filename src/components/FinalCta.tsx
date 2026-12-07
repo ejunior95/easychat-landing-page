@@ -10,16 +10,18 @@ export const FinalCta = () => {
   const { t } = useLanguage();
 
   return (
-    <Section aria-labelledby="final-cta-title" className="pt-0 sm:pt-0">
+    <Section aria-labelledby="final-cta-title" className="pt-0 sm:pt-0 lg:pt-0">
       <Reveal>
         <div className="relative overflow-hidden rounded-2xl border bg-card px-6 py-14 text-center sm:px-12 sm:py-20">
           <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
           <div className="bg-glow pointer-events-none absolute inset-0" aria-hidden="true" />
-          <div className="relative mx-auto max-w-2xl space-y-5">
-            <h2 id="final-cta-title" className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
+          <div className="relative mx-auto max-w-2xl space-y-5 lg:max-w-3xl">
+            <h2 id="final-cta-title" className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
               {t("finalCta.title")}
             </h2>
-            <p className="text-pretty text-muted-foreground sm:text-lg">{t("finalCta.subtitle", { days: TRIAL_DAYS })}</p>
+            <p className="text-pretty text-muted-foreground sm:text-lg lg:text-xl">
+              {t("finalCta.subtitle", { days: TRIAL_DAYS })}
+            </p>
             <div className="flex flex-col items-center justify-center gap-3 pt-3 sm:flex-row">
               <Button asChild size="lg" className="w-full sm:w-auto">
                 <Link to="/#pricing">
