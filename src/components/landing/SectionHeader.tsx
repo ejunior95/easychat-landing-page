@@ -24,23 +24,23 @@ export const SectionHeader = ({
 }: SectionHeaderProps) => (
   <Reveal
     className={cn(
-      "mb-12 space-y-4 sm:mb-16",
-      align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl",
+      "mb-12 space-y-4 sm:mb-16 lg:space-y-5",
+      align === "center" ? "mx-auto max-w-2xl text-center lg:max-w-3xl" : "max-w-2xl lg:max-w-3xl",
       className,
     )}
   >
     {eyebrow && (
-      <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-primary">{eyebrow}</p>
+      <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-primary lg:text-sm">{eyebrow}</p>
     )}
     <Heading
       id={titleId}
       className={cn(
         "text-balance font-semibold tracking-tight",
-        Heading === "h1" ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl",
+        Heading === "h1" ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl lg:text-5xl",
       )}
     >
       {title}
     </Heading>
-    {subtitle && <p className="text-pretty text-base text-muted-foreground sm:text-lg">{subtitle}</p>}
+    {subtitle && <p className="text-pretty text-base text-muted-foreground sm:text-lg lg:text-xl">{subtitle}</p>}
   </Reveal>
 );

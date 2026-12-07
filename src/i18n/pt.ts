@@ -27,7 +27,9 @@ export const pt: Record<TranslationKey, string> = {
     "Um componente, uma chave de licença. Sem backend para construir e sem chave de API de IA para gerenciar: a IA já vem incluída.",
   "hero.cta.primary": "Começar teste grátis",
   "hero.cta.secondary": "Ver documentação",
-  "hero.trust": "{days} dias grátis · cancele quando quiser · código MIT",
+  "hero.trust.trial": "{days} dias grátis",
+  "hero.trust.cancel": "Cancele quando quiser",
+  "hero.trust.mit": "Código aberto (MIT)",
 
   // Copiar
   "copy.copy": "Copiar",
@@ -36,14 +38,17 @@ export const pt: Record<TranslationKey, string> = {
 
   // Conversa de demonstração do hero
   "demo.label": "Exemplo de conversa com o widget do EasyChat",
+  "demo.url": "sualoja.com.br",
   "demo.botName": "Assistente da loja",
   "demo.status": "Online",
+  "demo.welcome": "Olá! Posso ajudar com entregas, trocas e pedidos.",
   "demo.user1": "Vocês entregam no Rio de Janeiro?",
   "demo.bot1":
     "Sim! A entrega para o Rio leva de 3 a 5 dias úteis, e o frete é grátis em compras acima de R$ 199.",
   "demo.user2": "E se não servir, posso trocar?",
   "demo.bot2": "Claro. Você tem 30 dias para trocar ou devolver, e a primeira troca é por nossa conta.",
   "demo.placeholder": "Digite sua mensagem…",
+  "demo.poweredBy": "Powered by EasyChat",
 
   // Faixa de tecnologias
   "tech.label": "Funciona com a sua stack",
@@ -55,7 +60,7 @@ export const pt: Record<TranslationKey, string> = {
     "O widget, a IA e a camada de segurança já vêm prontos. Você só escreve o prompt.",
   "features.ai.title": "IA incluída",
   "features.ai.desc":
-    "Sua chave de licença libera a IA hospedada. Sem conta na OpenAI, sem backend e sem chaves no navegador.",
+    "Sua chave de licença libera a IA hospedada. Sem conta na OpenAI, sem backend e sem chaves no navegador. A infraestrutura, as atualizações e a proteção das credenciais ficam por nossa conta, para você focar no atendimento.",
   "features.ai.point1": "Sem backend para manter",
   "features.ai.point2": "Sem chave de API no navegador",
   "features.ai.point3": "Respostas mensais incluídas no plano",
@@ -124,9 +129,9 @@ export const pt: Record<TranslationKey, string> = {
   "playground.default.initialMessage": "Olá! Mude as configurações e veja a mágica ✨",
   "playground.code.licenseComment": "Sua chave de licença EasyChat (IA incluída, sem backend)",
   "playground.code.proxyComment": "...ou o seu próprio backend:",
-  "playground.install.step1": "1. Instale o pacote",
-  "playground.install.step2": "2. Importe o CSS uma vez (ex.: no main.tsx ou no app/layout.tsx)",
-  "playground.install.step3": "3. Adicione o componente com a sua chave de licença (veja a aba Código)",
+  "playground.install.step1": "Instale o pacote",
+  "playground.install.step2": "Importe o CSS uma vez (ex.: no main.tsx ou no app/layout.tsx)",
+  "playground.install.step3": "Adicione o componente com a sua chave de licença",
 
   // Casos de uso
   "usecases.eyebrow": "Casos de uso",

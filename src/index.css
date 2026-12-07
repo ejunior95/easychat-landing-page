@@ -111,3 +111,128 @@
       radial-gradient(40% 50% at 70% 60%, hsl(var(--violet) / 0.14), transparent 70%);
   }
 }
+
+/*
+ * Réplica do widget (`WidgetMock`, na demo do hero). As classes `ec-*` e as variáveis
+ * `--ec-*` vêm do CSS da lib (`@ejunior95/easy-chat/dist/style.css`, importado no App), então
+ * o visual é o do widget real. Aqui ficam só os ajustes de ilustração: a janela (o `.ec-window`
+ * da lib é `position: fixed` e vira tela cheia no celular), o campo (um <span>, não um
+ * textarea) e as animações. O prefixo `.widget-mock` dá especificidade para vencer as regras da
+ * lib, que entram antes deste arquivo no bundle. Ao atualizar a lib, confira a demo do hero.
+ * Fora de `@layer` de propósito: o Tailwind não remove estas regras.
+ */
+.widget-mock {
+  font-family: var(--ec-font-family);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left;
+  color: var(--ec-text-color);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Janela: o visual do `.ec-window`, sem a posição. Abre com a mola da lib. */
+.widget-mock-window {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--ec-bg-color);
+  transform-origin: bottom right;
+  animation: widget-mock-in var(--ec-anim-duration) var(--ec-ease-spring) both;
+}
+.widget-mock-window[data-state="closing"] {
+  animation: widget-mock-out var(--ec-anim-duration-out) ease-in both;
+}
+@media (min-width: 640px) {
+  .widget-mock-window {
+    border: 1px solid var(--ec-border-color);
+    border-radius: var(--ec-radius);
+    box-shadow: var(--ec-shadow);
+  }
+}
+/* Telas pequenas: folha em tela cheia que sobe e desce, como o widget no celular */
+@media (max-width: 639.98px) {
+  .widget-mock-window {
+    animation: widget-mock-sheet-in 0.42s var(--ec-ease-out) both;
+  }
+  .widget-mock-window[data-state="closing"] {
+    animation: widget-mock-sheet-out 0.22s ease-in both;
+  }
+}
+
+/* Sem barra de rolagem: a demo acompanha a última mensagem por JS */
+.widget-mock .ec-messages {
+  overflow: hidden;
+}
+
+/* Campo sempre com o anel de foco: o widget foca o campo ao abrir */
+.widget-mock .ec-input-wrapper {
+  border-color: var(--ec-primary-color);
+  background-color: var(--ec-bg-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ec-primary-color) 22%, transparent);
+}
+.widget-mock .ec-input {
+  overflow: hidden;
+}
+.widget-mock .ec-input[data-placeholder] {
+  color: var(--ec-muted-text);
+}
+/* Botão de enviar com o campo vazio (no widget, `:disabled`) */
+.widget-mock .ec-send-btn[data-disabled] {
+  background-color: var(--ec-secondary-bg);
+  color: var(--ec-muted-text);
+}
+
+/* Mesmos movimentos de abrir/fechar da lib */
+@keyframes widget-mock-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes widget-mock-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+@keyframes widget-mock-sheet-in {
+  from {
+    opacity: 0.6;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes widget-mock-sheet-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0.6;
+    transform: translateY(100%);
+  }
+}
+
+/* Movimento reduzido: nada se mexe (a lib faz o mesmo dentro do `.ec-container`) */
+@media (prefers-reduced-motion: reduce) {
+  .widget-mock,
+  .widget-mock *,
+  .widget-mock *::before,
+  .widget-mock *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 1ms !important;
+  }
+}

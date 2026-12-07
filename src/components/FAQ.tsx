@@ -39,10 +39,10 @@ export const FAQ = () => {
             <Accordion key={index} type="single" collapsible className="w-full">
               {items.map((item) => (
                 <AccordionItem key={item.id} value={item.id}>
-                  <AccordionTrigger className="text-left text-base font-medium hover:no-underline">
+                  <AccordionTrigger className="text-left text-base font-medium hover:no-underline lg:text-lg">
                     {t(item.q)}
                   </AccordionTrigger>
-                  <AccordionContent className="text-pretty leading-relaxed text-muted-foreground">
+                  <AccordionContent className="text-pretty leading-relaxed text-muted-foreground lg:text-base">
                     {t(item.a, vars)}
                   </AccordionContent>
                 </AccordionItem>

@@ -60,27 +60,27 @@ export const UseCases = () => {
                 <div className="flex h-9 w-9 items-center justify-center rounded-lg border bg-background text-primary">
                   <item.icon className="h-4 w-4" aria-hidden="true" />
                 </div>
-                <h3 className="font-semibold">{t(item.title)}</h3>
+                <h3 className="font-semibold lg:text-lg">{t(item.title)}</h3>
               </div>
-              <p className="mb-5 text-sm leading-relaxed text-muted-foreground">{t(item.desc)}</p>
+              <p className="mb-5 text-sm leading-relaxed text-muted-foreground lg:text-base">{t(item.desc)}</p>
 
               <div className="mb-5 space-y-2 rounded-lg border bg-background/60 p-4">
-                <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground lg:text-xs">
                   {t("usecases.example")}
                 </p>
-                <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-primary px-3 py-1.5 text-xs text-primary-foreground">
+                <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-primary px-3 py-1.5 text-xs text-primary-foreground lg:text-sm">
                   {t(item.user)}
                 </p>
-                <p className="w-fit max-w-[90%] rounded-2xl rounded-bl-md bg-muted px-3 py-1.5 text-xs leading-relaxed">
+                <p className="w-fit max-w-[90%] rounded-2xl rounded-bl-md bg-muted px-3 py-1.5 text-xs leading-relaxed lg:text-sm">
                   {t(item.bot)}
                 </p>
               </div>
 
               <div className="mt-auto">
-                <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground lg:text-xs">
                   {t("usecases.prompt")}
                 </p>
-                <p className="rounded-md border border-dashed bg-muted/30 p-3 font-mono text-xs leading-relaxed text-foreground/80">
+                <p className="rounded-md border border-dashed bg-muted/30 p-3 font-mono text-xs leading-relaxed text-foreground/80 lg:text-sm">
                   {t(item.prompt)}
                 </p>
               </div>

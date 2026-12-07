@@ -64,7 +64,7 @@ export const Pricing = () => {
           </ToggleGroupItem>
           <ToggleGroupItem value="year" className={toggleItemClass}>
             {t("pricing.billing.year")}
-            <Badge variant="outline" className="ml-2 border-primary/30 px-1.5 py-0 text-[10px] font-medium text-primary">
+            <Badge variant="outline" className="ml-2 border-primary/30 px-1.5 py-0 text-[10px] font-medium text-primary lg:text-xs">
               {t("pricing.billing.yearBadge")}
             </Badge>
           </ToggleGroupItem>
@@ -94,16 +94,16 @@ export const Pricing = () => {
         ))}
       </div>
 
-      <p className="mt-4 text-center text-xs text-muted-foreground">{t("pricing.ctaNote")}</p>
+      <p className="mt-4 text-center text-xs text-muted-foreground lg:text-sm">{t("pricing.ctaNote")}</p>
 
       <Reveal className="mt-8">
         <div className="flex flex-col gap-4 rounded-xl border bg-card/40 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
-            <h3 className="flex items-baseline gap-3 font-semibold">
+            <h3 className="flex items-baseline gap-3 font-semibold lg:text-lg">
               {t("pricing.free.title")}
-              <span className="text-sm font-normal text-muted-foreground">{t("pricing.free.price")}</span>
+              <span className="text-sm font-normal text-muted-foreground lg:text-base">{t("pricing.free.price")}</span>
             </h3>
-            <p className="max-w-2xl text-sm text-muted-foreground">{t("pricing.free.desc")}</p>
+            <p className="max-w-2xl text-sm text-muted-foreground lg:text-base">{t("pricing.free.desc")}</p>
           </div>
           <Button asChild variant="outline" className="shrink-0">
             <a href={NPM_URL} target="_blank" rel="noopener noreferrer">
@@ -115,7 +115,7 @@ export const Pricing = () => {
 
       <ComparePlans />
 
-      <ul className="mt-10 flex flex-col items-center justify-center gap-3 text-sm text-muted-foreground sm:flex-row sm:gap-8">
+      <ul className="mt-10 flex flex-col items-center justify-center gap-3 text-sm text-muted-foreground sm:flex-row sm:gap-8 lg:text-base">
         <li className="flex items-center gap-2">
           <Lock className="h-4 w-4" aria-hidden="true" />
           {t("pricing.trust.stripe")}
@@ -129,7 +129,7 @@ export const Pricing = () => {
           {t("pricing.trust.trial", { days: TRIAL_DAYS })}
         </li>
       </ul>
-      <p className="mt-4 text-center text-xs text-muted-foreground">{t("pricing.lifetimeNote")}</p>
+      <p className="mt-4 text-center text-xs text-muted-foreground lg:text-sm">{t("pricing.lifetimeNote")}</p>
 
       {selectedPlan && (
         <CheckoutDialog
