@@ -9,12 +9,17 @@ export default {
   theme: {
     container: {
       center: true,
+      // O padding de um breakpoint só vale se ele também estiver em `screens`. Cada breakpoint
+      // listado ali também põe um `max-width` no `.container`; todo uso passa o próprio `max-w-*`
+      // (`max-w-6xl`, `max-w-3xl`...), que vence por ser utilitário.
       padding: {
         DEFAULT: "1.25rem",
         sm: "1.5rem",
         lg: "2rem",
       },
       screens: {
+        sm: "640px",
+        lg: "1024px",
         "2xl": "1400px",
       },
     },

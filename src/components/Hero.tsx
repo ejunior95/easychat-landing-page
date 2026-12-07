@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, CircleCheck, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CopyCommand } from "@/components/landing/CopyCommand";
 import { Reveal } from "@/components/landing/Reveal";
@@ -7,6 +7,10 @@ import { HeroChatDemo } from "@/components/HeroChatDemo";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { TRIAL_DAYS } from "@/config/plans";
 import { DOCS_URL, INSTALL_COMMAND } from "@/config/links";
+import type { TranslationKey } from "@/i18n";
+
+/** Garantias logo abaixo do CTA. */
+const TRUST_ITEMS: TranslationKey[] = ["hero.trust.trial", "hero.trust.cancel", "hero.trust.mit"];
 
 export const Hero = () => {
   const { t } = useLanguage();
@@ -30,28 +34,38 @@ export const Hero = () => {
             <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
               {t("hero.title")} <span className="text-gradient">{t("hero.titleHighlight")}</span>
             </h1>
-            <p className="mx-auto max-w-xl text-pretty text-lg text-muted-foreground lg:mx-0">
+            <p className="mx-auto max-w-xl text-pretty text-lg text-muted-foreground lg:mx-0 lg:text-xl">
               {t("hero.subtitle")}
             </p>
           </div>
 
-          <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-            <Button asChild size="lg" className="h-11 w-full px-6 sm:w-auto">
-              <Link to="/#pricing">
-                {t("hero.cta.primary")}
-                <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="h-11 w-full px-6 sm:w-auto">
-              <a href={DOCS_URL} target="_blank" rel="noopener noreferrer">
-                {t("hero.cta.secondary")}
-              </a>
-            </Button>
+          <div className="space-y-5">
+            <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+              <Button asChild size="lg" className="h-11 w-full px-6 sm:w-auto">
+                <Link to="/#pricing">
+                  {t("hero.cta.primary")}
+                  <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="h-11 w-full px-6 sm:w-auto">
+                <a href={DOCS_URL} target="_blank" rel="noopener noreferrer">
+                  {t("hero.cta.secondary")}
+                </a>
+              </Button>
+            </div>
+
+            <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:justify-start">
+              {TRUST_ITEMS.map((key) => (
+                <li key={key} className="flex items-center gap-2 text-sm font-medium text-foreground/90 sm:text-base">
+                  <CircleCheck className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  {t(key, { days: TRIAL_DAYS })}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="flex flex-col items-center gap-4 lg:items-start">
+          <div className="flex justify-center lg:justify-start">
             <CopyCommand command={INSTALL_COMMAND} />
-            <p className="text-sm text-muted-foreground">{t("hero.trust", { days: TRIAL_DAYS })}</p>
           </div>
         </Reveal>
 

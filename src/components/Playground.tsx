@@ -15,6 +15,7 @@ import { useChatContext } from "@/contexts/ChatContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { BRAND_PRIMARY_HEX } from "@/config/brand";
 import { INSTALL_COMMAND } from "@/config/links";
+import { CSS_IMPORT, LICENSE_PLACEHOLDER, quickStartSnippet } from "@/config/snippets";
 import { translate, type Language, type TranslationKey } from "@/i18n";
 import { cn } from "@/lib/utils";
 
@@ -50,6 +51,18 @@ const POSITIONS: { value: Position; label: TranslationKey }[] = [
 /** Cores que o cliente poderia escolher para o widget dele (dados de exemplo, não tokens do site). */
 const COLOR_PRESETS = [BRAND_PRIMARY_HEX, "#6366F1", "#10B981", "#F59E0B", "#EC4899", "#111827"];
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
+
+/** Aba Instalação: o caminho mais curto até o widget no ar (as opções ficam na aba Código). */
+const INSTALL_STEPS: { label: TranslationKey; code: string; language: "tsx" | "bash"; file: string }[] = [
+  { label: "playground.install.step1", code: INSTALL_COMMAND, language: "bash", file: "terminal" },
+  { label: "playground.install.step2", code: CSS_IMPORT, language: "tsx", file: "main.tsx" },
+  {
+    label: "playground.install.step3",
+    code: quickStartSnippet(LICENSE_PLACEHOLDER, { withCss: false }),
+    language: "tsx",
+    file: "App.tsx",
+  },
+];
 
 const defaultsFor = (language: Language): Settings => ({
   title: translate(language, "playground.default.title"),
@@ -105,7 +118,7 @@ export const Playground = () => {
 
   const usageCode = useMemo(
     () => `import { EasyChat } from '@ejunior95/easy-chat';
-import '@ejunior95/easy-chat/dist/style.css';
+${CSS_IMPORT}
 
 export function App() {
   return (
@@ -120,7 +133,7 @@ export function App() {
         primaryColor: "${settings.primaryColor}",
         systemPrompt: "...",
         // ${t("playground.code.licenseComment")}
-        licenseKey: "EC-XXXXXXXXXXXXXXXXXXXXXXXX",
+        licenseKey: "${LICENSE_PLACEHOLDER}",
         // ${t("playground.code.proxyComment")}
         // api: { proxyUrl: "https://your-api.com/chat" },
       }}
@@ -157,7 +170,7 @@ export function App() {
         <Reveal className="lg:col-span-2">
           <div className="h-full rounded-xl border bg-card/60 p-6">
             <div className="mb-6 flex items-center justify-between border-b pb-4">
-              <h3 className="flex items-center gap-2 font-semibold">
+              <h3 className="flex items-center gap-2 font-semibold lg:text-lg">
                 <SlidersHorizontal className="h-4 w-4 text-primary" aria-hidden="true" />
                 {t("playground.settings")}
               </h3>
@@ -272,7 +285,7 @@ export function App() {
                 </div>
               </fieldset>
 
-              <p className="flex items-start gap-2 pt-2 text-xs text-muted-foreground">
+              <p className="flex items-start gap-2 pt-2 text-xs text-muted-foreground lg:text-sm">
                 <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 {t("playground.hint")}
               </p>
@@ -289,16 +302,30 @@ export function App() {
             <TabsContent value="code" className="mt-0 min-w-0">
               <CodeWindow code={usageCode} language="tsx" title="App.tsx" />
             </TabsContent>
-            <TabsContent value="install" className="mt-0 space-y-5">
-              <div className="space-y-2">
-                <p className="text-sm text-muted-foreground">{t("playground.install.step1")}</p>
-                <CodeWindow code={INSTALL_COMMAND} language="bash" title="terminal" />
-              </div>
-              <div className="space-y-2">
-                <p className="text-sm text-muted-foreground">{t("playground.install.step2")}</p>
-                <CodeWindow code={"import '@ejunior95/easy-chat/dist/style.css';"} language="tsx" title="main.tsx" />
-              </div>
-              <p className="text-sm text-muted-foreground">{t("playground.install.step3")}</p>
+            <TabsContent value="install" className="mt-0 min-w-0">
+              <ol>
+                {INSTALL_STEPS.map((step, index) => (
+                  <li key={step.label} className="relative flex gap-4 pb-6 last:pb-0">
+                    {/* Linha ligando um passo ao próximo */}
+                    {index < INSTALL_STEPS.length - 1 && (
+                      <span
+                        className="absolute bottom-2 left-3.5 top-9 w-px -translate-x-1/2 bg-border"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-primary/10 font-mono text-sm font-medium text-primary"
+                      aria-hidden="true"
+                    >
+                      {index + 1}
+                    </span>
+                    <div className="min-w-0 flex-1 space-y-2.5">
+                      <p className="pt-0.5 text-sm font-medium lg:text-base">{t(step.label)}</p>
+                      <CodeWindow code={step.code} language={step.language} title={step.file} />
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </TabsContent>
           </Tabs>
         </Reveal>

@@ -20,11 +20,11 @@ const Tile = ({ icon: Icon, title, description, className, children, delay }: Ti
   <Reveal delay={delay} className={cn("group min-w-0", className)}>
     <article className="flex h-full flex-col gap-5 rounded-xl border bg-card/60 p-6 transition-colors hover:border-primary/30">
       <div className="space-y-2">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg border bg-background text-primary">
-          <Icon className="h-4 w-4" aria-hidden="true" />
+        <div className="flex h-9 w-9 md:h-12 md:w-12 lg:h-16 lg:w-16 items-center justify-center rounded-lg border bg-background text-primary">
+          <Icon className="h-4 w-4 md:h-5 md:w-5 lg:h-6 lg:w-6 " aria-hidden="true" />
         </div>
-        <h3 className="pt-2 font-semibold">{title}</h3>
-        <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
+        <h3 className="pt-2 font-semibold lg:text-lg">{title}</h3>
+        <p className="text-sm leading-relaxed text-muted-foreground lg:text-base">{description}</p>
       </div>
       {children && <div className="mt-auto min-w-0">{children}</div>}
     </article>
@@ -67,14 +67,14 @@ export const Features = () => {
         >
           <ul className="mb-5 flex flex-wrap gap-2">
             {AI_POINTS.map((key) => (
-              <li key={key} className="inline-flex items-center gap-1.5 rounded-full border bg-background/60 px-3 py-1 text-xs">
+              <li key={key} className="inline-flex items-center gap-1.5 rounded-full border bg-background/60 px-3 py-1 text-xs lg:text-sm">
                 <Check className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                 {t(key)}
               </li>
             ))}
           </ul>
           <pre
-            className="overflow-x-auto rounded-lg border bg-background/80 p-4 font-mono text-[12.5px] leading-6"
+            className="overflow-x-auto rounded-lg border bg-background/80 p-4 font-mono text-[12.5px] leading-6 lg:text-[13.5px]"
             aria-hidden="true"
           >
             {AI_SNIPPET.map((line) => (
@@ -92,9 +92,9 @@ export const Features = () => {
           className="lg:col-span-4"
           delay={0.05}
         >
-          <p className="rounded-lg rounded-bl-sm bg-muted px-3 py-2 text-xs leading-relaxed" aria-hidden="true">
+          <p className="rounded-lg rounded-bl-sm bg-muted px-3 py-2 text-xs leading-relaxed lg:text-sm" aria-hidden="true">
             {t("features.streaming.sample")}
-            <span className="ml-0.5 inline-block h-3 w-[2px] translate-y-0.5 animate-caret bg-foreground/70" />
+            <span className="ml-0.5 inline-block h-3 w-[2px] translate-y-0.5 animate-caret bg-foreground/70 lg:h-3.5" />
           </p>
         </Tile>
 
@@ -105,7 +105,7 @@ export const Features = () => {
           className="lg:col-span-4"
           delay={0.1}
         >
-          <ul className="space-y-1.5 font-mono text-xs" aria-hidden="true">
+          <ul className="space-y-1.5 font-mono text-xs lg:text-sm" aria-hidden="true">
             <li className="flex items-center justify-between rounded-md border bg-background/60 px-3 py-1.5">
               <span>yourstore.com</span>
               <span className="flex items-center gap-1 text-success">

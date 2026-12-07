@@ -1,120 +1,99 @@
 # EasyChat Landing Page - AI Coding Agent Instructions
 
+Same rules as `CLAUDE.md` and `.claude/rules/` at the repository root (the source of truth, in Portuguese). When a convention changes there, update this file too.
+
 ## Project Overview
-This is a **marketing landing page** for the EasyChat library (`@ejunior95/easy-chat`) - a React chat widget component. The site is built with **React 18 + TypeScript + Vite** and uses **shadcn/ui** components with Tailwind CSS. The page itself showcases and integrates the EasyChat widget as a live demo.
 
-## Architecture & Key Patterns
+Marketing and sales site for EasyChat (https://easychat.ia.br). It presents the `@ejunior95/easy-chat` React chat widget, runs it as a live demo (the "EasyBot" in the corner) and sells the subscriptions (Starter, Pro and Business, with a 7-day free trial) through Stripe. Stack: **React 18 + TypeScript + Vite**, **shadcn/ui** + Tailwind CSS, framer-motion. The API it calls (`POST /checkout`, `GET /license`) lives in another repository (`easychat-landing-page-back`).
 
-### Component Structure
-- **Page Components** ([src/pages/](src/pages/)): Route-level components (Index, About, Contact, Success, NotFound)
-- **Feature Components** ([src/components/](src/components/)): Reusable sections (Hero, Features, Pricing, FAQ, etc.)
-- **UI Components** ([src/components/ui/](src/components/ui/)): shadcn/ui primitives (Button, Card, Dialog, etc.)
-- **Layouts**: [App.tsx](src/App.tsx) contains `MainLayout` with nested routing via `<Outlet />`
+## Commands
 
-### Context Pattern
-Two global contexts wrap the entire app:
-- **LanguageContext** ([src/contexts/LanguageContext.tsx](src/contexts/LanguageContext.tsx)): Manages i18n (en/pt) via `useLanguage()` hook
-  - Access translations: `const { t, language, setLanguage } = useLanguage()`
-  - Usage: `<h1>{t('hero.title')}</h1>`
-- **ChatContext** ([src/contexts/ChatContext.tsx](src/contexts/ChatContext.tsx)): Controls playground visibility via `useChatContext()`
-
-### EasyChat Integration
-The proprietary EasyChat widget is mounted in [App.tsx](src/App.tsx#L100-L115):
-```tsx
-import { EasyChat } from '@ejunior95/easy-chat';
-import '@ejunior95/easy-chat/dist/style.css'; // Required CSS import
-
-<EasyChat 
-  config={{
-    title: "EasyBot 🤖",
-    primaryColor: "#0067E2",
-    theme: "dark",
-    language: language, // From LanguageContext
-    systemPrompt: salesSystemPromptPT, // Defined in App.tsx
-    licenseKey // From VITE_EASYCHAT_LICENSE env var
-  }}
-/>
-```
-- **System Prompts**: Two detailed prompts (PT/EN) are defined at the top of [App.tsx](src/App.tsx#L21-L87) - edit these to change bot behavior
-- **Visibility Toggle**: The widget fades out when `isPlaygroundVisible` is true (playground not yet implemented)
-
-### Styling & Theming
-- **Utility Function**: Use `cn()` from [src/lib/utils.ts](src/lib/utils.ts) for conditional class merging
-- **CSS Variables**: Theme colors defined in [src/index.css](src/index.css) as HSL custom properties (`--primary`, `--background`, etc.)
-- **Tailwind Config**: Extended theme in [tailwind.config.ts](tailwind.config.ts) includes custom colors and animations
-- **shadcn/ui**: Components are pre-configured in [components.json](components.json) - avoid manual edits
-
-### Internationalization (i18n)
-All user-facing text MUST use the translation system:
-1. Add keys to `translations` object in [LanguageContext.tsx](src/contexts/LanguageContext.tsx) (both `en` and `pt`)
-2. Use `t()` function in components: `t('section.key')`
-3. **Never hardcode text** - this breaks language switching
-
-### Animation Patterns
-- **Framer Motion** is used extensively for page transitions and reveals
-- Common pattern: `initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}`
-- See [Hero.tsx](src/components/Hero.tsx) for reference implementations
-
-## Development Workflow
-
-### Commands
 ```bash
-npm run dev          # Start dev server on http://[::]:8080
-npm run build        # Production build
-npm run build:dev    # Development build (different mode)
-npm run lint         # ESLint check
-npm run preview      # Preview production build
+npm install
+npm run dev        # http://localhost:8080
+npm run build      # tsc (tsconfig.app.json) + Vite production build
+npm run lint       # ESLint
+npm run preview    # serves the production build
 ```
 
-### Path Aliases
-- `@/` maps to `src/` (configured in [vite.config.ts](vite.config.ts))
-- Always use: `import { Button } from "@/components/ui/button"`
+- There are no tests. After a change, run `npm run lint` and `npm run build`. `build` runs `tsc` first, so a missing or misspelled i18n key breaks it (and the deploy).
+- TypeScript is **not strict** (`strict: false`). Don't loosen it further; type new code as if it were strict (no `any`, no `@ts-ignore`).
+- Vercel deploys `main` to production (https://easychat.ia.br); every other branch or PR gets a preview URL.
 
-### Environment Variables
-- `VITE_EASYCHAT_LICENSE`: License key for EasyChat widget (loaded via `import.meta.env`)
+## Environment Variables
 
-### Key Dependencies
-- **@ejunior95/easy-chat**: The chat widget being showcased (see [README.md](README.md) for docs)
-- **@ejunior95/formai-react**: AI-powered form validation (used in [FormAi.tsx](src/components/FormAi.tsx))
-- **react-router-dom v6**: Client-side routing
-- **@tanstack/react-query**: Data fetching (QueryClient in [App.tsx](src/App.tsx))
-- **framer-motion**: Animations
-- **lucide-react**: Icon library
+Read only in [src/config/env.ts](src/config/env.ts); the names are in [.env.example](.env.example). Everything prefixed with `VITE_` goes into the public bundle: never put a secret there.
 
-## Component Creation Guidelines
+| Variable | Purpose |
+| :--- | :--- |
+| `VITE_BASE_URL` | API URL: `POST /checkout` and `GET /license` |
+| `VITE_EASYCHAT_LICENSE` | License key of the EasyBot (the site's own sales widget) |
+| `VITE_STRIPE_PORTAL_URL` | Stripe customer portal link; without it, the "My subscription" links are hidden |
 
-### New Feature Component
+## Architecture
+
+- [src/App.tsx](src/App.tsx): providers, routes, `ScrollToHash` and `MainLayout` (EasyBot in the corner). `/`, `/about` and `/contact` render inside `MainLayout`; `/success` (Stripe return) and `*` don't. Pages other than the home are `React.lazy`.
+- Home sections live in `src/components/` (Hero, TechStrip, Features, HowItWorks, Playground, UseCases, FAQ, FinalCta, Footer) and are composed in [src/pages/Index.tsx](src/pages/Index.tsx); pricing and checkout live in `src/components/pricing/`.
+- **Single catalog:** [src/config/plans.ts](src/config/plans.ts) feeds the pricing section, the checkout, `/success` and the EasyBot system prompts ([src/config/easybot.ts](src/config/easybot.ts)). Quotas and site limits mirror the backend; the amounts charged live in Stripe. The JSON-LD in `index.html` is kept in sync by hand.
+- Other configs in `src/config/`: `env.ts`, `links.ts` (docs, npm, contact, WhatsApp), `brand.ts` (brand color in hex for the widget, which can't read `hsl(var(...))`), `snippets.ts` (CSS import, sample license key and the minimal usage snippet shared by the Playground and `/success`).
+- Shared building blocks in `src/components/landing/`: `Section`, `SectionHeader`, `Reveal` (respects reduced motion), `BrowserFrame`, `CodeWindow` (PrismLight with `tsx` and `bash` only), `CopyCommand`, `PageLayout`, `SkipLink`, `WidgetMock`. Logo SVG in `src/components/brand/Logo.tsx`.
+- [src/contexts/ChatContext.tsx](src/contexts/ChatContext.tsx): `isPlaygroundVisible` hides the EasyBot while the Playground is on screen.
+- The widget comes from **npm** (not from a local checkout of the library) and gets `key={language}` so it remounts when the language changes. Its CSS (`@ejunior95/easy-chat/dist/style.css`) must be imported. To change the EasyBot, edit its prompts in `src/config/easybot.ts` and its config in `MainLayout`.
+- Hero demo: `HeroChatDemo` animates `WidgetMock`, a static replica of the widget that reuses the library's `ec-*` classes and `--ec-*` variables (adjustments under `.widget-mock*` in `src/index.css`). When upgrading `@ejunior95/easy-chat`, check that the demo still matches the real widget.
+- Checkout: `CheckoutDialog` collects the domains (`DomainChipsInput`, up to the plan's `maxDomains`, validated by `src/lib/domain.ts`) and calls `POST ${VITE_BASE_URL}/checkout`. `src/pages/Success.tsx` polls `GET /license?session_id=` every 2 s (for about a minute).
+- Toasts: Sonner (`@/components/ui/sonner`), at the top center so they don't cover the EasyBot launcher.
+- `src/components/ui/`: generated shadcn/ui components (see below).
+
+## Internationalization (en / pt)
+
+- No user-facing text hardcoded in JSX: `const { t } = useLanguage()` and `t("section.key")`.
+- Dictionaries in `src/i18n/`: [en.ts](src/i18n/en.ts) is the source of the keys (`TranslationKey`) and [pt.ts](src/i18n/pt.ts) is typed as `Record<TranslationKey, string>`. Every new key goes into **both** files, in the matching section, with the same name.
+- Naming: `section.subsection.item` in camelCase (`hero.cta.primary`, `pricing.billing.year`).
+- Never build keys dynamically (`` `faq.q${i}` ``): use explicit lists typed as `TranslationKey[]`.
+- Interpolation: `t("pricing.cta", { days: TRIAL_DAYS })` replaces `{days}`. Numbers, prices and dates go through `src/lib/format.ts` (`formatNumber`, `formatPrice`, `formatDate`) first.
+- `src/components/ui/` doesn't call `t()`: pass translated text through props.
+- Language-dependent values other than text (EasyBot system prompts, the default currency in Pricing) are picked with `language === "pt"`; keep both variants in sync.
+- Prices and quotas never go into the dictionaries: they come from `src/config/plans.ts`.
+
+## shadcn/ui
+
+- Files in `src/components/ui/` are generated by shadcn/ui ([components.json](components.json)). Don't edit them to solve one screen's needs: compose outside (a wrapper in `src/components/`) or use `className` + `cn()` and the existing variants.
+- New component: `npx shadcn@latest add <name>` (it may overwrite files), never by hand.
+
+## Conventions
+
+- Imports use the `@/` alias for `src/` (`@/components/ui/button`, `@/lib/utils`).
+- Conditional classes with `cn()` from `@/lib/utils`. Colors come from the theme tokens (`bg-primary`, `text-muted-foreground`, `text-violet`, `text-success`…) defined as HSL in `src/index.css`; no hard-coded hex colors in classes. Brand gradient: `bg-gradient-brand` / `.text-gradient`.
+- Dark-only "dev-first" look: zinc background, cyan primary, violet accent, Geist and Geist Mono fonts (`@fontsource-variable/*`, imported in `main.tsx`).
+- Animations with `framer-motion` through `<Reveal>` (already respects `prefers-reduced-motion`); icons from `lucide-react` (brand logos from `simple-icons`).
+- Mobile first: every component must work on small screens (`sm:`/`md:`/`lg:`). Grid items with wide content (code) need `min-w-0`.
+- Every `container` sets its own max width (`container max-w-6xl`). Without it, `.container` takes the breakpoint width (640px at `sm`, 1024px at `lg`). The side padding grows at `sm` and `lg` ([tailwind.config.ts](tailwind.config.ts)).
+- New page: create it in `src/pages/` with `PageLayout`, register the lazy route in `App.tsx`, link it in `Navigation.tsx`/`Footer.tsx` and, if public, add it to `public/sitemap.xml`.
+- SEO: meta tags, Open Graph and JSON-LD live in `index.html`.
+
+## New Home Section
+
 ```tsx
+import { Section } from "@/components/landing/Section";
+import { SectionHeader } from "@/components/landing/SectionHeader";
+import { Reveal } from "@/components/landing/Reveal";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { motion } from "framer-motion";
 
 export const MyFeature = () => {
   const { t } = useLanguage();
-  
+
   return (
-    <section className="py-20 px-4">
-      <div className="container mx-auto max-w-7xl">
-        <h2 className="text-4xl font-bold">{t('myfeature.title')}</h2>
-        {/* Content */}
-      </div>
-    </section>
+    <Section id="my-feature" aria-labelledby="my-feature-title" className="border-t">
+      <SectionHeader
+        titleId="my-feature-title"
+        eyebrow={t("myFeature.eyebrow")}
+        title={t("myFeature.title")}
+        subtitle={t("myFeature.subtitle")}
+      />
+      <Reveal>{/* content */}</Reveal>
+    </Section>
   );
 };
 ```
 
-### New Route Page
-1. Create component in [src/pages/](src/pages/)
-2. Add route in [App.tsx](src/App.tsx#L130-L135) `<Routes>` block
-3. Add navigation link in [Navigation.tsx](src/components/Navigation.tsx)
-
-## Critical Notes
-- **Mobile Responsiveness**: All components must work on mobile (use Tailwind responsive prefixes: `sm:`, `md:`, `lg:`)
-- **Dark Mode**: Theme switching is handled by shadcn/ui - avoid hardcoded colors
-- **Type Safety**: This is a TypeScript project - always provide proper types
-- **Image Optimization**: Hero image uses `.avif` format ([src/assets/hero-chat.avif](src/assets/hero-chat.avif))
-
-## Testing the EasyChat Widget
-The integrated widget is a live demo of the library. To modify its behavior:
-1. Edit system prompts in [App.tsx](src/App.tsx#L21-L87)
-2. Change config props in the `<EasyChat config={{...}} />` block
-3. Reference the library docs in [README.md](README.md) for available config options
+Add the `myFeature.*` keys to `src/i18n/en.ts` and `src/i18n/pt.ts`, then render the section in `src/pages/Index.tsx`.
