@@ -74,6 +74,7 @@ const MainLayout = () => {
       systemPrompt: buildSalesPrompt(language),
       initialMessage: t("bot.initialMessage"),
       licenseKey: EASYCHAT_LICENSE,
+      disableBrandLink: true,
     }),
     [t, language],
   );
