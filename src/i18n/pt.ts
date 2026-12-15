@@ -48,7 +48,7 @@ export const pt: Record<TranslationKey, string> = {
   "demo.user2": "E se não servir, posso trocar?",
   "demo.bot2": "Claro. Você tem 30 dias para trocar ou devolver, e a primeira troca é por nossa conta.",
   "demo.placeholder": "Digite sua mensagem…",
-  "demo.poweredBy": "Powered by EasyChat",
+  "demo.poweredBy": "Oferecido por EasyChat",
 
   // Faixa de tecnologias
   "tech.label": "Funciona com a sua stack",
