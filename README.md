@@ -1,228 +1,74 @@
-# 💬 Easy Chat
+# EasyChat — landing page
 
-![NPM Version](https://img.shields.io/npm/v/@ejunior95/easy-chat?style=flat-square&color=blue)
-![License](https://img.shields.io/npm/l/@ejunior95/easy-chat?style=flat-square)
-![TypeScript](https://img.shields.io/badge/TypeScript-100%25-blue?style=flat-square&logo=typescript)
+Site de marketing e vendas do EasyChat: **https://easychat.ia.br**.
 
-**The secure, plug-and-play AI Chat Widget for React.**
+- Apresenta o widget [`@ejunior95/easy-chat`](https://www.npmjs.com/package/@ejunior95/easy-chat) e roda ele de verdade: o **EasyBot** (assistente de vendas no canto da tela) e o **Playground** da home, onde o visitante muda cor, tema e idioma e vê o código.
+- Vende as assinaturas (Starter, Pro e Business, mensal ou anual, em BRL ou USD, com 7 dias grátis) pelo Stripe, e mostra a licença comprada na página `/success`.
 
-Add an AI assistant to your application in seconds, without exposing your API keys.
+A documentação do widget (instalação em React, Vue, Angular ou tag `<script>`, opções, temas, contrato do backend) fica no [README da biblioteca](https://github.com/ejunior95/easy-chat#readme), não aqui.
 
-## ✨ Features
+## Stack
 
-- 🚀 **Plug & Play:** Simple React component, easy to install.
-- 📝 **Markdown Support:** Bot responses are rendered with Markdown (code blocks, bold, lists, etc).
-- 🌍 **Multi-language:** Built-in support for Portuguese (pt) and English (en).
-- 🌗 **Themeable:** Built-in Dark, Light, and System modes.
-- 🔒 **Security First:** Built-in support for Proxy/Backend architecture (your AI provider key never reaches the browser).
-- 📱 **Fully Responsive:** Mobile-optimized UX with full-screen mode and smooth animations.
-- 🧠 **Smart Context:** Define your bot's personality with custom systemPrompts.
-- 💾 **History Tracking:** Access the chat history in real-time via callback.
-- 🛡️ **Spam Protection & Rate Limiting:** (If using the companion proxy) Built-in validation against spam and abusive usage.
-- 🟦 **Type-Safe:** Written in TypeScript with full type definitions.
+React 18 + TypeScript + Vite, Tailwind CSS + shadcn/ui, framer-motion, `lucide-react` e `simple-icons`. Deploy na Vercel. O projeto nasceu num template do Lovable (`lovable-tagger` no dev).
 
----
-
-## 📦 Installation
+## Rodando
 
 ```bash
-npm install @ejunior95/easy-chat
+npm install
+cp .env.example .env   # e preencha (veja abaixo)
+npm run dev            # http://localhost:8080
+npm run lint
+npm run build          # roda o tsc antes do Vite: chave de i18n faltando quebra o build
+npm run preview        # serve o build de produção
 ```
 
-## 🚀 Quick Start
-1. Import the component and the **CSS styles.**
+Não há testes automatizados: depois de uma mudança, rode `npm run lint` e `npm run build`.
 
-2. Pass your configuration.
+## Variáveis de ambiente
 
-```typescript
-import React from 'react';
-import { EasyChat } from '@ejunior95/easy-chat';
-import '@ejunior95/easy-chat/dist/style.css'; // ⚠️ Don't forget the CSS!
+Lidas só em [src/config/env.ts](src/config/env.ts). Tudo com `VITE_` vai para o bundle público: **nunca coloque segredo aqui**.
 
-function App() {
-  const handleHistoryChange = (messages) => {
-    console.log("Current Chat History:", messages);
-  };
+| Variável | Para quê |
+| :--- | :--- |
+| `VITE_BASE_URL` | URL da API ([easychat-landing-page-back](https://github.com/ejunior95/easychat-landing-page-back)): `POST /checkout` e `GET /license`. Produção: `https://api.easychat.ia.br`; Preview/dev: `https://api.desenv.easychat.ia.br` |
+| `VITE_EASYCHAT_LICENSE` | Licença do EasyBot (licença de demo, com teto diário por IP na API) |
+| `VITE_STRIPE_PORTAL_URL` | Link do portal do cliente do Stripe. Vazio = os links "Minha assinatura" somem |
 
-  return (
-    <div className="App">
-      <h1>My Awesome App</h1>
-      
-      <EasyChat 
-        config={{
-          title: "AI Support",
-          position: "bottom-right",
-          primaryColor: "#007bff",
-          theme: "system", // 'light', 'dark' or 'system'
-          language: "en",  // 'pt' or 'en'
-          systemPrompt: "You are a helpful and sarcastic assistant.",
-          onHistoryChange: handleHistoryChange, // Get messages in real-time
-          api: {
-            useProxy: true,
-            // Your secure backend URL (Recommended for Production)
-            proxyUrl: "https://your-proxy-url.app/api" 
-          }
-        }} 
-      />
-    </div>
-  );
-}
+## Deploy (Vercel)
 
-export default App;
-```
-
-## ⚙️ Configuration
-
-The `config` prop accepts an object with the following properties:
-
-| Property | Type | Default | Description |
+| Ambiente | Branch | URL | API |
 | :--- | :--- | :--- | :--- |
-| `title` | `string` | `'Chat Suporte'` | The title displayed in the chat header. |
-| `position` | `string` | `'bottom-right'` | Positions: `'bottom-right'`, `'bottom-left'`, `'top-right'`, `'top-left'`. |
-| `theme` | `string` | `system` | Color theme: `light`, `dark`, or `system` (auto-detect). |
-| `language` | `en, pt` | `pt` | Interface language (placeholders, loading text). |
-| `primaryColor` | `string` | `'#007bff'` | Hex code for the main color (button and user bubbles). |
-| `initialMessage` | `string` | `'Olá! ...'` | The first message sent by the bot. |
-| `systemPrompt` | `string` | `'You are...'` | Defines the AI's behavior and personality. |
-| `apiKey` | `string` | `undefined` | Comming soon. |
-| `licenseKey` | `string` | `undefined` | Comming soon. |
-| `onHistoryChange` | `function` | `undefined` | Callback function that receives the array of messages `(msgs) => void`. |
-| `api` | `object` | `{}` | Configuration for the connection (see below). |
+| Production | `main` | https://easychat.ia.br | `https://api.easychat.ia.br` (Stripe live) |
+| Preview | qualquer outra branch ou PR | URL dinâmica da Vercel | `https://api.desenv.easychat.ia.br` (Stripe test) |
 
-#### API Configuration (`config.api`)
+As variáveis são definidas por escopo no painel da Vercel. O [vercel.json](vercel.json) reescreve todas as rotas para o `index.html` (SPA). Merge em `main` = deploy em produção: trabalhe em `develop` ou `feat/*` e abra PR.
 
-| Property | Type | Description |
-| :--- | :--- | :--- |
-| `useProxy` | `boolean` | Set `true` to use your secure backend (Recommended). |
-| `proxyUrl` | `string` | The URL of your proxy server (if `useProxy` is true). |
+## Como funciona
 
-## 🔌 Custom Backend Integration
+- **Widget:** vem do npm (a versão do `package.json`), não do código local da biblioteca. Uma mudança na lib só aparece aqui depois de publicada e atualizada com `npm install @ejunior95/easy-chat@latest`.
+- **Checkout:** o `CheckoutDialog` coleta os domínios do cliente (até o limite do plano) e chama `POST /checkout`, que devolve a URL do Stripe. O Stripe volta para `/success?session_id=…`, que consulta `GET /license` a cada 2 s até a licença aparecer.
+- **Catálogo:** planos, cotas e limites de sites ficam em [src/config/plans.ts](src/config/plans.ts) e espelham o back (`src/licensing/plans.ts`). Os valores cobrados vivem no Stripe.
+- **Textos:** português e inglês, em [src/i18n/](src/i18n/) (o `en.ts` define as chaves).
+- **Demo do hero:** `WidgetMock` é uma réplica estática do widget, com as mesmas classes `ec-*`. Ao atualizar a lib, confira se continua igual ao widget real.
 
-**Easy Chat** is backend-agnostic. You can connect it to any API (Node.js, Python/Django, Go, PHP, etc.) as long as it respects the communication format.
+## Estrutura
 
-This allows you to:
-
-- Use other AI models (Claude, Gemini, Local Llama, Ollama).
-
-- Add business logic or validations before responding.
-
-- Save chat logs to your own database.
-
-##### 1. Component Configuration
-Enable proxy mode and set your API URL:
-
-```typescript
-<EasyChat
-  config={{
-    // ...
-    api: {
-      useProxy: true,
-      proxyUrl: "https://api.yoursite.com/v1/chat" // Your custom API
-    },
-    // Optional: EasyChat PRO keys
-    apiKey: "my-secret-token", 
-    licenseKey: "my-license"
-  }}
-/>
+```
+src/
+├── App.tsx            # rotas, layout com o EasyBot, rolagem por âncora
+├── pages/             # Index (home), About, Contact, Success, NotFound
+├── components/        # seções da home (Hero, Features, Playground, FAQ…)
+│   ├── pricing/       # planos, comparação e checkout
+│   ├── landing/       # primitivas: Section, Reveal, CodeWindow, WidgetMock…
+│   └── ui/            # componentes gerados pelo shadcn/ui
+├── config/            # env, planos, prompts do EasyBot, links, snippets de código, cor da marca
+├── i18n/              # dicionários en/pt
+├── contexts/          # idioma e visibilidade do playground
+└── lib/               # domínios, formatação, utilitários
 ```
 
-##### 2. API Contract (Request/Response)
-Your API will receive a `POST` request containing the chat history and system prompt.
+## Contribuindo
 
-**Request (Sent by EasyChat):**
+As convenções completas (i18n, shadcn/ui, layout, SEO) estão no [CLAUDE.md](CLAUDE.md) e em [.claude/rules/](.claude/rules/), com uma versão em inglês em [.github/copilot-instructions.md](.github/copilot-instructions.md). O histórico de versões está no [CHANGELOG.md](CHANGELOG.md).
 
-```http
-POST /your-endpoint
-Content-Type: application/json
-x-custom-api-key: "..." (if configured)
-
-{
-  "messages": [
-    { "role": "assistant", "content": "Hello, how can I help?" },
-    { "role": "user", "content": "I want to know the price." }
-  ],
-  "systemPrompt": "You are a helpful salesman..."
-}
-```
-
-**Response (Expected from your API):** Your API must return a JSON object with a `content` property containing the text response (Markdown supported).
-
-```json
-{
-  "content": "The product price is $50.00."
-}
-```
-
-##### 3. Implementation Example (Node.js/Express)
-
-```typescript
-app.post('/api/chat', async (req, res) => {
-  const { messages, systemPrompt } = req.body;
-  
-  // 1. Example: Call another AI or process logic
-  const aiResponse = await myAIService.generateResponse(messages, systemPrompt);
-
-  // 2. Return in the format EasyChat expects
-  res.json({ 
-    content: aiResponse 
-  });
-}); 
-```
-
-
-## 🎨 Themes & Customization
-**Easy Chat** supports Markdown rendering out of the box, meaning code blocks and lists sent by the AI will look great.
-
-Regarding colors, you can force a theme or let the widget respect the user's OS preference:
-
-* `theme: 'light'` - Always light mode.
-
-* `theme: 'dark'` - Always dark mode.
-
-* `theme: 'system'` - Detects `prefers-color-scheme` from the browser.
-
-## 🔒 Architecture & Security
-
-Unlike other libraries that force you to expose your AI provider API key on the frontend (which is dangerous), **Easy Chat** is designed to work with a simple Proxy Server.
-
-**How to set up the Proxy?** You can create a simple Vercel Function or Node.js server to act as a middleman. The library automatically sends custom headers if you provide keys in the config.
-
-**Request Format expected by Easy Chat:**
-
-```json
-POST /your-proxy-endpoint
-Headers: 
-  Content-Type: application/json
-  x-custom-api-key: "..." (if provided in config)
-  x-license-key: "..." (if provided in config)
-
-Body:
-{
-  "messages": [...], // Array of message history
-  "systemPrompt": "..." 
-}
-```
-
-**Response Format:**
-
-```json
-{
-  "content": "The AI response text..."
-}
-```
-
-<!-- Proxy Features (Optional)
-If you use the provided proxy template, you also get:
-
-MongoDB Logging: Logs token usage, duration, and errors.
-
-Rate Limiting: Prevents spam by limiting requests per IP (default 3s cooldown).
-
-Spam Filter: Rejects messages with repetitive patterns or nonsense. -->
-
-## 📱 Mobile Behavior
-
-On mobile devices, **Easy Chat** automatically transforms into a full-screen experience for better accessibility and usability. It includes smooth entry/exit animations and supports "Click Outside" to close (on desktop).
-
-## 📄 License
-This is an open-source project under the [MIT License](LICENSE).
+Commits seguem o Conventional Commits (`feat:`, `fix:`, `chore:`…).

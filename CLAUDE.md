@@ -25,7 +25,7 @@ Lidas só em [src/config/env.ts](src/config/env.ts); nomes em [.env.example](.en
 | `VITE_EASYCHAT_LICENSE` | licença do EasyBot (widget de vendas da própria landing) |
 | `VITE_STRIPE_PORTAL_URL` | link do portal do cliente do Stripe; sem ela, os links "Minha assinatura" somem |
 
-Tudo com prefixo `VITE_` vai para o bundle público: nunca coloque segredo aqui. O Price do Stripe não sai mais do front: o back resolve pela lookup key (`plan` + `interval` + `currency`).
+Tudo com prefixo `VITE_` vai para o bundle público: nunca coloque segredo aqui. O Price do Stripe não sai mais do front: o back resolve por `plan` + `interval` + `currency` (Price ID nas envs do back ou, sem ele, a lookup key).
 
 ## Arquitetura
 
@@ -40,7 +40,8 @@ Tudo com prefixo `VITE_` vai para o bundle público: nunca coloque segredo aqui.
 - Primitivas visuais em `src/components/landing/`: `Section`, `SectionHeader`, `Reveal` (respeita movimento reduzido), `BrowserFrame`, `CodeWindow` (PrismLight só com `tsx` e `bash`), `CopyCommand`, `PageLayout`, `SkipLink`, `WidgetMock`. Logo SVG em `src/components/brand/Logo.tsx`.
 - Demo do hero: `HeroChatDemo` anima o `WidgetMock`, uma réplica estática do widget que usa as classes `ec-*` e as variáveis `--ec-*` da lib (ajustes em `.widget-mock*` no `src/index.css`). Ao atualizar `@ejunior95/easy-chat`, confira se a marcação e o visual ainda batem com o widget real.
 - Checkout: `CheckoutDialog` coleta os domínios (`DomainChipsInput`, até o `maxDomains` do plano, validação local em `src/lib/domain.ts`, que espelha o `normalizeDomain` do back) e chama `POST ${VITE_BASE_URL}/checkout`. `Success.tsx` faz polling em `GET /license?session_id=` a cada 2 s (até ~1 min).
-- Widget: `@ejunior95/easy-chat` vem do **npm** (não do repo local `../easy-chat`) e recebe `key={language}` para remontar ao trocar idioma. O CSS `@ejunior95/easy-chat/dist/style.css` precisa ser importado.
+- Widget: `@ejunior95/easy-chat` vem do **npm** (não do repo local `../easy-chat`), hoje na **1.4.0** (componente React, sem Shadow DOM), e recebe `key={language}` para remontar ao trocar idioma. O CSS `@ejunior95/easy-chat/dist/style.css` precisa ser importado.
+- Flags **internas e não tipadas** da lib, passadas no `config` com cast: `isPlayground: true` (Playground: respostas simuladas, sem rede) e `disableBrandLink: true` (EasyBot: o rodapé do chat não linka para o próprio site). Não são API pública: ao atualizar a lib, confira se continuam existindo (estão no `CLAUDE.md` da lib e na tabela de contratos do workspace).
 - Toasts: Sonner (`@/components/ui/sonner`), no topo central para não cobrir o launcher do EasyBot.
 - `src/components/ui/` — componentes shadcn/ui gerados (ver regra em `.claude/rules/shadcn-ui.md`).
 
@@ -55,4 +56,20 @@ Tudo com prefixo `VITE_` vai para o bundle público: nunca coloque segredo aqui.
 - Nova página: criar em `src/pages/` usando `PageLayout`, registrar a rota (lazy) em `App.tsx`, adicionar link em `Navigation.tsx`/`Footer.tsx` e, se pública, no `public/sitemap.xml`.
 - SEO: meta tags, Open Graph e JSON-LD ficam em `index.html`.
 
-`.github/copilot-instructions.md` contém instruções equivalentes para o Copilot; se mudar uma convenção aqui, avise que ele pode ficar desatualizado.
+## Widget em qualquer framework (Fase 5 do plano, ainda não começou)
+
+A lib passa a sair também como componente Vue, Web Component `<easy-chat>` (Angular, Svelte, HTML) e tag `<script>` via CDN, a partir da 1.5.0 (pronta, **ainda não publicada no npm**). Plano completo e estado das fases: `../docs/plano-multi-framework.md` (pasta local do workspace). O que muda aqui, quando a fase começar:
+- Depois do publish: atualizar `@ejunior95/easy-chat` no `package.json` e conferir Playground, EasyBot e a demo do hero. O `WidgetMock` não muda (o componente React continua sem Shadow DOM).
+- Na 1.5.0 a mensagem inicial acompanha a config até a primeira mensagem do visitante: o `key={language}` pode deixar de ser necessário. Avaliar se, ao trocar de idioma, a conversa deve continuar (sem `key`) ou recomeçar (com `key`).
+- `src/config/snippets.ts` e `links.ts`: snippet e comando de instalação por framework (React, Vue, Angular, HTML/`<script>`). A tag `<script>` usa a URL do CDN com versão fixa. Atributos, URL do CDN e entradas estão na tabela de contratos do `../CLAUDE.md`.
+- Seletor de framework no Playground (abas Código e Instalação) e no `/success` (com a chave comprada já preenchida).
+- `CodeWindow` só registra `tsx` e `bash` no PrismLight: Vue, Angular e HTML pedem também `markup` e `typescript`.
+- Textos que hoje dizem só "React": `hero.title`, a resposta do FAQ sobre frameworks, `footer.tagline` e `about.subtitle` (nos dois dicionários), os logos do `TechStrip.tsx` e o `<title>`, as meta tags e o JSON-LD do `index.html`.
+
+## Documentação
+
+Mudou algo de arquitetura, convenção ou contrato? Atualize no mesmo trabalho:
+- este `CLAUDE.md` e as regras em `.claude/rules/`;
+- o `.github/copilot-instructions.md`, espelho em inglês para o Copilot e outros agentes (o `AGENTS.md` só aponta para estes arquivos);
+- o [README.md](README.md) (visão geral, variáveis, deploy) e o [CHANGELOG.md](CHANGELOG.md) (entrada na versão do `package.json`; peça confirmação antes de mudar a versão);
+- a tabela de contratos do [../CLAUDE.md](../CLAUDE.md), se mudou algo que o back ou a lib precisam saber.
