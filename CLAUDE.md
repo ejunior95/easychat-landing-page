@@ -58,7 +58,7 @@ Tudo com prefixo `VITE_` vai para o bundle público: nunca coloque segredo aqui.
 
 ## Widget em qualquer framework (Fase 5 do plano, ainda não começou)
 
-A lib passa a sair também como componente Vue, Web Component `<easy-chat>` (Angular, Svelte, HTML) e tag `<script>` via CDN, a partir da 1.5.0 (pronta, **ainda não publicada no npm**). Plano completo e estado das fases: `../docs/plano-multi-framework.md` (pasta local do workspace). O que muda aqui, quando a fase começar:
+A lib passa a sair também como componente Vue, Web Component `<easy-chat>` (Angular, Svelte, HTML) e tag `<script>` via CDN, a partir da 1.5.0 (publicada no npm em 2026-12-17; a landing ainda usa a 1.4.0). Plano completo e estado das fases: `../docs/plano-multi-framework.md` (pasta local do workspace). O que muda aqui, quando a fase começar:
 - Depois do publish: atualizar `@ejunior95/easy-chat` no `package.json` e conferir Playground, EasyBot e a demo do hero. O `WidgetMock` não muda (o componente React continua sem Shadow DOM).
 - Na 1.5.0 a mensagem inicial acompanha a config até a primeira mensagem do visitante: o `key={language}` pode deixar de ser necessário. Avaliar se, ao trocar de idioma, a conversa deve continuar (sem `key`) ou recomeçar (com `key`).
 - `src/config/snippets.ts` e `links.ts`: snippet e comando de instalação por framework (React, Vue, Angular, HTML/`<script>`). A tag `<script>` usa a URL do CDN com versão fixa. Atributos, URL do CDN e entradas estão na tabela de contratos do `../CLAUDE.md`.

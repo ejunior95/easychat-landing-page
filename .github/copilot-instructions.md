@@ -47,7 +47,7 @@ Read only in [src/config/env.ts](../src/config/env.ts); the names are in [.env.e
 
 ## Widget in Any Framework (Phase 5 of the plan, not started)
 
-From library 1.5.0 (ready, **not yet published to npm**) the widget also ships as a Vue component, the `<easy-chat>` Web Component (Angular, Svelte, HTML) and a CDN `<script>` tag. What changes here when the phase starts:
+From library 1.5.0 (published to npm; this site still uses 1.4.0) the widget also ships as a Vue component, the `<easy-chat>` Web Component (Angular, Svelte, HTML) and a CDN `<script>` tag. What changes here when the phase starts:
 - After the publish: upgrade `@ejunior95/easy-chat` and check the Playground, the EasyBot and the hero demo. `WidgetMock` stays the same (the React component still has no Shadow DOM).
 - In 1.5.0 the initial message follows the config until the visitor's first message, so `key={language}` may no longer be needed. Decide whether switching languages should keep the conversation (no `key`) or restart it (with `key`).
 - `src/config/snippets.ts` and `links.ts`: a snippet and an install command per framework (React, Vue, Angular, HTML `<script>`). The `<script>` tag uses the CDN URL with a pinned version.
