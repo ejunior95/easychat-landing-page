@@ -1,0 +1,72 @@
+# Changelog
+
+Versões do `package.json` da landing. Cada versão chega à produção (Vercel) no merge em `main`. Datas no formato AAAA-MM-DD, tiradas do histórico do git. "Widget" é a biblioteca `@ejunior95/easy-chat`, que tem o próprio CHANGELOG.
+
+## 1.3.0 (2026-12-14)
+
+### Mudou
+- Widget 1.4.0: no rodapé do chat, "EasyChat" vira link para https://easychat.ia.br, e em português o texto passa a ser "Oferecido por EasyChat".
+- O EasyBot não mostra esse link (`disableBrandLink`, flag interna da lib), porque o visitante já está no site.
+- A demo do hero acompanha o texto novo: "Oferecido por EasyChat" em português.
+
+## 1.2.2 (2026-12-07)
+
+### Novo
+- Playground com os passos de instalação e o código pronto para copiar. Os trechos ficam em `src/config/snippets.ts` e são os mesmos da página `/success`, que mostra o código já com a chave comprada.
+- Demo do hero com o `WidgetMock`, uma réplica estática do widget.
+- Faixa de tecnologias agrupada, com os logos.
+
+### Mudou
+- Tamanhos de texto e espaçamentos responsivos nas seções, nos cards de plano e na tabela de comparação.
+- `container` com largura máxima própria em cada seção (configuração do Tailwind).
+- Textos revisados.
+
+## 1.2.1 (2026-12-04)
+
+### Mudou
+- O EasyBot só fala do EasyChat (produto, instalação, planos, cobrança, suporte): recusa qualquer outro assunto em uma frase e responde em no máximo uns 3 parágrafos curtos. O subtítulo dele em português passou a ser "Online".
+
+### Corrigido
+- No mobile, a navbar cobria o botão de fechar do widget do Playground em tela cheia. O widget agora é renderizado num portal no `body`.
+
+## 1.2.0 (2026-12-03)
+
+### Novo
+- **Redesign** "dev-first" escuro (Geist, ciano → violeta), com logo em SVG.
+- Home nova: hero com demo animada, recursos, como funciona, Playground, casos de uso, preços, FAQ e CTA final.
+- **Venda por assinatura:** planos Starter, Pro e Business, mensal ou anual, em BRL ou USD, com 7 dias grátis. O checkout aceita vários domínios e usa o contrato novo do `POST /checkout`. O formulário antigo (FormAI) saiu.
+- `/success` com plano, trial ou renovação, domínios e o snippet com a chave.
+- Catálogo único em `src/config/plans.ts`, que também gera os prompts do EasyBot.
+
+### Mudou
+- Textos em `src/i18n` tipados: chave faltando quebra o build.
+- Páginas internas carregadas sob demanda (`React.lazy`), âncoras que funcionam entre páginas, skip link, SEO e JSON-LD com as três ofertas. O build passa a rodar o `tsc`.
+- Widget 1.3.0 (avisos de assinatura inativa e de cota esgotada).
+
+## 1.1.1 (2026-12-03)
+
+### Corrigido
+- Validação de domínio no formulário de compra.
+
+## 1.1.0 (2026-12-02)
+
+### Mudou
+- Os textos deixam de citar ChatGPT/OpenAI: o provedor de IA pode mudar sem mexer no marketing.
+- FAQ corrigido: a licença já inclui o proxy oficial, sem chave de IA própria. Proxy próprio via `api.proxyUrl` continua possível.
+- O exemplo de código usa `licenseKey` no lugar do `useProxy` (descontinuado).
+- Widget 1.2.0 (streaming e redesign do chat).
+
+### Corrigido
+- O launcher do EasyBot não fica clicável enquanto o Playground está aberto.
+
+## 1.0.3 (2026-12-02)
+
+### Corrigido
+- Erros do checkout tratados e traduzidos.
+- A página `/success` desiste de esperar a licença depois de ~1 minuto (antes tentava para sempre) e para de consultar a API quando o visitante sai da página.
+
+## 1.0.0 a 1.0.2 (2025-11-22 a 2025-12-16)
+
+- Primeira versão, a partir de um template Vite + shadcn/ui: navegação com seletor de idioma, FAQ, Sobre, Contato, exemplo de código com configuração ao vivo, Vercel Analytics e SEO.
+- Checkout do Stripe com trava de domínio e página `/success` (2025-12-01).
+- Rewrites da Vercel para a SPA (2025-12-13) e instruções para agentes de IA (2025-12-16).
