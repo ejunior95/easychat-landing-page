@@ -61,7 +61,8 @@ src/
 │   ├── pricing/       # planos, comparação e checkout
 │   ├── landing/       # primitivas: Section, Reveal, CodeWindow, WidgetMock…
 │   └── ui/            # componentes gerados pelo shadcn/ui
-├── config/            # env, planos, prompts do EasyBot, links, snippets de código, cor da marca
+├── config/            # env, planos, prompts do EasyBot, links, snippets por framework, cor da marca
+├── hooks/             # useFramework (framework escolhido nos snippets) e hooks do shadcn
 ├── i18n/              # dicionários en/pt
 ├── contexts/          # idioma e visibilidade do playground
 └── lib/               # domínios, formatação, utilitários

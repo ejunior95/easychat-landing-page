@@ -92,7 +92,9 @@ const MainLayout = () => {
         )}
       >
         <ChatCTA />
-        <EasyChat key={language} config={config} />
+        {/* Sem `key`: desde a 1.5.0 a mensagem inicial segue o idioma até o visitante escrever, e
+            trocar o idioma no meio da conversa não a apaga */}
+        <EasyChat config={config} />
       </div>
     </>
   );

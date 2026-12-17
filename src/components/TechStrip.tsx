@@ -1,34 +1,44 @@
 import { Languages, Scale, Server, type LucideIcon } from "lucide-react";
-import { siNextdotjs, siReact, siRemix, siTypescript, siVite, type SimpleIcon } from "simple-icons";
+import {
+  siAngular,
+  siHtml5,
+  siNextdotjs,
+  siNuxt,
+  siReact,
+  siSvelte,
+  siTypescript,
+  siVuedotjs,
+  siWordpress,
+  type SimpleIcon,
+} from "simple-icons";
+import { BrandIcon } from "@/components/brand/BrandIcon";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 type Item = { label: string } & ({ brand: SimpleIcon } | { Icon: LucideIcon });
 
 /**
  * Nomes próprios de tecnologia: iguais em qualquer idioma. Logos do simple-icons (CC0).
- * Duas linhas (stack e recursos) para a quebra ficar equilibrada em qualquer largura.
+ * Duas linhas de 6 para a quebra ficar equilibrada em qualquer largura: frameworks em cima
+ * (Svelte via elemento <easy-chat>); embaixo, sites sem build (tag <script>) e recursos.
  */
 const GROUPS: Item[][] = [
   [
-    { label: "React 18 & 19", brand: siReact },
+    { label: "React", brand: siReact },
     { label: "Next.js", brand: siNextdotjs },
-    { label: "Vite", brand: siVite },
-    { label: "Remix", brand: siRemix },
-    { label: "TypeScript", brand: siTypescript },
+    { label: "Vue", brand: siVuedotjs },
+    { label: "Nuxt", brand: siNuxt },
+    { label: "Angular", brand: siAngular },
+    { label: "Svelte", brand: siSvelte },
   ],
   [
+    { label: "HTML", brand: siHtml5 },
+    { label: "WordPress", brand: siWordpress },
+    { label: "TypeScript", brand: siTypescript },
     { label: "SSR", Icon: Server },
     { label: "MIT", Icon: Scale },
     { label: "PT / EN", Icon: Languages },
   ],
 ];
-
-/** Logo de marca em uma cor só (`currentColor`), no tom do resto da faixa. */
-const BrandIcon = ({ icon, className }: { icon: SimpleIcon; className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
-    <path d={icon.path} />
-  </svg>
-);
 
 const iconClass = "h-4 w-4 shrink-0 lg:h-5 lg:w-5";
 

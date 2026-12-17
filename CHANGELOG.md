@@ -2,6 +2,17 @@
 
 Versões do `package.json` da landing. Cada versão chega à produção (Vercel) no merge em `main`. Datas no formato AAAA-MM-DD, tiradas do histórico do git. "Widget" é a biblioteca `@ejunior95/easy-chat`, que tem o próprio CHANGELOG.
 
+## Próxima versão
+
+### Novo
+- Código e instalação para **React, Vue, Angular e HTML** (tag `<script>`), com o widget 1.5.0: seletor de framework no Playground (abas Código e Instalação) e no `/success`, que já traz a chave comprada. O framework escolhido fica salvo no navegador e vale nas duas páginas.
+- A tag `<script>` aponta para o jsDelivr com a versão fixa que a landing usa, lida do `node_modules` no build (`__EASYCHAT_VERSION__` no `vite.config.ts`).
+
+### Mudou
+- Widget 1.5.0. Sem o `react-markdown`, que a lib deixou de usar, o bundle principal caiu de 275 para 255 KB (gzip).
+- Trocar o idioma não remonta mais o EasyBot nem o widget do Playground (saiu o `key={language}`): a mensagem inicial acompanha o idioma até o visitante escrever, e a conversa não se perde.
+- Textos (hero, como funciona, FAQ, preços, rodapé, sobre), faixa de tecnologias (Vue, Nuxt, Angular, Svelte, HTML, WordPress), SEO (`<title>`, meta tags, JSON-LD, manifest) e prompts do EasyBot falam de qualquer site, não só de React.
+
 ## 1.3.0 (2026-12-14)
 
 ### Mudou
