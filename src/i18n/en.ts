@@ -23,10 +23,10 @@ export const en = {
 
   // Hero
   "hero.badge": "New: monthly plans with a {days}-day free trial",
-  "hero.title": "An AI assistant on your React site",
+  "hero.title": "An AI assistant on your site",
   "hero.titleHighlight": "in 2 minutes",
   "hero.subtitle":
-    "One component, one license key. No backend to build and no AI API key to manage: the AI is included.",
+    "React, Vue, Angular or one script tag on any site. One license key and the AI is included: no backend to build, no API key to manage.",
   "hero.cta.primary": "Start free trial",
   "hero.cta.secondary": "Read the docs",
   "hero.trust.trial": "{days} days free",
@@ -93,7 +93,7 @@ export const en = {
     "Pick a plan, add your site's domain and start the free trial. The license key shows up on screen and in your email.",
   "how.step2.title": "Install and configure",
   "how.step2.desc":
-    "Add the component, paste the key and describe your business in the system prompt.",
+    "Add the component (or the script tag), paste the key and describe your business in the system prompt.",
   "how.step3.title": "Publish",
   "how.step3.desc":
     "Deploy as usual. The assistant answers your visitors around the clock, in your brand's colors.",
@@ -102,7 +102,7 @@ export const en = {
   "playground.eyebrow": "Playground",
   "playground.title": "Try it with your settings",
   "playground.subtitle":
-    "Change the options and the demo chat in the corner updates live. The code is ready to copy.",
+    "Change the options and the demo chat in the corner updates live. The code is ready to copy in React, Vue, Angular or HTML.",
   "playground.settings": "Settings",
   "playground.reset": "Reset",
   "playground.field.title": "Title",
@@ -131,9 +131,16 @@ export const en = {
   "playground.default.initialMessage": "Hi! Change the settings and watch me update ✨",
   "playground.code.licenseComment": "Your EasyChat license key (AI included, no backend)",
   "playground.code.proxyComment": "...or your own backend:",
-  "playground.install.step1": "Install the package",
-  "playground.install.step2": "Import the CSS once (e.g. in main.tsx or app/layout.tsx)",
-  "playground.install.step3": "Add the component with your license key",
+
+  // Seletor de framework e passos de instalação (Playground e /success)
+  "framework.label": "Choose your framework",
+  "install.package": "Install the package",
+  "install.react.css": "Import the CSS once (e.g. in main.tsx or app/layout.tsx)",
+  "install.react.component": "Add the component with your license key",
+  "install.vue.component": "Add the component with your license key (no CSS to import)",
+  "install.angular.component": "Create a component with the <easy-chat> element",
+  "install.angular.app": "Import it in your app and place it in the template",
+  "install.html.tag": "Paste it before </body>: no install, no build step",
 
   // Casos de uso
   "usecases.eyebrow": "Use cases",
@@ -189,7 +196,7 @@ export const en = {
   "pricing.free.title": "Open Source",
   "pricing.free.price": "Free",
   "pricing.free.desc":
-    "Use the component with your own backend and AI provider. MIT license, no license key.",
+    "Use the widget with your own backend and AI provider. MIT license, no license key.",
   "pricing.free.cta": "View on npm",
   "pricing.compare.toggle": "Compare plans",
   "pricing.compare.feature": "Feature",
@@ -256,10 +263,10 @@ export const en = {
     "Nothing: your key, your site and your chat keep working. Lifetime licenses only get a generous fair-use limit, announced in advance by email.",
   "faq.ownBackend.q": "Can I use my own backend and AI provider?",
   "faq.ownBackend.a":
-    "Yes. The component is free and MIT-licensed: point api.proxyUrl to your server and use any provider, with no license. The plans are for those who want the AI hosted for them.",
-  "faq.frameworks.q": "Does it work with Next.js?",
+    "Yes. The widget is free and MIT-licensed: point it to your server (api.proxyUrl, or data-proxy-url in the script tag) and use any provider, with no license. The plans are for those who want the AI hosted for them.",
+  "faq.frameworks.q": "Which frameworks does it work with?",
   "faq.frameworks.a":
-    "Yes. It works with React 18 and 19 in Next.js (App Router and Pages Router), Vite, Remix and Astro. The package already ships the \"use client\" directive.",
+    "React 18 and 19 (Next.js, Vite, Remix, Astro), Vue 3.3+ and Nuxt, Angular, and Svelte or Solid through the <easy-chat> element. On WordPress, Shopify, Webflow or plain HTML, one script tag is enough: no install, no build step. SSR works out of the box.",
   "faq.data.q": "What happens to my visitors' conversations?",
   "faq.data.a":
     "We don't store message content. For each reply we only keep technical metadata (time, token count, origin domain, IP and browser) for billing and abuse prevention.",
@@ -271,7 +278,7 @@ export const en = {
   "finalCta.secondary": "Talk to us",
 
   // Rodapé
-  "footer.tagline": "The AI chat widget for React, with the AI included.",
+  "footer.tagline": "The AI chat widget for any website, with the AI included.",
   "footer.product": "Product",
   "footer.developers": "Developers",
   "footer.docs": "Documentation",
@@ -288,7 +295,7 @@ export const en = {
   "chatCta.label": "Ask the AI here",
 
   // EasyBot (widget de vendas da landing)
-  "bot.subtitle": "Questions about EasyChat?",
+  "bot.subtitle": "Online",
   "bot.initialMessage": "Hi! Want to know how EasyChat works or which plan fits you?",
 
   // Página de sucesso
@@ -324,17 +331,17 @@ export const en = {
   // Sobre
   "about.eyebrow": "About",
   "about.title": "About EasyChat",
-  "about.subtitle": "Making AI support simple for React developers.",
+  "about.subtitle": "Making AI support simple for developers, whatever the stack.",
   "about.story.title": "Our story",
   "about.story.p1":
     "EasyChat was born from a real need. As developers, we were tired of complex integrations just to put a simple AI chat on our clients' websites.",
   "about.story.p2":
     "We wanted something plug-and-play, secure by default and fully customizable, without fighting against the library.",
   "about.story.p3":
-    "Today the component is open source, and the hosted AI is offered as a subscription so that it keeps running and improving.",
+    "Today the widget is open source and runs on React, Vue, Angular or any site with a script tag, and the hosted AI is offered as a subscription so that it keeps running and improving.",
   "about.values.title": "Our values",
   "about.values.simplicity.title": "Simplicity first",
-  "about.values.simplicity.desc": "One component and one key. No setup marathons.",
+  "about.values.simplicity.desc": "One component (or one tag) and one key. No setup marathons.",
   "about.values.dx.title": "Developer experience",
   "about.values.dx.desc": "Typed, documented and predictable, with sensible defaults.",
   "about.values.privacy.title": "Privacy and security",

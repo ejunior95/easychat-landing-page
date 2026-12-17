@@ -21,10 +21,10 @@ export const pt: Record<TranslationKey, string> = {
 
   // Hero
   "hero.badge": "Novo: planos mensais com {days} dias grátis",
-  "hero.title": "Um assistente de IA no seu site React",
+  "hero.title": "Um assistente de IA no seu site",
   "hero.titleHighlight": "em 2 minutos",
   "hero.subtitle":
-    "Um componente, uma chave de licença. Sem backend para construir e sem chave de API de IA para gerenciar: a IA já vem incluída.",
+    "React, Vue, Angular ou uma tag script em qualquer site. Uma chave de licença e a IA já vem incluída: sem backend e sem chave de API para gerenciar.",
   "hero.cta.primary": "Começar teste grátis",
   "hero.cta.secondary": "Ver documentação",
   "hero.trust.trial": "{days} dias grátis",
@@ -91,7 +91,7 @@ export const pt: Record<TranslationKey, string> = {
     "Escolha um plano, informe o domínio do seu site e comece o teste grátis. A chave de licença aparece na tela e chega por e-mail.",
   "how.step2.title": "Instale e configure",
   "how.step2.desc":
-    "Adicione o componente, cole a chave e descreva o seu negócio no prompt do sistema.",
+    "Adicione o componente (ou a tag script), cole a chave e descreva o seu negócio no prompt do sistema.",
   "how.step3.title": "Publique",
   "how.step3.desc":
     "Faça o deploy como sempre. O assistente atende seus visitantes 24 horas por dia, com as cores da sua marca.",
@@ -100,7 +100,7 @@ export const pt: Record<TranslationKey, string> = {
   "playground.eyebrow": "Playground",
   "playground.title": "Teste com as suas configurações",
   "playground.subtitle":
-    "Mude as opções e o chat de demonstração no canto da tela muda na hora. O código fica pronto para copiar.",
+    "Mude as opções e o chat de demonstração no canto da tela muda na hora. O código fica pronto para copiar em React, Vue, Angular ou HTML.",
   "playground.settings": "Configurações",
   "playground.reset": "Restaurar",
   "playground.field.title": "Título",
@@ -129,9 +129,16 @@ export const pt: Record<TranslationKey, string> = {
   "playground.default.initialMessage": "Olá! Mude as configurações e veja a mágica ✨",
   "playground.code.licenseComment": "Sua chave de licença EasyChat (IA incluída, sem backend)",
   "playground.code.proxyComment": "...ou o seu próprio backend:",
-  "playground.install.step1": "Instale o pacote",
-  "playground.install.step2": "Importe o CSS uma vez (ex.: no main.tsx ou no app/layout.tsx)",
-  "playground.install.step3": "Adicione o componente com a sua chave de licença",
+
+  // Seletor de framework e passos de instalação (Playground e /success)
+  "framework.label": "Escolha o seu framework",
+  "install.package": "Instale o pacote",
+  "install.react.css": "Importe o CSS uma vez (ex.: no main.tsx ou no app/layout.tsx)",
+  "install.react.component": "Adicione o componente com a sua chave de licença",
+  "install.vue.component": "Adicione o componente com a sua chave de licença (sem CSS para importar)",
+  "install.angular.component": "Crie um componente com o elemento <easy-chat>",
+  "install.angular.app": "Importe-o no seu app e coloque no template",
+  "install.html.tag": "Cole antes do </body>: sem instalar nada e sem build",
 
   // Casos de uso
   "usecases.eyebrow": "Casos de uso",
@@ -189,7 +196,7 @@ export const pt: Record<TranslationKey, string> = {
   "pricing.free.title": "Open Source",
   "pricing.free.price": "Grátis",
   "pricing.free.desc":
-    "Use o componente com o seu próprio backend e provedor de IA. Licença MIT, sem chave de licença.",
+    "Use o widget com o seu próprio backend e provedor de IA. Licença MIT, sem chave de licença.",
   "pricing.free.cta": "Ver no npm",
   "pricing.compare.toggle": "Comparar planos",
   "pricing.compare.feature": "Recurso",
@@ -256,10 +263,10 @@ export const pt: Record<TranslationKey, string> = {
     "Nada: sua chave, seu site e seu chat continuam funcionando. As licenças vitalícias só passam a ter um limite de uso justo e generoso, avisado antes por e-mail.",
   "faq.ownBackend.q": "Posso usar meu próprio backend e provedor de IA?",
   "faq.ownBackend.a":
-    "Sim. O componente é grátis e tem licença MIT: aponte api.proxyUrl para o seu servidor e use qualquer provedor, sem licença. Os planos são para quem quer a IA hospedada.",
-  "faq.frameworks.q": "Funciona com Next.js?",
+    "Sim. O widget é grátis e tem licença MIT: aponte para o seu servidor (api.proxyUrl, ou data-proxy-url na tag script) e use qualquer provedor, sem licença. Os planos são para quem quer a IA hospedada.",
+  "faq.frameworks.q": "Com quais frameworks funciona?",
   "faq.frameworks.a":
-    "Sim. Funciona com React 18 e 19 no Next.js (App Router e Pages Router), Vite, Remix e Astro. O pacote já vem com a diretiva \"use client\".",
+    "React 18 e 19 (Next.js, Vite, Remix, Astro), Vue 3.3+ e Nuxt, Angular, e Svelte ou Solid pelo elemento <easy-chat>. No WordPress, Shopify, Webflow ou HTML puro, basta uma tag script: sem instalar nada e sem build. Funciona com SSR sem configuração.",
   "faq.data.q": "O que acontece com as conversas dos visitantes?",
   "faq.data.a":
     "Não guardamos o conteúdo das mensagens. De cada resposta, só registramos metadados técnicos (horário, quantidade de tokens, domínio de origem, IP e navegador) para cobrança e prevenção de abuso.",
@@ -271,7 +278,7 @@ export const pt: Record<TranslationKey, string> = {
   "finalCta.secondary": "Fale com a gente",
 
   // Rodapé
-  "footer.tagline": "O widget de chat com IA para React, com a IA incluída.",
+  "footer.tagline": "O widget de chat com IA para qualquer site, com a IA incluída.",
   "footer.product": "Produto",
   "footer.developers": "Desenvolvedores",
   "footer.docs": "Documentação",
@@ -324,17 +331,17 @@ export const pt: Record<TranslationKey, string> = {
   // Sobre
   "about.eyebrow": "Sobre",
   "about.title": "Sobre o EasyChat",
-  "about.subtitle": "Simplificando o atendimento com IA para desenvolvedores React.",
+  "about.subtitle": "Simplificando o atendimento com IA para desenvolvedores, seja qual for a stack.",
   "about.story.title": "Nossa história",
   "about.story.p1":
     "O EasyChat nasceu de uma necessidade real. Como desenvolvedores, estávamos cansados de integrações complexas só para colocar um chat de IA simples nos sites dos nossos clientes.",
   "about.story.p2":
     "Queríamos algo plug-and-play, seguro por padrão e totalmente personalizável, sem precisar lutar contra a biblioteca.",
   "about.story.p3":
-    "Hoje o componente é open source, e a IA hospedada é oferecida por assinatura para continuar no ar e evoluindo.",
+    "Hoje o widget é open source e roda em React, Vue, Angular ou em qualquer site com uma tag script, e a IA hospedada é oferecida por assinatura para continuar no ar e evoluindo.",
   "about.values.title": "Nossos valores",
   "about.values.simplicity.title": "Simplicidade primeiro",
-  "about.values.simplicity.desc": "Um componente e uma chave. Sem maratona de configuração.",
+  "about.values.simplicity.desc": "Um componente (ou uma tag) e uma chave. Sem maratona de configuração.",
   "about.values.dx.title": "Experiência do desenvolvedor",
   "about.values.dx.desc": "Tipado, documentado e previsível, com padrões sensatos.",
   "about.values.privacy.title": "Privacidade e segurança",

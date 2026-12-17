@@ -8,14 +8,16 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CodeWindow } from "@/components/landing/CodeWindow";
+import { FrameworkPicker } from "@/components/landing/FrameworkPicker";
+import { InstallSteps } from "@/components/landing/InstallSteps";
 import { Reveal } from "@/components/landing/Reveal";
 import { Section } from "@/components/landing/Section";
 import { SectionHeader } from "@/components/landing/SectionHeader";
 import { useChatContext } from "@/contexts/ChatContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { BRAND_PRIMARY_HEX } from "@/config/brand";
-import { INSTALL_COMMAND } from "@/config/links";
-import { CSS_IMPORT, LICENSE_PLACEHOLDER, quickStartSnippet } from "@/config/snippets";
+import { LICENSE_PLACEHOLDER, installSteps, usageSnippet } from "@/config/snippets";
+import { useFramework } from "@/hooks/useFramework";
 import { translate, type Language, type TranslationKey } from "@/i18n";
 import { cn } from "@/lib/utils";
 
@@ -52,18 +54,6 @@ const POSITIONS: { value: Position; label: TranslationKey }[] = [
 const COLOR_PRESETS = [BRAND_PRIMARY_HEX, "#6366F1", "#10B981", "#F59E0B", "#EC4899", "#111827"];
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 
-/** Aba Instalação: o caminho mais curto até o widget no ar (as opções ficam na aba Código). */
-const INSTALL_STEPS: { label: TranslationKey; code: string; language: "tsx" | "bash"; file: string }[] = [
-  { label: "playground.install.step1", code: INSTALL_COMMAND, language: "bash", file: "terminal" },
-  { label: "playground.install.step2", code: CSS_IMPORT, language: "tsx", file: "main.tsx" },
-  {
-    label: "playground.install.step3",
-    code: quickStartSnippet(LICENSE_PLACEHOLDER, { withCss: false }),
-    language: "tsx",
-    file: "App.tsx",
-  },
-];
-
 const defaultsFor = (language: Language): Settings => ({
   title: translate(language, "playground.default.title"),
   subtitle: translate(language, "playground.default.subtitle"),
@@ -78,6 +68,7 @@ export const Playground = () => {
   const { t, language } = useLanguage();
   const [settings, setSettings] = useState<Settings>(() => defaultsFor(language));
   const [colorText, setColorText] = useState(settings.primaryColor);
+  const [framework, setFramework] = useFramework();
 
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { amount: 0.2 });
@@ -116,32 +107,17 @@ export const Playground = () => {
     isPlayground: true,
   };
 
-  const usageCode = useMemo(
-    () => `import { EasyChat } from '@ejunior95/easy-chat';
-${CSS_IMPORT}
-
-export function App() {
-  return (
-    <EasyChat
-      config={{
-        title: ${JSON.stringify(settings.title)},
-        subtitle: ${JSON.stringify(settings.subtitle)},
-        initialMessage: ${JSON.stringify(settings.initialMessage)},
-        theme: "${settings.theme}",
-        language: "${settings.language}",
-        position: "${settings.position}",
-        primaryColor: "${settings.primaryColor}",
-        systemPrompt: "...",
-        // ${t("playground.code.licenseComment")}
-        licenseKey: "${LICENSE_PLACEHOLDER}",
-        // ${t("playground.code.proxyComment")}
-        // api: { proxyUrl: "https://your-api.com/chat" },
-      }}
-    />
+  // Aba Código: as opções acima no framework escolhido. Aba Instalação: o caminho mais curto até o ar.
+  const usage = useMemo(
+    () =>
+      usageSnippet(
+        framework,
+        { ...settings, licenseKey: LICENSE_PLACEHOLDER },
+        { license: t("playground.code.licenseComment"), proxy: t("playground.code.proxyComment") },
+      ),
+    [framework, settings, t],
   );
-}`,
-    [settings, t],
-  );
+  const steps = useMemo(() => installSteps(framework, LICENSE_PLACEHOLDER), [framework]);
 
   return (
     <Section id="playground" ref={sectionRef} aria-labelledby="playground-title" className="border-t">
@@ -154,7 +130,9 @@ export function App() {
             isInView ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
           )}
         >
-          <EasyChat key={settings.language} config={widgetConfig} />
+          {/* Sem `key`: desde a 1.5.0 a mensagem inicial acompanha a config, então trocar o idioma
+              não precisa remontar (e não apaga a conversa) */}
+          <EasyChat config={widgetConfig} />
         </div>,
         document.body,
       )}
@@ -295,37 +273,16 @@ export function App() {
 
         <Reveal delay={0.1} className="min-w-0 lg:col-span-3">
           <Tabs defaultValue="code" className="flex h-full flex-col rounded-xl border bg-card/60 p-4 sm:p-6">
+            <FrameworkPicker value={framework} onChange={setFramework} className="mb-3" />
             <TabsList className="mb-4 grid w-full grid-cols-2">
               <TabsTrigger value="code">{t("playground.tab.code")}</TabsTrigger>
               <TabsTrigger value="install">{t("playground.tab.install")}</TabsTrigger>
             </TabsList>
             <TabsContent value="code" className="mt-0 min-w-0">
-              <CodeWindow code={usageCode} language="tsx" title="App.tsx" />
+              <CodeWindow code={usage.code} language={usage.language} title={usage.file} />
             </TabsContent>
             <TabsContent value="install" className="mt-0 min-w-0">
-              <ol>
-                {INSTALL_STEPS.map((step, index) => (
-                  <li key={step.label} className="relative flex gap-4 pb-6 last:pb-0">
-                    {/* Linha ligando um passo ao próximo */}
-                    {index < INSTALL_STEPS.length - 1 && (
-                      <span
-                        className="absolute bottom-2 left-3.5 top-9 w-px -translate-x-1/2 bg-border"
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span
-                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-primary/10 font-mono text-sm font-medium text-primary"
-                      aria-hidden="true"
-                    >
-                      {index + 1}
-                    </span>
-                    <div className="min-w-0 flex-1 space-y-2.5">
-                      <p className="pt-0.5 text-sm font-medium lg:text-base">{t(step.label)}</p>
-                      <CodeWindow code={step.code} language={step.language} title={step.file} />
-                    </div>
-                  </li>
-                ))}
-              </ol>
+              <InstallSteps steps={steps} />
             </TabsContent>
           </Tabs>
         </Reveal>

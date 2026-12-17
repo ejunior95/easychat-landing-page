@@ -33,14 +33,15 @@ Tudo com prefixo `VITE_` vai para o bundle público: nunca coloque segredo aqui.
   - `/`, `/about` e `/contact` ficam dentro do `MainLayout` (com EasyBot); `/success` (retorno do Stripe) e `*` ficam fora.
   - `ScrollToHash`: âncoras da home (`/#pricing`) funcionam de qualquer página; sem hash, volta ao topo só quando a página muda.
 - **Catálogo em um lugar só:** [src/config/plans.ts](src/config/plans.ts) alimenta o Pricing, o checkout, o `/success` e os system prompts do EasyBot ([src/config/easybot.ts](src/config/easybot.ts)). Cotas e sites espelham `src/licensing/plans.ts` do back; os valores cobrados vivem no Stripe. O JSON-LD do [index.html](index.html) é sincronizado à mão.
-- Outras configs em `src/config/`: `env.ts`, `links.ts` (docs, npm, contato, WhatsApp), `brand.ts` (cor da marca em hex para o widget, que não lê `hsl(var(...))`), `snippets.ts` (import do CSS, chave de exemplo e o snippet mínimo de uso, compartilhados pelo Playground e pelo `/success`).
+- Outras configs em `src/config/`: `env.ts`, `links.ts` (docs, npm, contato, WhatsApp, comando de instalação e `CDN_URL`, a tag `<script>` com versão fixa), `brand.ts` (cor da marca em hex para o widget, que não lê `hsl(var(...))`), `snippets.ts` (código de uso e passos de instalação por framework, compartilhados pelo Playground e pelo `/success`; ver "Widget em qualquer framework" abaixo).
 - i18n: dicionários em [src/i18n/en.ts](src/i18n/en.ts) (fonte das chaves) e [src/i18n/pt.ts](src/i18n/pt.ts), expostos por [src/contexts/LanguageContext.tsx](src/contexts/LanguageContext.tsx). Ver `.claude/rules/i18n.md`.
 - [src/contexts/ChatContext.tsx](src/contexts/ChatContext.tsx) — `isPlaygroundVisible` esconde o EasyBot quando o playground (`Playground.tsx`) está na tela.
 - Seções da home em `src/components/` (Hero, TechStrip, Features, HowItWorks, Playground, UseCases, FAQ, FinalCta, Footer); preços e checkout em `src/components/pricing/`.
-- Primitivas visuais em `src/components/landing/`: `Section`, `SectionHeader`, `Reveal` (respeita movimento reduzido), `BrowserFrame`, `CodeWindow` (PrismLight só com `tsx` e `bash`), `CopyCommand`, `PageLayout`, `SkipLink`, `WidgetMock`. Logo SVG em `src/components/brand/Logo.tsx`.
+- Primitivas visuais em `src/components/landing/`: `Section`, `SectionHeader`, `Reveal` (respeita movimento reduzido), `BrowserFrame`, `CodeWindow` (PrismLight só com `markup`, `tsx`, `typescript` e `bash`, no tipo `CodeLanguage`; o `markup` é registrado primeiro para o Prism realçar o `<script>` do SFC do Vue), `CopyCommand`, `FrameworkPicker` e `InstallSteps` (seletor de framework e passos numerados, no Playground e no `/success`), `PageLayout`, `SkipLink`, `WidgetMock`. Em `src/components/brand/`: `Logo.tsx` (logo SVG) e `BrandIcon.tsx` (logo de tecnologia do simple-icons em `currentColor`).
+- Hooks em `src/hooks/`: `useFramework` (framework escolhido no seletor, salvo no `localStorage`); `use-mobile` e `use-toast` vieram do shadcn.
 - Demo do hero: `HeroChatDemo` anima o `WidgetMock`, uma réplica estática do widget que usa as classes `ec-*` e as variáveis `--ec-*` da lib (ajustes em `.widget-mock*` no `src/index.css`). Ao atualizar `@ejunior95/easy-chat`, confira se a marcação e o visual ainda batem com o widget real.
 - Checkout: `CheckoutDialog` coleta os domínios (`DomainChipsInput`, até o `maxDomains` do plano, validação local em `src/lib/domain.ts`, que espelha o `normalizeDomain` do back) e chama `POST ${VITE_BASE_URL}/checkout`. `Success.tsx` faz polling em `GET /license?session_id=` a cada 2 s (até ~1 min).
-- Widget: `@ejunior95/easy-chat` vem do **npm** (não do repo local `../easy-chat`), hoje na **1.4.0** (componente React, sem Shadow DOM), e recebe `key={language}` para remontar ao trocar idioma. O CSS `@ejunior95/easy-chat/dist/style.css` precisa ser importado.
+- Widget: `@ejunior95/easy-chat` vem do **npm** (não do repo local `../easy-chat`), hoje na **1.5.0**. A landing usa o componente React (sem Shadow DOM), cujo CSS `@ejunior95/easy-chat/dist/style.css` precisa ser importado. EasyBot e Playground **não** recebem `key`: desde a 1.5.0 a mensagem inicial acompanha a config até a primeira mensagem do visitante, e trocar o idioma no meio da conversa não a apaga.
 - Flags **internas e não tipadas** da lib, passadas no `config` com cast: `isPlayground: true` (Playground: respostas simuladas, sem rede) e `disableBrandLink: true` (EasyBot: o rodapé do chat não linka para o próprio site). Não são API pública: ao atualizar a lib, confira se continuam existindo (estão no `CLAUDE.md` da lib e na tabela de contratos do workspace).
 - Toasts: Sonner (`@/components/ui/sonner`), no topo central para não cobrir o launcher do EasyBot.
 - `src/components/ui/` — componentes shadcn/ui gerados (ver regra em `.claude/rules/shadcn-ui.md`).
@@ -56,15 +57,16 @@ Tudo com prefixo `VITE_` vai para o bundle público: nunca coloque segredo aqui.
 - Nova página: criar em `src/pages/` usando `PageLayout`, registrar a rota (lazy) em `App.tsx`, adicionar link em `Navigation.tsx`/`Footer.tsx` e, se pública, no `public/sitemap.xml`.
 - SEO: meta tags, Open Graph e JSON-LD ficam em `index.html`.
 
-## Widget em qualquer framework (Fase 5 do plano, ainda não começou)
+## Widget em qualquer framework (Fase 5 do plano)
 
-A lib passa a sair também como componente Vue, Web Component `<easy-chat>` (Angular, Svelte, HTML) e tag `<script>` via CDN, a partir da 1.5.0 (publicada no npm em 2026-12-17; a landing ainda usa a 1.4.0). Plano completo e estado das fases: `../docs/plano-multi-framework.md` (pasta local do workspace). O que muda aqui, quando a fase começar:
-- Depois do publish: atualizar `@ejunior95/easy-chat` no `package.json` e conferir Playground, EasyBot e a demo do hero. O `WidgetMock` não muda (o componente React continua sem Shadow DOM).
-- Na 1.5.0 a mensagem inicial acompanha a config até a primeira mensagem do visitante: o `key={language}` pode deixar de ser necessário. Avaliar se, ao trocar de idioma, a conversa deve continuar (sem `key`) ou recomeçar (com `key`).
-- `src/config/snippets.ts` e `links.ts`: snippet e comando de instalação por framework (React, Vue, Angular, HTML/`<script>`). A tag `<script>` usa a URL do CDN com versão fixa. Atributos, URL do CDN e entradas estão na tabela de contratos do `../CLAUDE.md`.
-- Seletor de framework no Playground (abas Código e Instalação) e no `/success` (com a chave comprada já preenchida).
-- `CodeWindow` só registra `tsx` e `bash` no PrismLight: Vue, Angular e HTML pedem também `markup` e `typescript`.
-- Textos que hoje dizem só "React": `hero.title`, a resposta do FAQ sobre frameworks, `footer.tagline` e `about.subtitle` (nos dois dicionários), os logos do `TechStrip.tsx` e o `<title>`, as meta tags e o JSON-LD do `index.html`.
+Desde a 1.5.0 a lib sai também como componente Vue, Web Component `<easy-chat>` (Angular, Svelte, HTML) e tag `<script>` via CDN, e a landing mostra o código de cada um. Plano e estado das fases: `../docs/plano-multi-framework.md` (pasta local do workspace).
+- [src/config/snippets.ts](src/config/snippets.ts): `usageSnippet(framework, opções, comentários?)` gera a aba Código do Playground (com as opções escolhidas) e `installSteps(framework, chave)` gera a aba Instalação e o `/success` (com a chave de exemplo ou a comprada). Seguem os exemplos do README da lib: **mudou atributo, entrada ou opção na lib, atualize aqui**.
+- Frameworks: React (`App.tsx` + import do CSS), Vue (`App.vue`, entrada `/vue`, sem CSS), Angular (`chat.ts` com `CUSTOM_ELEMENTS_SCHEMA` + `app.ts`, com os nomes do Angular CLI v20+, como no exemplo da lib) e HTML (`<script>` com `data-*`; o título é `data-chat-title`).
+- Strings JS saem entre aspas simples, como no README da lib (a partir do `JSON.stringify`, com `<` → `\u003c` para não fechar o `<script>` do SFC), e valores de atributo HTML saem com escape. Opção vazia não entra no código.
+- A tag `<script>` usa `CDN_URL` ([src/config/links.ts](src/config/links.ts)) com a versão **fixa** que a landing instalou: o [vite.config.ts](vite.config.ts) lê `node_modules/@ejunior95/easy-chat/package.json` e define `__EASYCHAT_VERSION__` (declarado em `src/vite-env.d.ts`). Atualizou a lib, a URL acompanha no próximo build.
+- O framework escolhido fica no `localStorage` (`easychat-framework`, via `useFramework`): quem escolhe Vue no Playground vê Vue no `/success` ao voltar do Stripe.
+- Os prompts do EasyBot ([src/config/easybot.ts](src/config/easybot.ts)) explicam a instalação por framework e pela tag (com `INSTALL_COMMAND`, `CSS_IMPORT` e `CDN_URL`). Hoje têm ~4.100 caracteres; o back aceita até 8.000 (`maxSystemPromptChars`).
+- Pendente: `public/og-image.jpg` ainda diz "para React" (é imagem; precisa ser refeita).
 
 ## Documentação
 

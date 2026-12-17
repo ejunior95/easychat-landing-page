@@ -1,5 +1,7 @@
 import SyntaxHighlighter from "react-syntax-highlighter/dist/esm/prism-light";
+import markup from "react-syntax-highlighter/dist/esm/languages/prism/markup";
 import tsx from "react-syntax-highlighter/dist/esm/languages/prism/tsx";
+import typescript from "react-syntax-highlighter/dist/esm/languages/prism/typescript";
 import bash from "react-syntax-highlighter/dist/esm/languages/prism/bash";
 import vscDarkPlus from "react-syntax-highlighter/dist/esm/styles/prism/vsc-dark-plus";
 import { Check, Copy } from "lucide-react";
@@ -7,13 +9,20 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { cn } from "@/lib/utils";
 import { useCopy } from "./useCopy";
 
-// Só as linguagens usadas na página: o Prism completo pesa centenas de KB
+// Só as linguagens usadas na página: o Prism completo pesa centenas de KB.
+// O `markup` (HTML, SFC do Vue) vem antes do `tsx`: ao registrar o JavaScript (dependência do
+// `tsx`), o Prism realça o conteúdo de <script> dentro do HTML, mas só se o `markup` já existir.
+SyntaxHighlighter.registerLanguage("markup", markup);
 SyntaxHighlighter.registerLanguage("tsx", tsx);
+SyntaxHighlighter.registerLanguage("typescript", typescript);
 SyntaxHighlighter.registerLanguage("bash", bash);
+
+/** Linguagens registradas acima. */
+export type CodeLanguage = "tsx" | "typescript" | "markup" | "bash";
 
 interface CodeWindowProps {
   code: string;
-  language: "tsx" | "bash";
+  language: CodeLanguage;
   /** Nome do arquivo na aba (ex.: App.tsx). */
   title?: string;
   className?: string;

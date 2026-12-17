@@ -5,17 +5,18 @@ import { AlertCircle, ArrowRight, Check, Copy, ExternalLink, Loader2 } from "luc
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/brand/Logo";
-import { CodeWindow } from "@/components/landing/CodeWindow";
-import { CopyCommand } from "@/components/landing/CopyCommand";
+import { FrameworkPicker } from "@/components/landing/FrameworkPicker";
+import { InstallSteps } from "@/components/landing/InstallSteps";
 import { Reveal } from "@/components/landing/Reveal";
 import { useCopy } from "@/components/landing/useCopy";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { toast } from "@/components/ui/sonner";
 import { BRAND_PRIMARY_HEX, BRAND_VIOLET_HEX } from "@/config/brand";
 import { API_BASE_URL, STRIPE_PORTAL_URL } from "@/config/env";
-import { DOCS_URL, INSTALL_COMMAND } from "@/config/links";
+import { DOCS_URL } from "@/config/links";
 import { PLAN_NAMES, isPlanId } from "@/config/plans";
-import { quickStartSnippet } from "@/config/snippets";
+import { installSteps } from "@/config/snippets";
+import { useFramework } from "@/hooks/useFramework";
 import { isLocalHost } from "@/lib/domain";
 import { formatDate, formatNumber } from "@/lib/format";
 
@@ -172,6 +173,8 @@ const ErrorState = () => {
 const LicenseDetails = ({ license }: { license: LicenseResponse }) => {
   const { t, language } = useLanguage();
   const { copied, copy } = useCopy();
+  // Mesmo framework escolhido no Playground antes da compra (fica no localStorage)
+  const [framework, setFramework] = useFramework();
 
   const isSubscription = license.billing === "subscription";
   const trialing = license.subscriptionStatus === "trialing";
@@ -199,7 +202,7 @@ const LicenseDetails = ({ license }: { license: LicenseResponse }) => {
     if (await copy(license.key)) toast.success(t("success.copied"), { description: t("success.copyToast") });
   };
 
-  const snippet = quickStartSnippet(license.key);
+  const steps = installSteps(framework, license.key);
 
   return (
     <div className="space-y-10">
@@ -274,8 +277,8 @@ const LicenseDetails = ({ license }: { license: LicenseResponse }) => {
 
       <Reveal delay={0.1} className="space-y-4">
         <h2 className="text-xl font-semibold tracking-tight">{t("success.install.title")}</h2>
-        <CopyCommand command={INSTALL_COMMAND} />
-        <CodeWindow code={snippet} language="tsx" title="App.tsx" />
+        <FrameworkPicker value={framework} onChange={setFramework} />
+        <InstallSteps steps={steps} />
       </Reveal>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
