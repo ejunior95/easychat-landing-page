@@ -295,7 +295,7 @@ export const en = {
   "chatCta.label": "Ask the AI here",
 
   // EasyBot (widget de vendas da landing)
-  "bot.subtitle": "Questions about EasyChat?",
+  "bot.subtitle": "Online",
   "bot.initialMessage": "Hi! Want to know how EasyChat works or which plan fits you?",
 
   // Página de sucesso
