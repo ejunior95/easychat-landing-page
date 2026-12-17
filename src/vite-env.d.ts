@@ -1,5 +1,8 @@
 /// <reference types="vite/client" />
 
+/** Versão de `@ejunior95/easy-chat` instalada (definida no vite.config.ts). */
+declare const __EASYCHAT_VERSION__: string;
+
 interface ImportMetaEnv {
   /** URL da API (repo easychat-landing-page-back), sem barra final. */
   readonly VITE_BASE_URL?: string;
