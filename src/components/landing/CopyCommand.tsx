@@ -14,15 +14,15 @@ export const CopyCommand = ({ command, className }: { command: string; className
       onClick={() => copy(command)}
       aria-label={t("copy.installLabel")}
       className={cn(
-        "group inline-flex items-center gap-3 rounded-lg border bg-card/60 px-4 py-2.5 font-mono text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "group inline-flex max-w-full items-center gap-2 rounded-lg border bg-card/60 px-3 py-2.5 text-left font-mono text-xs text-muted-foreground sm:gap-3 sm:px-4 sm:text-sm transition-colors hover:border-primary/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         className,
       )}
     >
       <span className="select-none text-primary" aria-hidden="true">
         $
       </span>
-      <span>{command}</span>
-      <span className="ml-1 flex items-center" aria-live="polite">
+      <span className="min-w-0 [overflow-wrap:anywhere]">{command}</span>
+      <span className="ml-1 flex shrink-0 items-center" aria-live="polite">
         {copied ? (
           <>
             <Check className="h-4 w-4 text-success" aria-hidden="true" />

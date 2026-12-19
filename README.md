@@ -50,6 +50,7 @@ As variáveis são definidas por escopo no painel da Vercel. O [vercel.json](ver
 - **Catálogo:** planos, cotas e limites de sites ficam em [src/config/plans.ts](src/config/plans.ts) e espelham o back (`src/licensing/plans.ts`). Os valores cobrados vivem no Stripe.
 - **Textos:** português e inglês, em [src/i18n/](src/i18n/) (o `en.ts` define as chaves).
 - **Demo do hero:** `WidgetMock` é uma réplica estática do widget, com as mesmas classes `ec-*`. Ao atualizar a lib, confira se continua igual ao widget real.
+- **Animação do CLI:** a seção "Assistente de instalação" (`CliSection` + `TerminalDemo`) reproduz o `npx @ejunior95/easy-chat@latest init` num terminal, com os textos de [src/config/cliDemo.ts](src/config/cliDemo.ts). Mudou a saída do CLI na lib, atualize esse arquivo.
 
 ## Estrutura
 

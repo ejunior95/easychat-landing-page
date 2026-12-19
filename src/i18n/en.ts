@@ -93,10 +93,22 @@ export const en = {
     "Pick a plan, add your site's domain and start the free trial. The license key shows up on screen and in your email.",
   "how.step2.title": "Install and configure",
   "how.step2.desc":
-    "Add the component (or the script tag), paste the key and describe your business in the system prompt.",
+    "Run one command (or add the component or the script tag by hand), paste the key and describe your business in the system prompt.",
   "how.step3.title": "Publish",
   "how.step3.desc":
     "Deploy as usual. The assistant answers your visitors around the clock, in your brand's colors.",
+
+  // Assistente de instalação (CLI)
+  "cli.eyebrow": "Setup assistant",
+  "cli.title": "One command and it's in your project",
+  "cli.subtitle": "Run it at the root of your project: the assistant asks a few questions and writes the code for you.",
+  "cli.point.detect": "Detects React, Next.js, Vue, Nuxt, Angular, Svelte and Astro, plus your package manager",
+  "cli.point.files": "Installs the package and creates the component with your key, without touching your existing files",
+  "cli.point.html": "On WordPress or plain HTML, it hands you the script tag ready to paste",
+  "cli.note": "Requires Node.js 20.12 or later.",
+  "cli.demo.title": "~/my-store",
+  "cli.demo.label":
+    "Animation: in a terminal, the setup assistant detects the project (Next.js, Nuxt or Angular), asks for the framework, the license key and the chat language, installs the package and creates the EasyChatWidget component.",
 
   // Playground
   "playground.eyebrow": "Playground",
@@ -141,6 +153,9 @@ export const en = {
   "install.angular.component": "Create a component with the <easy-chat> element",
   "install.angular.app": "Import it in your app and place it in the template",
   "install.html.tag": "Paste it before </body>: no install, no build step",
+  "install.cli.title": "Shortcut: let the assistant do it",
+  "install.cli.hint": "Run it at the root of your project: it installs the package and creates the component. Prefer doing it by hand? Follow the steps below.",
+  "install.cli.hintKey": "Your key is already in the command. Run it at the root of your project: it installs the package and creates the component. Or follow the steps below.",
 
   // Casos de uso
   "usecases.eyebrow": "Use cases",

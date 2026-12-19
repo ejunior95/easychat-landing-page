@@ -3,6 +3,7 @@ import { Hero } from "@/components/Hero";
 import { TechStrip } from "@/components/TechStrip";
 import { Features } from "@/components/Features";
 import { HowItWorks } from "@/components/HowItWorks";
+import { CliSection } from "@/components/CliSection";
 import { Playground } from "@/components/Playground";
 import { UseCases } from "@/components/UseCases";
 import { Pricing } from "@/components/pricing/Pricing";
@@ -20,6 +21,7 @@ const Index = () => (
       <TechStrip />
       <Features />
       <HowItWorks />
+      <CliSection />
       <Playground />
       <UseCases />
       <Pricing />

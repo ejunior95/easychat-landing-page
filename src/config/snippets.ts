@@ -1,7 +1,7 @@
 import type { EasyChatConfig } from "@ejunior95/easy-chat";
 import type { CodeLanguage } from "@/components/landing/CodeWindow";
 import type { TranslationKey } from "@/i18n";
-import { CDN_URL, INSTALL_COMMAND } from "./links";
+import { CDN_URL, CLI_COMMAND, INSTALL_COMMAND } from "./links";
 
 /**
  * Trechos de código mostrados na landing (Playground e página de sucesso), um por framework.
@@ -215,4 +215,12 @@ export function installSteps(framework: Framework, licenseKey: string): InstallS
     case "html":
       return [{ label: "install.html.tag", ...usageSnippet("html", options) }];
   }
+}
+
+/**
+ * O comando do assistente de instalação (atalho no Playground e no /success). Com a chave comprada,
+ * ela já vai no comando (`--key`), e o CLI só pergunta o framework e o idioma.
+ */
+export function cliCommand(licenseKey?: string): string {
+  return licenseKey ? `${CLI_COMMAND} --key ${licenseKey}` : CLI_COMMAND;
 }

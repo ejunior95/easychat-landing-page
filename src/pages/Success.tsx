@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/brand/Logo";
 import { FrameworkPicker } from "@/components/landing/FrameworkPicker";
 import { InstallSteps } from "@/components/landing/InstallSteps";
+import { CliShortcut } from "@/components/landing/CliShortcut";
 import { Reveal } from "@/components/landing/Reveal";
 import { useCopy } from "@/components/landing/useCopy";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -15,7 +16,7 @@ import { BRAND_PRIMARY_HEX, BRAND_VIOLET_HEX } from "@/config/brand";
 import { API_BASE_URL, STRIPE_PORTAL_URL } from "@/config/env";
 import { DOCS_URL } from "@/config/links";
 import { PLAN_NAMES, isPlanId } from "@/config/plans";
-import { installSteps } from "@/config/snippets";
+import { cliCommand, installSteps } from "@/config/snippets";
 import { useFramework } from "@/hooks/useFramework";
 import { isLocalHost } from "@/lib/domain";
 import { formatDate, formatNumber } from "@/lib/format";
@@ -278,6 +279,7 @@ const LicenseDetails = ({ license }: { license: LicenseResponse }) => {
       <Reveal delay={0.1} className="space-y-4">
         <h2 className="text-xl font-semibold tracking-tight">{t("success.install.title")}</h2>
         <FrameworkPicker value={framework} onChange={setFramework} />
+        {framework !== "html" && <CliShortcut command={cliCommand(license.key)} withKey />}
         <InstallSteps steps={steps} />
       </Reveal>
 
