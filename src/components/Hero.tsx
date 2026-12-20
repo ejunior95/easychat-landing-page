@@ -6,7 +6,7 @@ import { Reveal } from "@/components/landing/Reveal";
 import { HeroChatDemo } from "@/components/HeroChatDemo";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { TRIAL_DAYS } from "@/config/plans";
-import { DOCS_URL, INSTALL_COMMAND } from "@/config/links";
+import { CLI_COMMAND, DOCS_URL } from "@/config/links";
 import type { TranslationKey } from "@/i18n";
 
 /** Garantias logo abaixo do CTA. */
@@ -65,7 +65,7 @@ export const Hero = () => {
           </div>
 
           <div className="flex justify-center lg:justify-start">
-            <CopyCommand command={INSTALL_COMMAND} />
+            <CopyCommand command={CLI_COMMAND} />
           </div>
         </Reveal>
 

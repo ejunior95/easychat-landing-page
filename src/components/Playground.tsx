@@ -10,13 +10,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CodeWindow } from "@/components/landing/CodeWindow";
 import { FrameworkPicker } from "@/components/landing/FrameworkPicker";
 import { InstallSteps } from "@/components/landing/InstallSteps";
+import { CliShortcut } from "@/components/landing/CliShortcut";
 import { Reveal } from "@/components/landing/Reveal";
 import { Section } from "@/components/landing/Section";
 import { SectionHeader } from "@/components/landing/SectionHeader";
 import { useChatContext } from "@/contexts/ChatContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { BRAND_PRIMARY_HEX } from "@/config/brand";
-import { LICENSE_PLACEHOLDER, installSteps, usageSnippet } from "@/config/snippets";
+import { LICENSE_PLACEHOLDER, cliCommand, installSteps, usageSnippet } from "@/config/snippets";
 import { useFramework } from "@/hooks/useFramework";
 import { translate, type Language, type TranslationKey } from "@/i18n";
 import { cn } from "@/lib/utils";
@@ -281,7 +282,9 @@ export const Playground = () => {
             <TabsContent value="code" className="mt-0 min-w-0">
               <CodeWindow code={usage.code} language={usage.language} title={usage.file} />
             </TabsContent>
-            <TabsContent value="install" className="mt-0 min-w-0">
+            <TabsContent value="install" className="mt-0 min-w-0 space-y-6">
+              {/* Na tag <script> não há o que instalar: o atalho só aparece nos frameworks */}
+              {framework !== "html" && <CliShortcut command={cliCommand()} />}
               <InstallSteps steps={steps} />
             </TabsContent>
           </Tabs>

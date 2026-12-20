@@ -91,10 +91,22 @@ export const pt: Record<TranslationKey, string> = {
     "Escolha um plano, informe o domínio do seu site e comece o teste grátis. A chave de licença aparece na tela e chega por e-mail.",
   "how.step2.title": "Instale e configure",
   "how.step2.desc":
-    "Adicione o componente (ou a tag script), cole a chave e descreva o seu negócio no prompt do sistema.",
+    "Rode um comando (ou adicione à mão o componente ou a tag script), cole a chave e descreva o seu negócio no prompt do sistema.",
   "how.step3.title": "Publique",
   "how.step3.desc":
     "Faça o deploy como sempre. O assistente atende seus visitantes 24 horas por dia, com as cores da sua marca.",
+
+  // Assistente de instalação (CLI)
+  "cli.eyebrow": "Assistente de instalação",
+  "cli.title": "Um comando e está no seu projeto",
+  "cli.subtitle": "Rode na raiz do projeto: o assistente faz poucas perguntas e escreve o código por você.",
+  "cli.point.detect": "Reconhece React, Next.js, Vue, Nuxt, Angular, Svelte e Astro, e o seu gerenciador de pacotes",
+  "cli.point.files": "Instala o pacote e cria o componente com a sua chave, sem mexer nos arquivos que você já tem",
+  "cli.point.html": "Em WordPress ou HTML puro, entrega a tag script pronta para colar",
+  "cli.note": "Requer Node.js 20.12 ou mais recente.",
+  "cli.demo.title": "~/minha-loja",
+  "cli.demo.label":
+    "Animação: num terminal, o assistente de instalação detecta o projeto (Next.js, Nuxt ou Angular), pergunta o framework, a chave de licença e o idioma do chat, instala o pacote e cria o componente EasyChatWidget.",
 
   // Playground
   "playground.eyebrow": "Playground",
@@ -139,6 +151,9 @@ export const pt: Record<TranslationKey, string> = {
   "install.angular.component": "Crie um componente com o elemento <easy-chat>",
   "install.angular.app": "Importe-o no seu app e coloque no template",
   "install.html.tag": "Cole antes do </body>: sem instalar nada e sem build",
+  "install.cli.title": "Atalho: deixe o assistente fazer",
+  "install.cli.hint": "Rode na raiz do projeto: ele instala o pacote e cria o componente. Prefere fazer à mão? Siga os passos abaixo.",
+  "install.cli.hintKey": "A sua chave já está no comando. Rode na raiz do projeto: ele instala o pacote e cria o componente. Ou siga os passos abaixo.",
 
   // Casos de uso
   "usecases.eyebrow": "Casos de uso",
