@@ -5,7 +5,7 @@ Site de marketing e vendas do EasyChat: **https://easychat.ia.br**.
 - Apresenta o widget [`@ejunior95/easy-chat`](https://www.npmjs.com/package/@ejunior95/easy-chat) e roda ele de verdade: o **EasyBot** (assistente de vendas no canto da tela) e o **Playground** da home, onde o visitante muda cor, tema e idioma e vê o código.
 - Vende as assinaturas (Starter, Pro e Business, mensal ou anual, em BRL ou USD, com 7 dias grátis) pelo Stripe, e mostra a licença comprada na página `/success`.
 
-A documentação do widget (instalação em React, Vue, Angular ou tag `<script>`, opções, temas, contrato do backend) fica no [README da biblioteca](https://github.com/ejunior95/easy-chat#readme), não aqui.
+A documentação do widget (instalação em React, Vue, Angular ou tag `<script>`, opções, temas, contrato do backend) fica na [página do pacote no npm](https://www.npmjs.com/package/@ejunior95/easy-chat), não aqui.
 
 ## Stack
 
@@ -51,10 +51,12 @@ As variáveis são definidas por escopo no painel da Vercel. O [vercel.json](ver
 - **Textos:** português e inglês, em [src/i18n/](src/i18n/) (o `en.ts` define as chaves).
 - **Demo do hero:** `WidgetMock` é uma réplica estática do widget, com as mesmas classes `ec-*`. Ao atualizar a lib, confira se continua igual ao widget real.
 - **Animação do CLI:** a seção "Assistente de instalação" (`CliSection` + `TerminalDemo`) reproduz o `npx @ejunior95/easy-chat@latest init` num terminal, com os textos de [src/config/cliDemo.ts](src/config/cliDemo.ts). Mudou a saída do CLI na lib, atualize esse arquivo.
+- **Prévia de links:** a imagem que as redes mostram (`public/og-image.png`) é um print de [brand/og-image.html](brand/og-image.html). O comando para gerar de novo está no topo do arquivo, e as regras, no [CLAUDE.md](CLAUDE.md), em "Prévia de links e ícones".
 
 ## Estrutura
 
 ```
+brand/                 # fonte da imagem das prévias de link (fora do build)
 src/
 ├── App.tsx            # rotas, layout com o EasyBot, rolagem por âncora
 ├── pages/             # Index (home), About, Contact, Success, NotFound
