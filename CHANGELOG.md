@@ -13,6 +13,12 @@ Versões do `package.json` da landing. Cada versão chega à produção (Vercel)
 - Trocar o idioma não remonta mais o EasyBot nem o widget do Playground (saiu o `key={language}`): a mensagem inicial acompanha o idioma até o visitante escrever, e a conversa não se perde.
 - Textos (hero, como funciona, FAQ, preços, rodapé, sobre), faixa de tecnologias (Vue, Nuxt, Angular, Svelte, HTML, WordPress), SEO (`<title>`, meta tags, JSON-LD, manifest) e prompts do EasyBot falam de qualquer site, não só de React.
 
+### Assistente de instalação (depende do widget 1.6.0; só vai para `main` depois da publicação)
+- Seção nova "Assistente de instalação", depois de "Como funciona": o comando `npx @ejunior95/easy-chat@latest init` e uma animação do CLI num terminal (em código, não GIF), que alterna projetos Next.js, Nuxt e Angular. Pausa fora da tela e, com movimento reduzido, mostra o resultado pronto.
+- Atalho com o comando antes dos passos de instalação, no Playground e no `/success` (lá já com `--key` e a chave comprada).
+- O hero mostra o comando do CLI no lugar do `npm i`; "Como funciona" e os prompts do EasyBot citam o CLI.
+- `CopyCommand` quebra o comando em telas estreitas em vez de vazar da tela.
+
 ## 1.3.0 (2026-12-14)
 
 ### Mudou
