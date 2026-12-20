@@ -127,8 +127,10 @@ export const Playground = () => {
       {createPortal(
         <div
           className={cn(
-            "transition-opacity duration-500",
-            isInView ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
+            "transition-[opacity,visibility] duration-500",
+            // `invisible`, e não só opacidade: o launcher da lib tem `pointer-events: auto` e, transparente,
+            // continuaria clicável (no celular, abriria uma folha invisível que trava a página)
+            isInView ? "visible opacity-100" : "pointer-events-none invisible opacity-0",
           )}
         >
           {/* Sem `key`: desde a 1.5.0 a mensagem inicial acompanha a config, então trocar o idioma

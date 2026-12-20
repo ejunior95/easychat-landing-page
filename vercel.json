@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/og-image.jpg", "destination": "/og-image.png", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]

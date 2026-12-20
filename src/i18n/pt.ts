@@ -70,7 +70,7 @@ export const pt: Record<TranslationKey, string> = {
   "features.streaming.sample": "Claro! O plano Pro inclui 5.000 respostas por mês e até 3 sites.",
   "features.domain.title": "Travada no seu domínio",
   "features.domain.desc":
-    "Cada licença só funciona nos sites que você cadastrou: uma chave copiada não serve em nenhum outro lugar.",
+    "Cada licença só responde nos sites que você cadastrou, além do localhost para desenvolvimento. Copiada para outro site, a chave é bloqueada.",
   "features.domain.allowed": "autorizado",
   "features.domain.blocked": "bloqueado",
   "features.brand.title": "A sua marca",

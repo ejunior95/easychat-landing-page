@@ -1,0 +1,262 @@
+<!doctype html>
+<!--
+  Fonte da imagem das prévias de link (public/og-image.png). Só existe no `npm run dev` (não entra
+  no build): usa os tokens do site, o CSS real do widget e os logos do simple-icons.
+
+  Para gerar de novo, com o `npm run dev` aberto:
+
+    npx playwright@latest screenshot --viewport-size=1200,630 --wait-for-timeout=1000 http://localhost:8080/brand/og-image.html public/og-image.png
+
+  (na primeira vez, antes: `npx playwright@latest install chromium`). Depois aumente o `?v=` da
+  imagem no index.html: as redes guardam a imagem pela URL e não baixam a nova se ela não mudar.
+
+  Regras da arte:
+  - logo, frase e tecnologias dentro do quadrado central (630 × 630): nas prévias pequenas, vários
+    apps cortam a imagem em quadrado;
+  - nada importante no canto inferior esquerdo: o X escreve por cima dele;
+  - até 300 KB (a Meta pede menos de 600 KB para o WhatsApp).
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>og-image (1200 × 630)</title>
+    <link rel="stylesheet" href="/node_modules/@ejunior95/easy-chat/dist/style.css" />
+    <link rel="stylesheet" href="/node_modules/@fontsource-variable/geist/index.css" />
+    <link rel="stylesheet" href="/src/index.css" />
+    <style>
+      body {
+        margin: 0;
+      }
+      #og {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: hsl(var(--background));
+      }
+      .layer {
+        position: absolute;
+        inset: 0;
+      }
+      .grid-lines {
+        background:
+          linear-gradient(to right, hsl(var(--border) / 0.8) 1px, transparent 1px) center / 60px 60px,
+          linear-gradient(to bottom, hsl(var(--border) / 0.8) 1px, transparent 1px) center / 60px 60px;
+        mask-image: radial-gradient(ellipse 62% 72% at 50% 45%, #000 25%, transparent 78%);
+      }
+      .glow {
+        background:
+          radial-gradient(38% 60% at 18% 60%, hsl(var(--primary) / 0.26), transparent 70%),
+          radial-gradient(38% 60% at 82% 40%, hsl(var(--violet) / 0.28), transparent 70%);
+      }
+
+      /* A mensagem: cabe no quadrado central (x de 285 a 915) */
+      .center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        width: 600px;
+        margin: auto;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 54px;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+      }
+      .logo img {
+        width: 70px;
+        height: 70px;
+      }
+      h1 {
+        margin: 30px 0 0;
+        font-size: 86px;
+        font-weight: 600;
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+        white-space: nowrap;
+      }
+      .stack {
+        display: flex;
+        height: 40px;
+        gap: 29px;
+        margin-top: 42px;
+        fill: hsl(var(--foreground) / 0.85);
+      }
+      .stack svg {
+        width: 40px;
+        height: 40px;
+      }
+
+      /* Ilustração: o produto dos dois lados. Some nos cortes quadrados sem perder a mensagem */
+      .chat {
+        --ec-font-family: "Geist Variable", sans-serif;
+        position: absolute;
+        width: 286px;
+        height: 420px;
+        box-shadow: 0 40px 90px -20px #000;
+      }
+      .chat,
+      .chat * {
+        animation: none !important;
+      }
+      .chat-left {
+        --ec-primary-color: hsl(var(--primary));
+        --ec-primary-text-color: hsl(var(--primary-foreground));
+        top: 128px;
+        left: -8px;
+        transform: rotate(-6deg);
+      }
+      .chat-right {
+        --ec-primary-color: hsl(var(--violet));
+        --ec-primary-text-color: hsl(var(--foreground));
+        top: 82px;
+        right: -8px;
+        transform: rotate(6deg);
+      }
+      /* A janela sai da imagem pela direita: recua as bolhas para o texto não ser cortado */
+      .chat-right .ec-messages {
+        padding-right: 50px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Ícones do widget (os mesmos ChatIcon e ArrowUp do WidgetMock) -->
+    <svg width="0" height="0" style="position: absolute">
+      <defs>
+        <symbol id="chat-icon" viewBox="0 0 24 24">
+          <path
+            d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.7 8.7 0 0 1-3.6-.8L3 21l1.9-5.1A8.4 8.4 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="send-icon" viewBox="0 0 24 24">
+          <path
+            d="m5 12 7-7 7 7M12 19V5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div id="og">
+      <div class="layer grid-lines"></div>
+      <div class="layer glow"></div>
+
+      <div class="chat chat-left widget-mock widget-mock-window ec-theme-dark">
+        <div class="ec-header">
+          <span class="ec-avatar ec-avatar-header"><svg><use href="#chat-icon" /></svg></span>
+          <div class="ec-header-text">
+            <p class="ec-title">Store assistant</p>
+            <p class="ec-subtitle"><span class="ec-status-dot"></span>Online</p>
+          </div>
+        </div>
+        <div class="ec-body">
+          <div class="ec-messages">
+            <div class="ec-log">
+              <div class="ec-row ec-row-user">
+                <div class="ec-message ec-message-user">Do you ship to Rio?</div>
+              </div>
+              <div class="ec-row ec-row-assistant">
+                <span class="ec-avatar"><svg><use href="#chat-icon" /></svg></span>
+                <div class="ec-message ec-message-assistant">Yes! Delivery takes 3 to 5 days.</div>
+              </div>
+              <div class="ec-row ec-row-user">
+                <div class="ec-message ec-message-user">And can I return it?</div>
+              </div>
+              <div class="ec-row ec-row-assistant">
+                <span class="ec-avatar"><svg><use href="#chat-icon" /></svg></span>
+                <div class="ec-message ec-message-assistant ec-typing">
+                  <span class="ec-typing-dot"></span><span class="ec-typing-dot"></span><span class="ec-typing-dot"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ec-footer">
+          <div class="ec-input-wrapper">
+            <span class="ec-input" data-placeholder="">Type your message…</span>
+            <span class="ec-send-btn"><svg width="18" height="18"><use href="#send-icon" /></svg></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat chat-right widget-mock widget-mock-window ec-theme-dark">
+        <div class="ec-header">
+          <span class="ec-avatar ec-avatar-header"><svg><use href="#chat-icon" /></svg></span>
+          <div class="ec-header-text">
+            <p class="ec-title">Support</p>
+            <p class="ec-subtitle"><span class="ec-status-dot"></span>Online</p>
+          </div>
+        </div>
+        <div class="ec-body">
+          <div class="ec-messages">
+            <div class="ec-log">
+              <div class="ec-row ec-row-user">
+                <div class="ec-message ec-message-user">Can I add my team?</div>
+              </div>
+              <div class="ec-row ec-row-assistant">
+                <span class="ec-avatar"><svg><use href="#chat-icon" /></svg></span>
+                <div class="ec-message ec-message-assistant">Yes! Open Settings, then Team, and click Invite.</div>
+              </div>
+              <div class="ec-row ec-row-user">
+                <div class="ec-message ec-message-user">Thanks!</div>
+              </div>
+              <div class="ec-row ec-row-assistant">
+                <span class="ec-avatar"><svg><use href="#chat-icon" /></svg></span>
+                <div class="ec-message ec-message-assistant ec-typing">
+                  <span class="ec-typing-dot"></span><span class="ec-typing-dot"></span><span class="ec-typing-dot"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ec-footer">
+          <div class="ec-input-wrapper">
+            <span class="ec-input" data-placeholder="">Type your message…</span>
+            <span class="ec-send-btn"><svg width="18" height="18"><use href="#send-icon" /></svg></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- A mesma promessa do título da home (hero.title): quem clica encontra o que leu -->
+      <div class="center">
+        <div class="logo"><img src="/favicon.svg" alt="" />EasyChat</div>
+        <h1>An AI assistant<br />on your site<br /><span class="text-gradient">in 2 minutes</span></h1>
+        <div class="stack"></div>
+      </div>
+    </div>
+
+    <script type="module">
+      import {
+        siAngular,
+        siHtml5,
+        siNextdotjs,
+        siNuxt,
+        siReact,
+        siSvelte,
+        siVuedotjs,
+        siWordpress,
+      } from "simple-icons";
+
+      const STACK = [siReact, siNextdotjs, siVuedotjs, siNuxt, siAngular, siSvelte, siHtml5, siWordpress];
+      document.querySelector(".stack").innerHTML = STACK.map(
+        ({ path }) => `<svg viewBox="0 0 24 24"><path d="${path}" /></svg>`,
+      ).join("");
+    </script>
+  </body>
+</html>

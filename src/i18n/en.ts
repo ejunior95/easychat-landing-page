@@ -72,7 +72,7 @@ export const en = {
   "features.streaming.sample": "Sure! The Pro plan includes 5,000 replies a month and up to 3 sites.",
   "features.domain.title": "Locked to your domain",
   "features.domain.desc":
-    "Each license only works on the sites you register, so a copied key is useless anywhere else.",
+    "Each license only answers on the sites you register, plus localhost for development. Copied to another site, the key is blocked.",
   "features.domain.allowed": "authorized",
   "features.domain.blocked": "blocked",
   "features.brand.title": "Your brand",
