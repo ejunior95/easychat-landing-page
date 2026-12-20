@@ -35,13 +35,13 @@ Tudo com prefixo `VITE_` vai para o bundle público: nunca coloque segredo aqui.
 - **Catálogo em um lugar só:** [src/config/plans.ts](src/config/plans.ts) alimenta o Pricing, o checkout, o `/success` e os system prompts do EasyBot ([src/config/easybot.ts](src/config/easybot.ts)). Cotas e sites espelham `src/licensing/plans.ts` do back; os valores cobrados vivem no Stripe. O JSON-LD do [index.html](index.html) é sincronizado à mão.
 - Outras configs em `src/config/`: `env.ts`, `links.ts` (docs, npm, contato, WhatsApp, comando de instalação, `CLI_COMMAND` e `CDN_URL`, a tag `<script>` com versão fixa), `cliDemo.ts` (roteiro da animação do CLI; ver "Assistente de instalação" abaixo), `brand.ts` (cor da marca em hex para o widget, que não lê `hsl(var(...))`), `snippets.ts` (código de uso e passos de instalação por framework, compartilhados pelo Playground e pelo `/success`; ver "Widget em qualquer framework" abaixo).
 - i18n: dicionários em [src/i18n/en.ts](src/i18n/en.ts) (fonte das chaves) e [src/i18n/pt.ts](src/i18n/pt.ts), expostos por [src/contexts/LanguageContext.tsx](src/contexts/LanguageContext.tsx). Ver `.claude/rules/i18n.md`.
-- [src/contexts/ChatContext.tsx](src/contexts/ChatContext.tsx) — `isPlaygroundVisible` esconde o EasyBot quando o playground (`Playground.tsx`) está na tela.
+- [src/contexts/ChatContext.tsx](src/contexts/ChatContext.tsx) — `isPlaygroundVisible` esconde o EasyBot quando o playground (`Playground.tsx`) está na tela; fora dela, quem some é o widget do playground. Esconda um widget sempre com `invisible`, nunca só com opacidade: o launcher da lib tem `pointer-events: auto` e continua clicável transparente (no celular, abria uma folha invisível que travava a página).
 - Seções da home em `src/components/` (Hero, TechStrip, Features, HowItWorks, CliSection, Playground, UseCases, FAQ, FinalCta, Footer); preços e checkout em `src/components/pricing/`.
 - Primitivas visuais em `src/components/landing/`: `Section`, `SectionHeader`, `Reveal` (respeita movimento reduzido), `BrowserFrame`, `CodeWindow` (PrismLight só com `markup`, `tsx`, `typescript` e `bash`, no tipo `CodeLanguage`; o `markup` é registrado primeiro para o Prism realçar o `<script>` do SFC do Vue), `CopyCommand`, `FrameworkPicker` e `InstallSteps` (seletor de framework e passos numerados, no Playground e no `/success`), `CliShortcut` (atalho do CLI antes desses passos), `TerminalFrame` (moldura de terminal), `PageLayout`, `SkipLink`, `WidgetMock`. Em `src/components/brand/`: `Logo.tsx` (logo SVG) e `BrandIcon.tsx` (logo de tecnologia do simple-icons em `currentColor`).
 - Hooks em `src/hooks/`: `useFramework` (framework escolhido no seletor, salvo no `localStorage`); `use-mobile` e `use-toast` vieram do shadcn.
 - Demo do hero: `HeroChatDemo` anima o `WidgetMock`, uma réplica estática do widget que usa as classes `ec-*` e as variáveis `--ec-*` da lib (ajustes em `.widget-mock*` no `src/index.css`). Ao atualizar `@ejunior95/easy-chat`, confira se a marcação e o visual ainda batem com o widget real.
 - Checkout: `CheckoutDialog` coleta os domínios (`DomainChipsInput`, até o `maxDomains` do plano, validação local em `src/lib/domain.ts`, que espelha o `normalizeDomain` do back) e chama `POST ${VITE_BASE_URL}/checkout`. `Success.tsx` faz polling em `GET /license?session_id=` a cada 2 s (até ~1 min).
-- Widget: `@ejunior95/easy-chat` vem do **npm** (não do repo local `../easy-chat`), hoje na **1.5.0**. A landing usa o componente React (sem Shadow DOM), cujo CSS `@ejunior95/easy-chat/dist/style.css` precisa ser importado. EasyBot e Playground **não** recebem `key`: desde a 1.5.0 a mensagem inicial acompanha a config até a primeira mensagem do visitante, e trocar o idioma no meio da conversa não a apaga.
+- Widget: `@ejunior95/easy-chat` vem do **npm** (não do repo local `../easy-chat`), hoje na **1.6.0**. A landing usa o componente React (sem Shadow DOM), cujo CSS `@ejunior95/easy-chat/dist/style.css` precisa ser importado. EasyBot e Playground **não** recebem `key`: desde a 1.5.0 a mensagem inicial acompanha a config até a primeira mensagem do visitante, e trocar o idioma no meio da conversa não a apaga.
 - Flags **internas e não tipadas** da lib, passadas no `config` com cast: `isPlayground: true` (Playground: respostas simuladas, sem rede) e `disableBrandLink: true` (EasyBot: o rodapé do chat não linka para o próprio site). Não são API pública: ao atualizar a lib, confira se continuam existindo (estão no `CLAUDE.md` da lib e na tabela de contratos do workspace).
 - Toasts: Sonner (`@/components/ui/sonner`), no topo central para não cobrir o launcher do EasyBot.
 - `src/components/ui/` — componentes shadcn/ui gerados (ver regra em `.claude/rules/shadcn-ui.md`).
@@ -55,7 +55,7 @@ Tudo com prefixo `VITE_` vai para o bundle público: nunca coloque segredo aqui.
 - Mobile first: todo componente precisa funcionar em telas pequenas (`sm:`/`md:`/`lg:`). Itens de grid com conteúdo largo (código) precisam de `min-w-0`.
 - Todo `container` leva o próprio `max-w-*` (`container max-w-6xl`). Sem ele, o `.container` fica com a largura do breakpoint (640px no `sm`, 1024px no `lg`). O padding lateral cresce no `sm` e no `lg` ([tailwind.config.ts](tailwind.config.ts)).
 - Nova página: criar em `src/pages/` usando `PageLayout`, registrar a rota (lazy) em `App.tsx`, adicionar link em `Navigation.tsx`/`Footer.tsx` e, se pública, no `public/sitemap.xml`.
-- SEO: meta tags, Open Graph e JSON-LD ficam em `index.html`.
+- SEO: meta tags, Open Graph e JSON-LD ficam em `index.html` (a imagem e os ícones, em "Prévia de links e ícones" abaixo).
 
 ## Widget em qualquer framework (Fase 5 do plano)
 
@@ -66,16 +66,27 @@ Desde a 1.5.0 a lib sai também como componente Vue, Web Component `<easy-chat>`
 - A tag `<script>` usa `CDN_URL` ([src/config/links.ts](src/config/links.ts)) com a versão **fixa** que a landing instalou: o [vite.config.ts](vite.config.ts) lê `node_modules/@ejunior95/easy-chat/package.json` e define `__EASYCHAT_VERSION__` (declarado em `src/vite-env.d.ts`). Atualizou a lib, a URL acompanha no próximo build.
 - O framework escolhido fica no `localStorage` (`easychat-framework`, via `useFramework`): quem escolhe Vue no Playground vê Vue no `/success` ao voltar do Stripe.
 - Os prompts do EasyBot ([src/config/easybot.ts](src/config/easybot.ts)) explicam a instalação pelo CLI (`CLI_COMMAND`), por framework e pela tag (com `INSTALL_COMMAND`, `CSS_IMPORT` e `CDN_URL`). Hoje têm ~4.300 caracteres; o back aceita até 8.000 (`maxSystemPromptChars`).
-- Pendente: `public/og-image.jpg` ainda diz "para React" (é imagem; precisa ser refeita).
 
 ## Assistente de instalação (CLI, Fase 4 do plano)
 
-A lib 1.6.0 traz o comando `npx @ejunior95/easy-chat@latest init` (`CLI_COMMAND` em [src/config/links.ts](src/config/links.ts); o `@latest` é de propósito: sem ele, num projeto com a 1.5.0 instalada, o `npx` roda a cópia local, que não tem o comando). **Só pode ir para `main` depois que a 1.6.0 estiver publicada e instalada aqui.**
+A lib 1.6.0 traz o comando `npx @ejunior95/easy-chat@latest init` (`CLI_COMMAND` em [src/config/links.ts](src/config/links.ts); o `@latest` é de propósito: sem ele, num projeto com a 1.5.0 instalada, o `npx` roda a cópia local, que não tem o comando). A 1.6.0 saiu no npm em 2026-12-19 e a seção está em produção desde 2026-12-20. Ao mudar algo aqui que dependa de uma versão nova da lib, atualize a dependência **antes** do merge em `main`: o cabeçalho do terminal e a tag `<script>` mostram a versão instalada.
 - [src/components/CliSection.tsx](src/components/CliSection.tsx): seção da home logo depois de "Como funciona", com o comando e a animação.
 - [src/components/TerminalDemo.tsx](src/components/TerminalDemo.tsx): anima o CLI num terminal (mesmo padrão do `HeroChatDemo`: roteiro com `sleep`, pausa fora da tela, resultado pronto com movimento reduzido, cena `aria-hidden` e legenda `sr-only`). Cada volta mostra um projeto (Next.js, Nuxt, Angular); quando a saída passa da altura, rola como um terminal, com degradê no topo. Escolhemos animação em código, não GIF: fica nítida, leve, traduzida e respeita o movimento reduzido.
 - [src/config/cliDemo.ts](src/config/cliDemo.ts): textos e projetos da animação, copiados de `easy-chat/src/cli/messages.ts` e dos caminhos que o CLI gera. **Mudou um texto, opção ou caminho no CLI, atualize aqui.** São conteúdo do produto, por isso ficam fora do i18n (como os snippets). A versão no cabeçalho é `__EASYCHAT_VERSION__`.
 - `CliShortcut`: o comando antes dos passos manuais, na aba Instalação do Playground e no `/success` (lá com `--key` e a chave comprada, via `cliCommand()` de `snippets.ts`). Não aparece para HTML, que não tem o que instalar.
 - O hero também mostra `CLI_COMMAND` (antes era o `npm i`).
+
+## Prévia de links e ícones
+
+O que aparece quando alguém compartilha o site (WhatsApp, LinkedIn, Slack, X, iMessage…). Os robôs não rodam JavaScript: leem o `index.html` como está, igual em todas as rotas e **em inglês**, então a imagem também é em inglês.
+- **Imagem:** `public/og-image.png` (1200 × 630) é um print de [brand/og-image.html](brand/og-image.html), página que só existe no `npm run dev` e usa os tokens do site, o CSS real do widget e os logos do simple-icons. Para gerar de novo, com o `npm run dev` aberto (na primeira vez, antes: `npx playwright@latest install chromium`):
+  ```bash
+  npx playwright@latest screenshot --viewport-size=1200,630 --wait-for-timeout=1000 http://localhost:8080/brand/og-image.html public/og-image.png
+  ```
+- **Trocou a imagem? Aumente o `?v=`** no `og:image` e no `twitter:image` do `index.html`: as redes guardam a imagem pela URL. Depois do deploy, peça uma leitura nova no [Sharing Debugger](https://developers.facebook.com/tools/debug/) (Facebook, Messenger, Instagram) e no [Post Inspector](https://www.linkedin.com/post-inspector/) (LinkedIn). O WhatsApp lê o link no aparelho de quem envia: para testar na hora, mande o endereço com um parâmetro novo (`/?teste=1`).
+- **Regras da arte:** logo, frase e tecnologias dentro do quadrado central de 630 px (vários apps cortam em quadrado); nada importante no canto inferior esquerdo (o X escreve por cima); até 300 KB (a Meta pede menos de 600 KB para o WhatsApp). Mudou o `hero.title` ou a lista de frameworks, refaça a imagem e o `og:image:alt`.
+- O endereço antigo, `/og-image.jpg`, redireciona para a nova (`vercel.json`). Sem isso, o rewrite da SPA devolveria HTML no lugar da imagem em links já compartilhados.
+- **Ícones:** todos saem do `public/favicon.svg` (a marca do `Logo.tsx`), mas os PNG e o `.ico` não mudam sozinhos: mudou o logo, gere todos de novo. O Slack, o Notion e o Google mostram o `favicon.ico` ou o `apple-touch-icon.png` ao lado do link. O `apple-touch-icon.png` é quadrado e sem transparência: o iOS recorta os cantos e pinta o transparente de preto.
 
 ## Documentação
 

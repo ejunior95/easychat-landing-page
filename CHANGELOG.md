@@ -5,15 +5,25 @@ Versões do `package.json` da landing. Cada versão chega à produção (Vercel)
 ## Próxima versão
 
 ### Novo
-- Código e instalação para **React, Vue, Angular e HTML** (tag `<script>`), com o widget 1.5.0: seletor de framework no Playground (abas Código e Instalação) e no `/success`, que já traz a chave comprada. O framework escolhido fica salvo no navegador e vale nas duas páginas.
+- Código e instalação para **React, Vue, Angular e HTML** (tag `<script>`), com o widget 1.5.0 ou mais novo: seletor de framework no Playground (abas Código e Instalação) e no `/success`, que já traz a chave comprada. O framework escolhido fica salvo no navegador e vale nas duas páginas.
 - A tag `<script>` aponta para o jsDelivr com a versão fixa que a landing usa, lida do `node_modules` no build (`__EASYCHAT_VERSION__` no `vite.config.ts`).
 
 ### Mudou
-- Widget 1.5.0. Sem o `react-markdown`, que a lib deixou de usar, o bundle principal caiu de 275 para 255 KB (gzip).
+- Widget 1.6.0 (o CLI de instalação; o widget em si é igual ao da 1.5.0). Desde a 1.5.0, sem o `react-markdown`, que a lib deixou de usar, o bundle principal caiu de 275 para 255 KB (gzip).
 - Trocar o idioma não remonta mais o EasyBot nem o widget do Playground (saiu o `key={language}`): a mensagem inicial acompanha o idioma até o visitante escrever, e a conversa não se perde.
 - Textos (hero, como funciona, FAQ, preços, rodapé, sobre), faixa de tecnologias (Vue, Nuxt, Angular, Svelte, HTML, WordPress), SEO (`<title>`, meta tags, JSON-LD, manifest) e prompts do EasyBot falam de qualquer site, não só de React.
+- O card "Travada no seu domínio" diz o que a licença faz de verdade: responde nos sites cadastrados e no localhost, e é bloqueada em outro site. Antes prometia que uma chave copiada não servia em nenhum outro lugar.
+- Ícones em PNG e `favicon.ico` com o logo atual (ainda eram os do logo antigo). O `apple-touch-icon.png` não tem mais transparência, que o iOS pinta de preto.
 
-### Assistente de instalação (depende do widget 1.6.0; só vai para `main` depois da publicação)
+### Prévia de links
+- Imagem nova (`public/og-image.png`), na identidade atual e sem o "para React": a frase do hero, os logos dos frameworks e o widget. A mensagem cabe no quadrado central, então continua legível nos apps que cortam a imagem. A fonte é `brand/og-image.html`.
+- Tags com medidas, tipo e texto alternativo da imagem (`og:image:width`, `og:image:height`, `og:image:type`, `og:image:alt`, `twitter:image:alt`): com as medidas, o Facebook mostra a imagem já no primeiro compartilhamento. `max-image-preview:large` libera a imagem grande no Google.
+- `/og-image.jpg` redireciona para a imagem nova.
+
+### Corrigido
+- O widget do Playground ficava transparente fora da seção dele, mas clicável: no celular, um toque no canto inferior esquerdo da home abria um chat invisível em tela cheia e travava a página.
+
+### Assistente de instalação (widget 1.6.0)
 - Seção nova "Assistente de instalação", depois de "Como funciona": o comando `npx @ejunior95/easy-chat@latest init` e uma animação do CLI num terminal (em código, não GIF), que alterna projetos Next.js, Nuxt e Angular. Pausa fora da tela e, com movimento reduzido, mostra o resultado pronto.
 - Atalho com o comando antes dos passos de instalação, no Playground e no `/success` (lá já com `--key` e a chave comprada).
 - O hero mostra o comando do CLI no lugar do `npm i`; "Como funciona" e os prompts do EasyBot citam o CLI.
