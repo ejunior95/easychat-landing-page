@@ -17,6 +17,7 @@ const ITEMS: { id: string; q: TranslationKey; a: TranslationKey }[] = [
   { id: "ownBackend", q: "faq.ownBackend.q", a: "faq.ownBackend.a" },
   { id: "frameworks", q: "faq.frameworks.q", a: "faq.frameworks.a" },
   { id: "data", q: "faq.data.q", a: "faq.data.a" },
+  { id: "publicKey", q: "faq.publicKey.q", a: "faq.publicKey.a" },
 ];
 
 export const FAQ = () => {
