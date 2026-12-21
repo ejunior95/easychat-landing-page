@@ -56,6 +56,7 @@ Tudo com prefixo `VITE_` vai para o bundle público: nunca coloque segredo aqui.
 - Todo `container` leva o próprio `max-w-*` (`container max-w-6xl`). Sem ele, o `.container` fica com a largura do breakpoint (640px no `sm`, 1024px no `lg`). O padding lateral cresce no `sm` e no `lg` ([tailwind.config.ts](tailwind.config.ts)).
 - Nova página: criar em `src/pages/` usando `PageLayout`, registrar a rota (lazy) em `App.tsx`, adicionar link em `Navigation.tsx`/`Footer.tsx` e, se pública, no `public/sitemap.xml`.
 - SEO: meta tags, Open Graph e JSON-LD ficam em `index.html` (a imagem e os ícones, em "Prévia de links e ícones" abaixo).
+- Termos da chave: a `EC-…` é a **chave pública** (EN *public key*). Ela fica no código do site por desenho e só responde nos domínios da licença. A que fica no servidor é a **chave da IA**. Não escreva "sem chaves no navegador" nem trate a chave pública como segredo. A exceção são os textos copiados do CLI (`src/config/cliDemo.ts` e a legenda `cli.demo.label`), que ainda dizem "chave de licença" e só mudam junto com o CLI. Plano da iniciativa: `../docs/plano-seguranca.md`.
 
 ## Widget em qualquer framework (Fase 5 do plano)
 
@@ -65,7 +66,7 @@ Desde a 1.5.0 a lib sai também como componente Vue, Web Component `<easy-chat>`
 - Strings JS saem entre aspas simples, como no README da lib (a partir do `JSON.stringify`, com `<` → `\u003c` para não fechar o `<script>` do SFC), e valores de atributo HTML saem com escape. Opção vazia não entra no código.
 - A tag `<script>` usa `CDN_URL` ([src/config/links.ts](src/config/links.ts)) com a versão **fixa** que a landing instalou: o [vite.config.ts](vite.config.ts) lê `node_modules/@ejunior95/easy-chat/package.json` e define `__EASYCHAT_VERSION__` (declarado em `src/vite-env.d.ts`). Atualizou a lib, a URL acompanha no próximo build.
 - O framework escolhido fica no `localStorage` (`easychat-framework`, via `useFramework`): quem escolhe Vue no Playground vê Vue no `/success` ao voltar do Stripe.
-- Os prompts do EasyBot ([src/config/easybot.ts](src/config/easybot.ts)) explicam a instalação pelo CLI (`CLI_COMMAND`), por framework e pela tag (com `INSTALL_COMMAND`, `CSS_IMPORT` e `CDN_URL`). Hoje têm ~4.300 caracteres; o back aceita até 8.000 (`maxSystemPromptChars`).
+- Os prompts do EasyBot ([src/config/easybot.ts](src/config/easybot.ts)) explicam a instalação pelo CLI (`CLI_COMMAND`), por framework e pela tag (com `INSTALL_COMMAND`, `CSS_IMPORT` e `CDN_URL`). Hoje têm ~5.000 caracteres; o back aceita até 8.000 (`maxSystemPromptChars`).
 
 ## Assistente de instalação (CLI, Fase 4 do plano)
 

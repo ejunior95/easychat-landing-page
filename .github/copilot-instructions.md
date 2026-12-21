@@ -54,7 +54,7 @@ Since library 1.5.0 the widget also ships as a Vue component, the `<easy-chat>` 
 - JS strings use single quotes, like the library README (built from `JSON.stringify`, with `<` turned into `\u003c` so it can't close the SFC's `<script>`), and HTML attribute values are escaped. Empty options are left out of the code.
 - The `<script>` tag uses `CDN_URL` ([src/config/links.ts](../src/config/links.ts)) with the **pinned** version the site installed: [vite.config.ts](../vite.config.ts) reads `node_modules/@ejunior95/easy-chat/package.json` and defines `__EASYCHAT_VERSION__` (declared in `src/vite-env.d.ts`). Upgrade the library and the URL follows on the next build.
 - The chosen framework is saved in `localStorage` (`easychat-framework`, through `useFramework`): pick Vue on the Playground and `/success` shows Vue after the Stripe checkout.
-- The EasyBot prompts ([src/config/easybot.ts](../src/config/easybot.ts)) explain installation with the CLI (`CLI_COMMAND`), per framework and with the tag (using `INSTALL_COMMAND`, `CSS_IMPORT` and `CDN_URL`). They are about 4,300 characters today; the backend accepts up to 8,000 (`maxSystemPromptChars`).
+- The EasyBot prompts ([src/config/easybot.ts](../src/config/easybot.ts)) explain installation with the CLI (`CLI_COMMAND`), per framework and with the tag (using `INSTALL_COMMAND`, `CSS_IMPORT` and `CDN_URL`). They are about 5,000 characters today; the backend accepts up to 8,000 (`maxSystemPromptChars`).
 
 ## Setup Assistant (CLI, Phase 4 of the plan)
 
@@ -91,6 +91,7 @@ Library 1.6.0 adds the `npx @ejunior95/easy-chat@latest init` command (`CLI_COMM
 - Every `container` sets its own max width (`container max-w-6xl`). Without it, `.container` takes the breakpoint width (640px at `sm`, 1024px at `lg`). The side padding grows at `sm` and `lg` ([tailwind.config.ts](../tailwind.config.ts)).
 - New page: create it in `src/pages/` with `PageLayout`, register the lazy route in `App.tsx`, link it in `Navigation.tsx`/`Footer.tsx` and, if public, add it to `public/sitemap.xml`.
 - SEO: meta tags, Open Graph and JSON-LD live in `index.html` (for the image and the icons, see "Link Previews and Icons" below).
+- Key wording: the `EC-…` key is the **public key** (pt *chave pública*). It lives in the site's code by design and only answers on the license's domains. The key that stays on the server is the **AI key**. Don't write "no keys in the browser" and don't treat the public key as a secret. The exception is the text copied from the CLI (`src/config/cliDemo.ts` and the `cli.demo.label` caption), which still says "license key" and only changes together with the CLI.
 - Commits follow Conventional Commits. Work on `develop` or `feat/*`/`fix/*` and open a PR to `main` (merge = production deploy).
 
 ## Link Previews and Icons

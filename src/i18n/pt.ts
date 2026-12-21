@@ -24,7 +24,7 @@ export const pt: Record<TranslationKey, string> = {
   "hero.title": "Um assistente de IA no seu site",
   "hero.titleHighlight": "em 2 minutos",
   "hero.subtitle":
-    "React, Vue, Angular ou uma tag script em qualquer site. Uma chave de licença e a IA já vem incluída: sem backend e sem chave de API para gerenciar.",
+    "React, Vue, Angular ou uma tag script em qualquer site. Uma chave e a IA já vem incluída: sem backend e sem chave de API para gerenciar.",
   "hero.cta.primary": "Começar teste grátis",
   "hero.cta.secondary": "Ver documentação",
   "hero.trust.trial": "{days} dias grátis",
@@ -60,9 +60,9 @@ export const pt: Record<TranslationKey, string> = {
     "O widget, a IA e a camada de segurança já vêm prontos. Você só escreve o prompt.",
   "features.ai.title": "IA incluída",
   "features.ai.desc":
-    "Sua chave de licença libera a IA hospedada. Sem conta na OpenAI, sem backend e sem chaves no navegador. A infraestrutura, as atualizações e a proteção das credenciais ficam por nossa conta, para você focar no atendimento.",
+    "Sua chave pública libera a IA hospedada. Sem conta na OpenAI e sem backend: a chave da IA fica nos nossos servidores e nunca chega ao navegador. A infraestrutura, as atualizações e a proteção das credenciais ficam por nossa conta, para você focar no atendimento.",
   "features.ai.point1": "Sem backend para manter",
-  "features.ai.point2": "Sem chave de API no navegador",
+  "features.ai.point2": "Chave da IA só no servidor",
   "features.ai.point3": "Respostas mensais incluídas no plano",
   "features.streaming.title": "Respostas em tempo real",
   "features.streaming.desc":
@@ -70,7 +70,7 @@ export const pt: Record<TranslationKey, string> = {
   "features.streaming.sample": "Claro! O plano Pro inclui 5.000 respostas por mês e até 3 sites.",
   "features.domain.title": "Travada no seu domínio",
   "features.domain.desc":
-    "Cada licença só responde nos sites que você cadastrou, além do localhost para desenvolvimento. Copiada para outro site, a chave é bloqueada.",
+    "Cada chave só responde nos sites que você cadastrou, além do localhost, que tem uma cota de testes à parte. Copiada para outro site, a chave é bloqueada.",
   "features.domain.allowed": "autorizado",
   "features.domain.blocked": "bloqueado",
   "features.brand.title": "A sua marca",
@@ -88,7 +88,7 @@ export const pt: Record<TranslationKey, string> = {
   "how.subtitle": "Do checkout à primeira resposta no seu site em poucos minutos.",
   "how.step1.title": "Assine e receba sua chave",
   "how.step1.desc":
-    "Escolha um plano, informe o domínio do seu site e comece o teste grátis. A chave de licença aparece na tela e chega por e-mail.",
+    "Escolha um plano, informe o domínio do seu site e comece o teste grátis. A sua chave pública aparece na tela e chega por e-mail.",
   "how.step2.title": "Instale e configure",
   "how.step2.desc":
     "Rode um comando (ou adicione à mão o componente ou a tag script), cole a chave e descreva o seu negócio no prompt do sistema.",
@@ -139,15 +139,15 @@ export const pt: Record<TranslationKey, string> = {
   "playground.default.title": "Meu Assistente",
   "playground.default.subtitle": "Responde na hora",
   "playground.default.initialMessage": "Olá! Mude as configurações e veja a mágica ✨",
-  "playground.code.licenseComment": "Sua chave de licença EasyChat (IA incluída, sem backend)",
+  "playground.code.licenseComment": "Sua chave pública EasyChat (IA incluída, sem backend)",
   "playground.code.proxyComment": "...ou o seu próprio backend:",
 
   // Seletor de framework e passos de instalação (Playground e /success)
   "framework.label": "Escolha o seu framework",
   "install.package": "Instale o pacote",
   "install.react.css": "Importe o CSS uma vez (ex.: no main.tsx ou no app/layout.tsx)",
-  "install.react.component": "Adicione o componente com a sua chave de licença",
-  "install.vue.component": "Adicione o componente com a sua chave de licença (sem CSS para importar)",
+  "install.react.component": "Adicione o componente com a sua chave pública",
+  "install.vue.component": "Adicione o componente com a sua chave pública (sem CSS para importar)",
   "install.angular.component": "Crie um componente com o elemento <easy-chat>",
   "install.angular.app": "Importe-o no seu app e coloque no template",
   "install.html.tag": "Cole antes do </body>: sem instalar nada e sem build",
@@ -211,7 +211,7 @@ export const pt: Record<TranslationKey, string> = {
   "pricing.free.title": "Open Source",
   "pricing.free.price": "Grátis",
   "pricing.free.desc":
-    "Use o widget com o seu próprio backend e provedor de IA. Licença MIT, sem chave de licença.",
+    "Use o widget com o seu próprio backend e provedor de IA. Licença MIT, sem chave nem assinatura.",
   "pricing.free.cta": "Ver no npm",
   "pricing.compare.toggle": "Comparar planos",
   "pricing.compare.feature": "Recurso",
@@ -232,7 +232,7 @@ export const pt: Record<TranslationKey, string> = {
   // Checkout
   "checkout.title": "Configure o plano {plan}",
   "checkout.description":
-    "Em quais sites você vai usar o EasyChat? A licença funciona nesses domínios, nos subdomínios e em localhost.",
+    "Em quais sites você vai usar o EasyChat? A sua chave só vai responder nesses domínios e nos subdomínios, além do localhost para testes.",
   "checkout.domains.label": "Domínios dos sites",
   "checkout.domains.hint": "{used} de {max} sites. Pressione Enter ou vírgula para adicionar.",
   "checkout.domains.placeholder": "exemplo.com.br",
@@ -266,13 +266,13 @@ export const pt: Record<TranslationKey, string> = {
     "Cada resposta que a IA envia a um visitante conta como uma. Respostas que falham antes de aparecer qualquer texto não contam, nem as mensagens que os visitantes digitam.",
   "faq.quota.q": "O que acontece quando a cota do mês acaba?",
   "faq.quota.a":
-    "O chat pausa e os visitantes veem um aviso neutro de \"assistente indisponível\", sem cobrança extra. A cota renova todo dia 1º, ou na hora se você mudar para um plano maior.",
+    "O chat pausa e os visitantes veem um aviso neutro de \"assistente indisponível\", sem cobrança extra. A cota renova todo dia 1º, ou na hora se você mudar para um plano maior. Você recebe um e-mail quando o uso chega a 80% e a 100% da cota.",
   "faq.change.q": "Posso trocar de plano ou cancelar?",
   "faq.change.a":
     "Sim, quando quiser, no portal da assinatura (o link está no e-mail da licença). Ao cancelar, o chat continua funcionando até o fim do período já pago.",
   "faq.sites.q": "Como adiciono ou troco sites?",
   "faq.sites.a":
-    "Cada site é um domínio com os subdomínios, e localhost sempre funciona. Você escolhe os domínios no checkout. Para adicionar ou trocar sites depois, responda o e-mail da licença ou fale com a gente.",
+    "Cada site é um domínio com os subdomínios, e localhost sempre funciona, com uma cota de testes à parte. Você escolhe os domínios no checkout. Para adicionar ou trocar sites depois, responda o e-mail da licença ou fale com a gente.",
   "faq.lifetime.q": "Comprei a licença vitalícia. O que muda?",
   "faq.lifetime.a":
     "Nada: sua chave, seu site e seu chat continuam funcionando. As licenças vitalícias só passam a ter um limite de uso justo e generoso, avisado antes por e-mail.",
@@ -285,6 +285,9 @@ export const pt: Record<TranslationKey, string> = {
   "faq.data.q": "O que acontece com as conversas dos visitantes?",
   "faq.data.a":
     "Não guardamos o conteúdo das mensagens. De cada resposta, só registramos metadados técnicos (horário, quantidade de tokens, domínio de origem, IP e navegador) para cobrança e prevenção de abuso.",
+  "faq.publicKey.q": "A chave aparece no código do meu site. É seguro?",
+  "faq.publicKey.a":
+    "Sim. É uma chave pública, como a do Google Maps: todo chat instalado num site precisa de um identificador visível. Ela só responde nos seus domínios e não dá acesso à sua assinatura nem aos seus dados. O localhost tem uma cota de testes à parte, cada visitante tem um limite diário e você recebe um e-mail quando o uso chega a 80% da cota (se não reconhecer o volume, trocamos a chave). Só não coloque segredos no prompt do sistema: ele também fica visível na página.",
 
   // CTA final
   "finalCta.title": "Coloque um assistente de IA no seu site hoje",
@@ -315,7 +318,7 @@ export const pt: Record<TranslationKey, string> = {
 
   // Página de sucesso
   "success.loading.title": "Finalizando seu pedido…",
-  "success.loading.desc": "Estamos gerando sua chave de licença. Leva poucos segundos.",
+  "success.loading.desc": "Estamos gerando a sua chave. Leva poucos segundos.",
   "success.error.title": "Não conseguimos carregar sua licença",
   "success.error.desc":
     "Seu pagamento está seguro. A chave também é enviada para o seu e-mail; se ela não chegar em alguns minutos, fale com a gente.",
@@ -325,10 +328,11 @@ export const pt: Record<TranslationKey, string> = {
   "success.title.lifetime": "Pagamento confirmado!",
   "success.subtitle": "Boas-vindas ao EasyChat {plan}.",
   "success.subtitleLifetime": "Boas-vindas ao EasyChat.",
-  "success.key.label": "Sua chave de licença",
+  "success.key.label": "Sua chave pública",
+  "success.key.hint": "Ela fica visível no código do seu site, e tudo bem: só responde nos seus domínios.",
   "success.copy": "Copiar",
   "success.copied": "Copiado!",
-  "success.copyToast": "Chave de licença copiada.",
+  "success.copyToast": "Chave copiada.",
   "success.emailNote": "Também enviamos esta chave para o seu e-mail.",
   "success.trialBadge": "Teste grátis",
   "success.plan.label": "Plano",
@@ -337,7 +341,7 @@ export const pt: Record<TranslationKey, string> = {
   "success.renews": "Renova em {date}.",
   "success.endsOn": "Termina em {date}.",
   "success.domains.label": "Sites autorizados",
-  "success.domains.local": "Além de localhost e 127.0.0.1 para desenvolvimento.",
+  "success.domains.local": "Além de localhost e 127.0.0.1 para desenvolvimento, com uma cota de testes à parte.",
   "success.install.title": "Adicione ao seu site",
   "success.docs": "Ler a documentação",
   "success.manage": "Gerenciar assinatura",
@@ -360,7 +364,7 @@ export const pt: Record<TranslationKey, string> = {
   "about.values.dx.title": "Experiência do desenvolvedor",
   "about.values.dx.desc": "Tipado, documentado e previsível, com padrões sensatos.",
   "about.values.privacy.title": "Privacidade e segurança",
-  "about.values.privacy.desc": "As chaves ficam no servidor e o conteúdo das mensagens não é guardado.",
+  "about.values.privacy.desc": "A chave da IA fica no servidor e o conteúdo das mensagens não é guardado.",
 
   // Contato
   "contact.eyebrow": "Contato",
