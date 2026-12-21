@@ -235,7 +235,9 @@ const LicenseDetails = ({ license }: { license: LicenseResponse }) => {
               {copied ? t("success.copied") : t("success.copy")}
             </Button>
           </div>
-          <p className="mt-3 text-sm text-muted-foreground">{t("success.emailNote")}</p>
+          <p className="mt-3 text-sm text-muted-foreground">
+            {t("success.key.hint")} {t("success.emailNote")}
+          </p>
 
           <dl className="mt-6 grid gap-6 border-t pt-6 sm:grid-cols-2">
             {isSubscription && (

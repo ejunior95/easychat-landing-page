@@ -29,6 +29,14 @@ Versões do `package.json` da landing. Cada versão chega à produção (Vercel)
 - O hero mostra o comando do CLI no lugar do `npm i`; "Como funciona" e os prompts do EasyBot citam o CLI.
 - `CopyCommand` quebra o comando em telas estreitas em vez de vazar da tela.
 
+### Chave pública (Fase 0 da iniciativa de segurança)
+- A chave `EC-…` passa a se chamar **chave pública** no `/success`, no checkout, no Playground, nos passos de instalação e em "Como funciona". O `/success` explica que ela fica visível no código do site, e tudo bem: só responde nos domínios cadastrados.
+- Pergunta nova no FAQ: "A chave aparece no código do meu site. É seguro?" (chave pública, domínios, cota de testes no localhost, limite diário por visitante, alerta de uso e o aviso de não pôr segredos no prompt).
+- Corrigidos os textos que se contradiziam: o card "IA incluída" e o valor "Privacidade e segurança" do Sobre diziam que não havia chave no navegador ou que as chaves ficavam no servidor. Agora dizem que quem fica no servidor é a chave da IA.
+- O card "Travada no seu domínio", o FAQ de sites e o `/success` citam a cota de testes à parte do localhost; o FAQ da cota cita os alertas por e-mail a 80% e 100%.
+- Prompts do EasyBot com a seção "Segurança da chave" (~5.000 caracteres cada; o back aceita 8.000).
+- Os textos dependem das proteções do back (cota do localhost, teto diário por IP, alertas): o merge em `main` vem depois do deploy delas em produção.
+
 ## 1.3.0 (2026-12-14)
 
 ### Mudou

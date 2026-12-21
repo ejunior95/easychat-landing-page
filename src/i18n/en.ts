@@ -26,7 +26,7 @@ export const en = {
   "hero.title": "An AI assistant on your site",
   "hero.titleHighlight": "in 2 minutes",
   "hero.subtitle":
-    "React, Vue, Angular or one script tag on any site. One license key and the AI is included: no backend to build, no API key to manage.",
+    "React, Vue, Angular or one script tag on any site. One key and the AI is included: no backend to build, no API key to manage.",
   "hero.cta.primary": "Start free trial",
   "hero.cta.secondary": "Read the docs",
   "hero.trust.trial": "{days} days free",
@@ -62,9 +62,9 @@ export const en = {
     "The widget, the AI and the security layer come ready. You only write the prompt.",
   "features.ai.title": "AI included",
   "features.ai.desc":
-    "Your license key unlocks the hosted AI. No OpenAI account, no backend and no keys in the browser.",
+    "Your public key unlocks the hosted AI. No OpenAI account and no backend: the AI key stays on our servers and never reaches the browser.",
   "features.ai.point1": "No backend to maintain",
-  "features.ai.point2": "No API keys in the browser",
+  "features.ai.point2": "AI key only on the server",
   "features.ai.point3": "Monthly replies included in your plan",
   "features.streaming.title": "Real-time streaming",
   "features.streaming.desc":
@@ -72,7 +72,7 @@ export const en = {
   "features.streaming.sample": "Sure! The Pro plan includes 5,000 replies a month and up to 3 sites.",
   "features.domain.title": "Locked to your domain",
   "features.domain.desc":
-    "Each license only answers on the sites you register, plus localhost for development. Copied to another site, the key is blocked.",
+    "Each key only answers on the sites you register, plus localhost, which has its own test quota. Copied to another site, the key is blocked.",
   "features.domain.allowed": "authorized",
   "features.domain.blocked": "blocked",
   "features.brand.title": "Your brand",
@@ -90,7 +90,7 @@ export const en = {
   "how.subtitle": "From the checkout to the first answer on your site in a few minutes.",
   "how.step1.title": "Subscribe and get your key",
   "how.step1.desc":
-    "Pick a plan, add your site's domain and start the free trial. The license key shows up on screen and in your email.",
+    "Pick a plan, add your site's domain and start the free trial. Your public key shows up on screen and in your email.",
   "how.step2.title": "Install and configure",
   "how.step2.desc":
     "Run one command (or add the component or the script tag by hand), paste the key and describe your business in the system prompt.",
@@ -141,15 +141,15 @@ export const en = {
   "playground.default.title": "My Assistant",
   "playground.default.subtitle": "Usually replies instantly",
   "playground.default.initialMessage": "Hi! Change the settings and watch me update ✨",
-  "playground.code.licenseComment": "Your EasyChat license key (AI included, no backend)",
+  "playground.code.licenseComment": "Your EasyChat public key (AI included, no backend)",
   "playground.code.proxyComment": "...or your own backend:",
 
   // Seletor de framework e passos de instalação (Playground e /success)
   "framework.label": "Choose your framework",
   "install.package": "Install the package",
   "install.react.css": "Import the CSS once (e.g. in main.tsx or app/layout.tsx)",
-  "install.react.component": "Add the component with your license key",
-  "install.vue.component": "Add the component with your license key (no CSS to import)",
+  "install.react.component": "Add the component with your public key",
+  "install.vue.component": "Add the component with your public key (no CSS to import)",
   "install.angular.component": "Create a component with the <easy-chat> element",
   "install.angular.app": "Import it in your app and place it in the template",
   "install.html.tag": "Paste it before </body>: no install, no build step",
@@ -211,7 +211,7 @@ export const en = {
   "pricing.free.title": "Open Source",
   "pricing.free.price": "Free",
   "pricing.free.desc":
-    "Use the widget with your own backend and AI provider. MIT license, no license key.",
+    "Use the widget with your own backend and AI provider. MIT license, no key or subscription.",
   "pricing.free.cta": "View on npm",
   "pricing.compare.toggle": "Compare plans",
   "pricing.compare.feature": "Feature",
@@ -232,7 +232,7 @@ export const en = {
   // Checkout
   "checkout.title": "Set up your {plan} plan",
   "checkout.description":
-    "Which sites will use EasyChat? Your license works on these domains, their subdomains and localhost.",
+    "Which sites will use EasyChat? Your key will only answer on these domains and their subdomains, plus localhost for testing.",
   "checkout.domains.label": "Site domains",
   "checkout.domains.hint": "{used} of {max} sites. Press Enter or comma to add.",
   "checkout.domains.placeholder": "example.com",
@@ -266,13 +266,13 @@ export const en = {
     "Each answer the AI sends to a visitor counts as one reply. Answers that fail before any text appears don't count, and neither do the messages your visitors type.",
   "faq.quota.q": "What happens when I reach my monthly limit?",
   "faq.quota.a":
-    "The chat pauses and visitors see a neutral \"assistant unavailable\" notice, with no extra charges. The limit resets on the 1st of each month, or right away if you upgrade your plan.",
+    "The chat pauses and visitors see a neutral \"assistant unavailable\" notice, with no extra charges. The limit resets on the 1st of each month, or right away if you upgrade your plan. You get an email when usage reaches 80% and 100% of the quota.",
   "faq.change.q": "Can I change plans or cancel?",
   "faq.change.a":
     "Yes, anytime, in the subscription portal (the link is in your license email). When you cancel, the chat keeps working until the end of the period you've already paid for.",
   "faq.sites.q": "How do I add or change sites?",
   "faq.sites.a":
-    "Each site is a domain with its subdomains, and localhost always works. You choose the domains at checkout. To add or swap sites later, reply to your license email or contact us.",
+    "Each site is a domain with its subdomains, and localhost always works, with a separate test quota. You choose the domains at checkout. To add or swap sites later, reply to your license email or contact us.",
   "faq.lifetime.q": "I bought a lifetime license. What changes?",
   "faq.lifetime.a":
     "Nothing: your key, your site and your chat keep working. Lifetime licenses only get a generous fair-use limit, announced in advance by email.",
@@ -285,6 +285,9 @@ export const en = {
   "faq.data.q": "What happens to my visitors' conversations?",
   "faq.data.a":
     "We don't store message content. For each reply we only keep technical metadata (time, token count, origin domain, IP and browser) for billing and abuse prevention.",
+  "faq.publicKey.q": "The key shows up in my site's code. Is that safe?",
+  "faq.publicKey.a":
+    "Yes. It's a public key, like a Google Maps key: every chat embedded on a site needs a visible identifier. It only answers on your domains and gives no access to your subscription or your data. Requests from localhost use a separate test quota, each visitor has a daily limit, and you get an email when usage reaches 80% of your quota (if you don't recognize the volume, we'll replace the key). Just don't put secrets in the system prompt: it's visible on the page too.",
 
   // CTA final
   "finalCta.title": "Put an AI assistant on your site today",
@@ -315,7 +318,7 @@ export const en = {
 
   // Página de sucesso
   "success.loading.title": "Finishing your order…",
-  "success.loading.desc": "We're generating your license key. This takes a few seconds.",
+  "success.loading.desc": "We're generating your key. This takes a few seconds.",
   "success.error.title": "We couldn't load your license",
   "success.error.desc":
     "Your payment is safe. The license key is also sent to your email; if it doesn't arrive in a few minutes, contact us.",
@@ -325,10 +328,11 @@ export const en = {
   "success.title.lifetime": "Payment confirmed!",
   "success.subtitle": "Welcome to EasyChat {plan}.",
   "success.subtitleLifetime": "Welcome to EasyChat.",
-  "success.key.label": "Your license key",
+  "success.key.label": "Your public key",
+  "success.key.hint": "It will be visible in your site's code, and that's fine: it only answers on your domains.",
   "success.copy": "Copy",
   "success.copied": "Copied!",
-  "success.copyToast": "License key copied.",
+  "success.copyToast": "Key copied.",
   "success.emailNote": "We also sent this key to your email.",
   "success.trialBadge": "Free trial",
   "success.plan.label": "Plan",
@@ -337,7 +341,7 @@ export const en = {
   "success.renews": "Renews on {date}.",
   "success.endsOn": "Ends on {date}.",
   "success.domains.label": "Authorized sites",
-  "success.domains.local": "Plus localhost and 127.0.0.1 for development.",
+  "success.domains.local": "Plus localhost and 127.0.0.1 for development, with a separate test quota.",
   "success.install.title": "Add it to your site",
   "success.docs": "Read the documentation",
   "success.manage": "Manage subscription",
@@ -360,7 +364,7 @@ export const en = {
   "about.values.dx.title": "Developer experience",
   "about.values.dx.desc": "Typed, documented and predictable, with sensible defaults.",
   "about.values.privacy.title": "Privacy and security",
-  "about.values.privacy.desc": "Keys stay on the server and message content isn't stored.",
+  "about.values.privacy.desc": "The AI key stays on the server and message content isn't stored.",
 
   // Contato
   "contact.eyebrow": "Contact",
