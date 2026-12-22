@@ -106,7 +106,7 @@ export const pt: Record<TranslationKey, string> = {
   "cli.note": "Requer Node.js 20.12 ou mais recente.",
   "cli.demo.title": "~/minha-loja",
   "cli.demo.label":
-    "Animação: num terminal, o assistente de instalação detecta o projeto (Next.js, Nuxt ou Angular), pergunta o framework, a chave de licença e o idioma do chat, instala o pacote e cria o componente EasyChatWidget.",
+    "Animação: num terminal, o assistente de instalação detecta o projeto (Next.js, Nuxt ou Angular), pergunta o framework, a chave pública e o idioma do chat, instala o pacote e cria o componente EasyChatWidget.",
 
   // Playground
   "playground.eyebrow": "Playground",
@@ -139,7 +139,7 @@ export const pt: Record<TranslationKey, string> = {
   "playground.default.title": "Meu Assistente",
   "playground.default.subtitle": "Responde na hora",
   "playground.default.initialMessage": "Olá! Mude as configurações e veja a mágica ✨",
-  "playground.code.licenseComment": "Sua chave pública EasyChat (IA incluída, sem backend)",
+  "playground.code.keyComment": "Sua chave pública EasyChat (IA incluída, sem backend)",
   "playground.code.proxyComment": "...ou o seu próprio backend:",
 
   // Seletor de framework e passos de instalação (Playground e /success)

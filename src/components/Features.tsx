@@ -36,7 +36,7 @@ const AI_SNIPPET = [
   { text: "  config={{", tone: "text-foreground/80" },
   { text: '    title: "Acme Support",', tone: "text-foreground/80" },
   { text: '    systemPrompt: "You help Acme customers...",', tone: "text-foreground/80" },
-  { text: '    licenseKey: "EC-7F3A…"', tone: "text-success" },
+  { text: '    publicKey: "EC-7F3A…"', tone: "text-success" },
   { text: "  }}", tone: "text-foreground/80" },
   { text: "/>", tone: "text-primary" },
 ];

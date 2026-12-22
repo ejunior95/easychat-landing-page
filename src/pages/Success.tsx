@@ -218,8 +218,8 @@ const LicenseDetails = ({ license }: { license: LicenseResponse }) => {
       </Reveal>
 
       <Reveal delay={0.05}>
-        <section aria-labelledby="license-key-label" className="rounded-xl border bg-card p-6 shadow-card">
-          <h2 id="license-key-label" className="text-sm font-medium text-muted-foreground">
+        <section aria-labelledby="public-key-label" className="rounded-xl border bg-card p-6 shadow-card">
+          <h2 id="public-key-label" className="text-sm font-medium text-muted-foreground">
             {t("success.key.label")}
           </h2>
           <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
