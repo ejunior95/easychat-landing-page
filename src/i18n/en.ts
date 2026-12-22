@@ -415,6 +415,8 @@ export const en = {
   "dashboard.login.error.code": "Invalid or expired code. Check it or request a new one.",
   "dashboard.login.error.tooManyCodes": "Too many code requests. Try again in an hour.",
   "dashboard.login.error.tooManyAttempts": "Too many attempts. Try again later.",
+  "dashboard.login.error.cookie":
+    "Your browser didn't keep the session. Allow cookies for this site (or turn off tracker blocking for it) and request a new code.",
   "dashboard.error.generic": "Something went wrong. Please try again.",
   "dashboard.error.network": "Can't reach the server. Check your connection and try again.",
   "dashboard.error.rateLimit": "Too many actions in a short time. Wait a moment.",

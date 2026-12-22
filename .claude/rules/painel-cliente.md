@@ -7,6 +7,7 @@ Telas em `src/pages/DashboardLogin.tsx`, `src/pages/Dashboard.tsx` e `src/compon
 - Tipos e chamadas em `src/lib/account.ts` espelham o back (`src/account/account.service.ts`). Mudou um lado, mude o outro e a tabela de contratos do `../CLAUDE.md`.
 - Erros: o `code` do back vira chave de i18n em `src/components/dashboard/errors.ts`. Um 401 leva ao login (`useAccountError`); os outros viram toast ou aviso no card. Não mostre o `message` cru do back (é em português e serve ao suporte).
 - O link do e-mail (`/dashboard/login#email=…&code=…`) só preenche o código: o login exige o clique do cliente, e o fragmento sai do histórico com `history.replaceState`.
+- Não abra o `/dashboard` só com o 200 do `verify`: o login confere antes o `GET /auth/session`. Com o cookie recusado (cookies bloqueados, ou a API sem `SameSite=None` quando a página é de outro site), o painel voltaria para o login sem explicação.
 - A chave anterior (troca com transição) aparece só pelo final (`previousKey.suffix`); a API nunca devolve a chave antiga inteira.
 - Origens e domínios vindos da API entram como texto no JSX, nunca como HTML nem como `href`.
 - Números, datas e dias passam por `src/lib/format.ts`. Os dias do gráfico e o `resetsAt` estão em UTC (`formatDay`, `formatUtcDate`); horários de eventos, no fuso do navegador (`formatDateTime`).

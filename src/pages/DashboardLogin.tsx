@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { REGEXP_ONLY_DIGITS } from "input-otp";
 import { Loader2, Mail } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
-import { loginErrorKey } from "@/components/dashboard/errors";
+import { isUnauthorized, loginErrorKey } from "@/components/dashboard/errors";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/ui/input-otp";
@@ -17,6 +17,9 @@ type Step = "email" | "code";
 /** Espera para pedir outro código (o back aceita 5 por hora por e-mail). */
 const RESEND_SECONDS = 60;
 const CODE_LENGTH = 6;
+
+/** Só os dígitos: o e-mail mostra o código como "123 456", e quem copia leva o espaço. */
+const onlyDigits = (text: string) => text.replace(/\D/g, "");
 
 /** Login do painel: e-mail da compra → código de 6 dígitos (sem senha). */
 const DashboardLogin = () => {
@@ -82,9 +85,20 @@ const DashboardLogin = () => {
     setError(null);
     try {
       await verifyLoginCode(email.trim(), code);
-      navigate("/dashboard", { replace: true });
     } catch (caught) {
       setError(t(loginErrorKey(caught)));
+      setCode("");
+      setBusy(false);
+      return;
+    }
+    // Confere se o navegador guardou o cookie antes de abrir o painel. Recusado (cookies
+    // bloqueados, ou a API sem SameSite=None quando a página é de outro site, como o
+    // localhost e os previews da Vercel contra a API dev), o painel voltaria calado para cá.
+    try {
+      await getSession();
+      navigate("/dashboard", { replace: true });
+    } catch (caught) {
+      setError(t(isUnauthorized(caught) ? "dashboard.login.error.cookie" : loginErrorKey(caught)));
       setCode("");
       setBusy(false);
     }
@@ -153,6 +167,13 @@ const DashboardLogin = () => {
                 id="login-code"
                 maxLength={CODE_LENGTH}
                 pattern={REGEXP_ONLY_DIGITS}
+                pasteTransformer={onlyDigits}
+                onPaste={(event) => {
+                  // Código inteiro colado: substitui o que já estava no campo (a lib, que
+                  // trata o colar antes deste handler, inseriria no cursor)
+                  const pasted = onlyDigits(event.clipboardData.getData("text"));
+                  if (pasted.length === CODE_LENGTH) setCode(pasted);
+                }}
                 value={code}
                 onChange={(value) => {
                   setCode(value);
