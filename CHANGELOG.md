@@ -37,6 +37,14 @@ Versões do `package.json` da landing. Cada versão chega à produção (Vercel)
 - Prompts do EasyBot com a seção "Segurança da chave" (~5.000 caracteres cada; o back aceita 8.000).
 - Os textos dependem das proteções do back (cota do localhost, teto diário por IP, alertas): o merge em `main` vem depois do deploy delas em produção.
 
+### Painel do cliente (Fase 1 da iniciativa de segurança)
+- **Login sem senha** em `/dashboard/login`: o cliente informa o e-mail da compra e digita o código de 6 dígitos que chega por e-mail. O link do e-mail já preenche o código, mas a entrada espera o clique (um antivírus que abre links não gasta o código). Sem pista de quem é cliente: a tela é a mesma exista ou não licença com o e-mail.
+- **Painel** em `/dashboard`: chave pública (copiar e trocar, na hora ou com 24 h de transição), plano e assinatura ("Gerenciar assinatura" abre o portal do Stripe), uso do mês nos sites e no localhost (aviso a 80% e no limite), respostas por dia nos últimos 30 dias (gráfico empilhado, com a tabela equivalente), de onde vêm as respostas, edição dos sites, liga/desliga do localhost, teto diário por visitante e as últimas alterações. Quem tem mais de uma licença no mesmo e-mail escolhe qual ver.
+- Links para o painel: "Minha conta" no cabeçalho (antes abria o portal do Stripe), "Painel do cliente" no rodapé e uma seção no `/success`. FAQ (sites e chave pública) e prompts do EasyBot explicam o painel.
+- As rotas do painel ficam fora dos buscadores (`X-Robots-Tag: noindex` no `vercel.json`) e fora do sitemap.
+- Cores novas para gráficos e avisos (`--chart-sites`, `--chart-local`, `--warning`), validadas para contraste e daltonismo no fundo escuro.
+- Depende das rotas `/auth` e `/account` do back: o merge em `main` vem depois do deploy delas em produção. Nos previews, o login exige `SESSION_COOKIE_SAMESITE=none` no Railway dev e não funciona no Safari.
+
 ## 1.3.0 (2026-12-14)
 
 ### Mudou
