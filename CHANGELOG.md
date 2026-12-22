@@ -2,7 +2,7 @@
 
 Versões do `package.json` da landing. Cada versão chega à produção (Vercel) no merge em `main`. Datas no formato AAAA-MM-DD, tiradas do histórico do git. "Widget" é a biblioteca `@ejunior95/easy-chat`, que tem o próprio CHANGELOG.
 
-## Próxima versão
+## 1.4.0 (2026-12-22)
 
 ### Novo
 - Código e instalação para **React, Vue, Angular e HTML** (tag `<script>`), com o widget 1.5.0 ou mais novo: seletor de framework no Playground (abas Código e Instalação) e no `/success`, que já traz a chave comprada. O framework escolhido fica salvo no navegador e vale nas duas páginas.
@@ -46,6 +46,11 @@ Versões do `package.json` da landing. Cada versão chega à produção (Vercel)
 - As rotas do painel ficam fora dos buscadores (`X-Robots-Tag: noindex` no `vercel.json`) e fora do sitemap.
 - Cores novas para gráficos e avisos (`--chart-sites`, `--chart-local`, `--warning`), validadas para contraste e daltonismo no fundo escuro.
 - Depende das rotas `/auth` e `/account` do back: o merge em `main` vem depois do deploy delas em produção. Nos previews, o login exige `SESSION_COOKIE_SAMESITE=none` no Railway dev e não funciona no Safari.
+
+### `publicKey` no lugar de `licenseKey` (widget 1.7.0)
+- Todo código mostrado ao cliente usa o nome novo da opção: Playground (abas Código e Instalação), `/success`, a demo do card de IA em "Recursos" e os prompts do EasyBot (`data-public-key` na tag `<script>`). O EasyBot também passa a usar `publicKey`.
+- A animação do CLI e a legenda dela dizem "chave pública", como o CLI desde a 1.6.2.
+- Exige o widget 1.7.0: o tipo dos trechos (`SnippetOptions`) sai do `EasyChatConfig` da lib, então com uma versão anterior o build falha. Antes do merge em `main`, `npm install @ejunior95/easy-chat@1.7.0` (o que também move a tag `<script>` para a versão nova).
 
 ## 1.3.0 (2026-12-14)
 

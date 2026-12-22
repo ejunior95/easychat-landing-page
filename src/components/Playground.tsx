@@ -17,7 +17,7 @@ import { SectionHeader } from "@/components/landing/SectionHeader";
 import { useChatContext } from "@/contexts/ChatContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { BRAND_PRIMARY_HEX } from "@/config/brand";
-import { LICENSE_PLACEHOLDER, cliCommand, installSteps, usageSnippet } from "@/config/snippets";
+import { KEY_PLACEHOLDER, cliCommand, installSteps, usageSnippet } from "@/config/snippets";
 import { useFramework } from "@/hooks/useFramework";
 import { translate, type Language, type TranslationKey } from "@/i18n";
 import { cn } from "@/lib/utils";
@@ -113,12 +113,12 @@ export const Playground = () => {
     () =>
       usageSnippet(
         framework,
-        { ...settings, licenseKey: LICENSE_PLACEHOLDER },
-        { license: t("playground.code.licenseComment"), proxy: t("playground.code.proxyComment") },
+        { ...settings, publicKey: KEY_PLACEHOLDER },
+        { key: t("playground.code.keyComment"), proxy: t("playground.code.proxyComment") },
       ),
     [framework, settings, t],
   );
-  const steps = useMemo(() => installSteps(framework, LICENSE_PLACEHOLDER), [framework]);
+  const steps = useMemo(() => installSteps(framework, KEY_PLACEHOLDER), [framework]);
 
   return (
     <Section id="playground" ref={sectionRef} aria-labelledby="playground-title" className="border-t">

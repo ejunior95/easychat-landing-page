@@ -108,7 +108,7 @@ export const en = {
   "cli.note": "Requires Node.js 20.12 or later.",
   "cli.demo.title": "~/my-store",
   "cli.demo.label":
-    "Animation: in a terminal, the setup assistant detects the project (Next.js, Nuxt or Angular), asks for the framework, the license key and the chat language, installs the package and creates the EasyChatWidget component.",
+    "Animation: in a terminal, the setup assistant detects the project (Next.js, Nuxt or Angular), asks for the framework, the public key and the chat language, installs the package and creates the EasyChatWidget component.",
 
   // Playground
   "playground.eyebrow": "Playground",
@@ -141,7 +141,7 @@ export const en = {
   "playground.default.title": "My Assistant",
   "playground.default.subtitle": "Usually replies instantly",
   "playground.default.initialMessage": "Hi! Change the settings and watch me update ✨",
-  "playground.code.licenseComment": "Your EasyChat public key (AI included, no backend)",
+  "playground.code.keyComment": "Your EasyChat public key (AI included, no backend)",
   "playground.code.proxyComment": "...or your own backend:",
 
   // Seletor de framework e passos de instalação (Playground e /success)
