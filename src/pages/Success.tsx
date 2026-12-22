@@ -285,6 +285,26 @@ const LicenseDetails = ({ license }: { license: LicenseResponse }) => {
         <InstallSteps steps={steps} />
       </Reveal>
 
+      <Reveal delay={0.15}>
+        <section
+          aria-labelledby="success-dashboard-title"
+          className="flex flex-col gap-4 rounded-xl border bg-card p-6 shadow-card sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div>
+            <h2 id="success-dashboard-title" className="font-semibold">
+              {t("success.dashboard.title")}
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">{t("success.dashboard.desc")}</p>
+          </div>
+          <Button asChild variant="outline" className="shrink-0">
+            <Link to="/dashboard">
+              {t("success.dashboard.cta")}
+              <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
+            </Link>
+          </Button>
+        </section>
+      </Reveal>
+
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <Button asChild>
           <a href={DOCS_URL} target="_blank" rel="noopener noreferrer">

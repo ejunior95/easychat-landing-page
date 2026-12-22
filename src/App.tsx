@@ -18,6 +18,8 @@ import Index from "./pages/Index";
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Success = lazy(() => import("./pages/Success"));
+const DashboardLogin = lazy(() => import("./pages/DashboardLogin"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const PageFallback = () => <div className="min-h-screen bg-background" />;
@@ -120,6 +122,23 @@ const App = () => (
               element={
                 <Suspense fallback={<PageFallback />}>
                   <Success />
+                </Suspense>
+              }
+            />
+            {/* Painel do cliente: área logada, sem o EasyBot de vendas */}
+            <Route
+              path="/dashboard/login"
+              element={
+                <Suspense fallback={<PageFallback />}>
+                  <DashboardLogin />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/dashboard"
+              element={
+                <Suspense fallback={<PageFallback />}>
+                  <Dashboard />
                 </Suspense>
               }
             />

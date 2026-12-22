@@ -11,7 +11,6 @@ import {
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "@/components/brand/Logo";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { STRIPE_PORTAL_URL } from "@/config/env";
 import { DOCS_URL } from "@/config/links";
 import type { TranslationKey } from "@/i18n";
 import { cn } from "@/lib/utils";
@@ -24,7 +23,7 @@ const SECTION_LINKS: { to: string; label: TranslationKey }[] = [
   { to: "/#faq", label: "nav.faq" },
 ];
 
-const LanguageSelector = () => {
+export const LanguageSelector = () => {
   const { language, setLanguage, t } = useLanguage();
   return (
     <DropdownMenu>
@@ -86,13 +85,9 @@ export const Navigation = () => {
 
         <div className="flex items-center gap-1 sm:gap-2">
           <LanguageSelector />
-          {STRIPE_PORTAL_URL && (
-            <Button asChild variant="ghost" size="sm" className="hidden text-muted-foreground md:inline-flex">
-              <a href={STRIPE_PORTAL_URL} target="_blank" rel="noopener noreferrer">
-                {t("nav.account")}
-              </a>
-            </Button>
-          )}
+          <Button asChild variant="ghost" size="sm" className="hidden text-muted-foreground md:inline-flex">
+            <Link to="/dashboard">{t("nav.account")}</Link>
+          </Button>
           <Button asChild size="sm" className="hidden sm:inline-flex">
             <Link to="/#pricing">{t("nav.cta")}</Link>
           </Button>
@@ -124,11 +119,9 @@ export const Navigation = () => {
                 <a href={DOCS_URL} target="_blank" rel="noopener noreferrer" className="rounded-md px-2 py-2.5 text-base hover:bg-accent">
                   {t("nav.docs")}
                 </a>
-                {STRIPE_PORTAL_URL && (
-                  <a href={STRIPE_PORTAL_URL} target="_blank" rel="noopener noreferrer" className="rounded-md px-2 py-2.5 text-base hover:bg-accent">
-                    {t("nav.account")}
-                  </a>
-                )}
+                <Link to="/dashboard" className="rounded-md px-2 py-2.5 text-base hover:bg-accent">
+                  {t("nav.account")}
+                </Link>
                 <Button asChild className="mt-4">
                   <Link to="/#pricing">{t("nav.cta")}</Link>
                 </Button>
