@@ -54,6 +54,7 @@ export const Footer = () => {
     {
       title: t("footer.account"),
       links: [
+        { label: t("footer.dashboard"), to: "/dashboard" },
         ...(STRIPE_PORTAL_URL ? [{ label: t("footer.manage"), href: STRIPE_PORTAL_URL }] : []),
         { label: t("footer.support"), href: `mailto:${CONTACT_EMAIL}` },
       ],

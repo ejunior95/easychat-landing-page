@@ -43,6 +43,15 @@
     --destructive: 0 72% 56%;
     --destructive-foreground: 0 0% 98%;
 
+    /* Status "atenção" (cota acima de 80%): sempre com ícone e texto, nunca só a cor */
+    --warning: 41.2 96.6% 53.3%;
+
+    /* Séries dos gráficos do painel (sites × localhost). Validadas contra o --card (#111113)
+       com o validador da skill dataviz: faixa de luminosidade, croma, daltonismo e contraste.
+       O ciano da marca (--primary) é claro demais para gráfico: aqui vai um passo abaixo. */
+    --chart-sites: 188.9 90.1% 39.6%;
+    --chart-local: 260 75% 66%;
+
     --border: 240 5% 15%;
     --input: 240 5% 17%;
     --ring: 188 95% 52%;

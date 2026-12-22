@@ -1,6 +1,6 @@
 import type { Language } from "@/i18n";
 import { formatNumber, formatPrice } from "@/lib/format";
-import { CDN_URL, CLI_COMMAND, CONTACT_EMAIL, INSTALL_COMMAND, WHATSAPP_LABEL } from "./links";
+import { CDN_URL, CLI_COMMAND, CONTACT_EMAIL, DASHBOARD_URL, INSTALL_COMMAND, WHATSAPP_LABEL } from "./links";
 import { PLANS, PLAN_NAMES, TRIAL_DAYS, TRIAL_REPLIES, type Plan } from "./plans";
 import { CSS_IMPORT } from "./snippets";
 
@@ -46,14 +46,14 @@ PLANOS (assinatura mensal ou anual; o anual custa o mesmo que 10 meses)
 - Open Source: grátis, usando backend e chave de IA próprios.
 ${plans}
 - Teste grátis de ${TRIAL_DAYS} dias, com cartão, até ${trialReplies} respostas, para sites que nunca tiveram licença. Cancelando antes do fim, nada é cobrado.
-- Pagamento por cartão via Stripe. Troca de plano e cancelamento a qualquer momento pelo portal da assinatura (link no e-mail da licença).
+- Pagamento por cartão via Stripe. Troca de plano e cancelamento a qualquer momento pelo portal da assinatura (no painel do cliente ou pelo link no e-mail da licença).
 - Ao atingir a cota, o chat pausa até o dia 1º do mês seguinte, ou até subir de plano. Não há cobrança extra.
 - Quem comprou a licença vitalícia antiga continua com ela valendo.
-- Para adicionar ou trocar sites depois da compra, basta responder o e-mail da licença ou falar com o contato.
+- Painel do cliente: ${DASHBOARD_URL}. Entra-se com o e-mail da compra, sem senha (chega um código por e-mail). Lá o cliente vê o uso do mês e de onde vêm as respostas, adiciona ou troca sites, troca a chave pública e liga ou desliga o localhost.
 
 SEGURANÇA DA CHAVE
 - A chave EC-… é pública, como a do Google Maps: fica visível no código do site, e isso é esperado. Ela só responde nos domínios do cliente e não dá acesso à assinatura nem aos dados.
-- O localhost tem uma cota de testes à parte, que não gasta as respostas do site. Cada visitante tem um limite diário, e o dono recebe um e-mail quando o uso chega a 80% e a 100% da cota. Se não reconhecer o volume, é só responder o e-mail que a chave é trocada.
+- O localhost tem uma cota de testes à parte, que não gasta as respostas do site. Cada visitante tem um limite diário, e o dono recebe um e-mail quando o uso chega a 80% e a 100% da cota. Se não reconhecer o volume, o painel mostra de onde vêm as respostas e troca a chave na hora.
 - O prompt do sistema também fica visível na página: nada de segredos nele. Quem não quer chave nenhuma na página pode usar um backend próprio (api.proxyUrl).
 
 ESCOPO (regra mais importante)
@@ -91,14 +91,14 @@ PLANS (monthly or yearly subscription; yearly costs the same as 10 months)
 - Open Source: free, with your own backend and AI key.
 ${plans}
 - ${TRIAL_DAYS}-day free trial, card required, up to ${trialReplies} replies, for websites that never had a license. Cancel before it ends and nothing is charged.
-- Card payments through Stripe. Change plans or cancel anytime in the subscription portal (the link is in the license email).
+- Card payments through Stripe. Change plans or cancel anytime in the subscription portal (from the customer dashboard or the link in the license email).
 - When the quota runs out, the chat pauses until the 1st of the next month, or until you upgrade. There are no overage charges.
 - Customers who bought the old lifetime license keep it.
-- To add or swap websites after purchase, reply to the license email or contact us.
+- Customer dashboard: ${DASHBOARD_URL}. Customers log in with their purchase email, no password (a code arrives by email). There they see the month's usage and where replies come from, add or swap websites, replace the public key and turn localhost on or off.
 
 KEY SECURITY
 - The EC-… key is public, like a Google Maps key: it is visible in the website's code, and that is expected. It only answers on the customer's domains and gives no access to the subscription or to any data.
-- localhost has a separate test quota that doesn't use the website's replies. Each visitor has a daily limit, and the owner gets an email when usage reaches 80% and 100% of the quota. If they don't recognize the volume, they reply to that email and the key is replaced.
+- localhost has a separate test quota that doesn't use the website's replies. Each visitor has a daily limit, and the owner gets an email when usage reaches 80% and 100% of the quota. If they don't recognize the volume, the dashboard shows where replies come from and replaces the key right away.
 - The system prompt is visible on the page too: no secrets in it. Anyone who wants no key on the page at all can use their own backend (api.proxyUrl).
 
 SCOPE (most important rule)

@@ -1,6 +1,6 @@
 # easychat-landing-page
 
-Site de marketing e vendas do EasyChat (easychat.ia.br): apresenta a lib, roda o widget como demo ao vivo e vende as **assinaturas** (Starter, Pro e Business, com teste grátis de 7 dias) via Stripe. Projeto gerado originalmente pelo Lovable (`lovable-tagger` no dev). Visão geral e contratos entre repos: [../CLAUDE.md](../CLAUDE.md).
+Site de marketing e vendas do EasyChat (easychat.ia.br): apresenta a lib, roda o widget como demo ao vivo, vende as **assinaturas** (Starter, Pro e Business, com teste grátis de 7 dias) via Stripe e hospeda o **painel do cliente** (`/dashboard`). Projeto gerado originalmente pelo Lovable (`lovable-tagger` no dev). Visão geral e contratos entre repos: [../CLAUDE.md](../CLAUDE.md).
 
 ## Comandos
 
@@ -21,19 +21,19 @@ Lidas só em [src/config/env.ts](src/config/env.ts); nomes em [.env.example](.en
 
 | Variável | Para quê |
 | :--- | :--- |
-| `VITE_BASE_URL` | URL da API (repo `easychat-landing-page-back`): `POST /checkout` e `GET /license` |
-| `VITE_EASYCHAT_LICENSE` | licença do EasyBot (widget de vendas da própria landing) |
-| `VITE_STRIPE_PORTAL_URL` | link do portal do cliente do Stripe; sem ela, os links "Minha assinatura" somem |
+| `VITE_BASE_URL` | URL da API (repo `easychat-landing-page-back`): `POST /checkout`, `GET /license` e o painel do cliente (`/auth/*` e `/account/*`, com cookie) |
+| `VITE_EASYCHAT_LICENSE` | chave pública do EasyBot (widget de vendas da própria landing) |
+| `VITE_STRIPE_PORTAL_URL` | link do portal do cliente do Stripe, no rodapé e no `/success` (no painel, só se a sessão do portal falhar); sem ela, esses links somem |
 
 Tudo com prefixo `VITE_` vai para o bundle público: nunca coloque segredo aqui. O Price do Stripe não sai mais do front: o back resolve por `plan` + `interval` + `currency` (Price ID nas envs do back ou, sem ele, a lookup key).
 
 ## Arquitetura
 
 - [src/App.tsx](src/App.tsx) — providers, rotas, `ScrollToHash` e `MainLayout` (EasyBot no canto). Rotas fora da home são `React.lazy`.
-  - `/`, `/about` e `/contact` ficam dentro do `MainLayout` (com EasyBot); `/success` (retorno do Stripe) e `*` ficam fora.
+  - `/`, `/about` e `/contact` ficam dentro do `MainLayout` (com EasyBot); `/success` (retorno do Stripe), `/dashboard/login` e `/dashboard` (painel do cliente, com casca própria) e `*` ficam fora.
   - `ScrollToHash`: âncoras da home (`/#pricing`) funcionam de qualquer página; sem hash, volta ao topo só quando a página muda.
 - **Catálogo em um lugar só:** [src/config/plans.ts](src/config/plans.ts) alimenta o Pricing, o checkout, o `/success` e os system prompts do EasyBot ([src/config/easybot.ts](src/config/easybot.ts)). Cotas e sites espelham `src/licensing/plans.ts` do back; os valores cobrados vivem no Stripe. O JSON-LD do [index.html](index.html) é sincronizado à mão.
-- Outras configs em `src/config/`: `env.ts`, `links.ts` (docs, npm, contato, WhatsApp, comando de instalação, `CLI_COMMAND` e `CDN_URL`, a tag `<script>` com versão fixa), `cliDemo.ts` (roteiro da animação do CLI; ver "Assistente de instalação" abaixo), `brand.ts` (cor da marca em hex para o widget, que não lê `hsl(var(...))`), `snippets.ts` (código de uso e passos de instalação por framework, compartilhados pelo Playground e pelo `/success`; ver "Widget em qualquer framework" abaixo).
+- Outras configs em `src/config/`: `env.ts`, `links.ts` (docs, npm, contato, WhatsApp, comando de instalação, `CLI_COMMAND`, `CDN_URL`, a tag `<script>` com versão fixa, e `DASHBOARD_URL`, o endereço completo do painel para os prompts do EasyBot), `cliDemo.ts` (roteiro da animação do CLI; ver "Assistente de instalação" abaixo), `brand.ts` (cor da marca em hex para o widget, que não lê `hsl(var(...))`), `snippets.ts` (código de uso e passos de instalação por framework, compartilhados pelo Playground e pelo `/success`; ver "Widget em qualquer framework" abaixo).
 - i18n: dicionários em [src/i18n/en.ts](src/i18n/en.ts) (fonte das chaves) e [src/i18n/pt.ts](src/i18n/pt.ts), expostos por [src/contexts/LanguageContext.tsx](src/contexts/LanguageContext.tsx). Ver `.claude/rules/i18n.md`.
 - [src/contexts/ChatContext.tsx](src/contexts/ChatContext.tsx) — `isPlaygroundVisible` esconde o EasyBot quando o playground (`Playground.tsx`) está na tela; fora dela, quem some é o widget do playground. Esconda um widget sempre com `invisible`, nunca só com opacidade: o launcher da lib tem `pointer-events: auto` e continua clicável transparente (no celular, abria uma folha invisível que travava a página).
 - Seções da home em `src/components/` (Hero, TechStrip, Features, HowItWorks, CliSection, Playground, UseCases, FAQ, FinalCta, Footer); preços e checkout em `src/components/pricing/`.
@@ -76,6 +76,18 @@ A lib 1.6.0 traz o comando `npx @ejunior95/easy-chat@latest init` (`CLI_COMMAND`
 - [src/config/cliDemo.ts](src/config/cliDemo.ts): textos e projetos da animação, copiados de `easy-chat/src/cli/messages.ts` e dos caminhos que o CLI gera. **Mudou um texto, opção ou caminho no CLI, atualize aqui.** São conteúdo do produto, por isso ficam fora do i18n (como os snippets). A versão no cabeçalho é `__EASYCHAT_VERSION__`.
 - `CliShortcut`: o comando antes dos passos manuais, na aba Instalação do Playground e no `/success` (lá com `--key` e a chave comprada, via `cliCommand()` de `snippets.ts`). Não aparece para HTML, que não tem o que instalar.
 - O hero também mostra `CLI_COMMAND` (antes era o `npm i`).
+
+## Painel do cliente (Fase 1 do plano de segurança)
+
+Área logada onde o cliente vê a chave pública, o plano, o uso do mês, as respostas por dia e por origem, troca a chave, edita os sites e ajusta as proteções. A API é a do back (`src/auth/` e `src/account/`); regras de segurança lá, em `.claude/rules/painel-cliente.md`, e aqui em [.claude/rules/painel-cliente.md](.claude/rules/painel-cliente.md). Plano: `../docs/plano-seguranca.md`.
+- **Rotas:** `/dashboard/login` ([src/pages/DashboardLogin.tsx](src/pages/DashboardLogin.tsx)): e-mail da compra → código de 6 dígitos (`InputOTP`), sem senha. O link do e-mail traz `#email=…&code=…`: preenche o código, mas não entra sozinho (um antivírus que abre links não gasta o código), e o fragmento sai do histórico na hora. `/dashboard` ([src/pages/Dashboard.tsx](src/pages/Dashboard.tsx)): sem sessão, vai para o login; com mais de uma licença no e-mail, um seletor escolhe qual ver.
+- **API:** [src/lib/api.ts](src/lib/api.ts) (`apiRequest`, sempre com `credentials: "include"`; toda chamada que muda algo vai com corpo JSON, mesmo vazio, porque o back exige `Content-Type: application/json` contra CSRF; `ApiError` com `status` e `code`) e [src/lib/account.ts](src/lib/account.ts) (tipos e chamadas, iguais aos do back em `src/account/account.service.ts`: mudou lá, mude aqui).
+- **Sessão:** cookie `__Host-ec_session`, HttpOnly, criado e apagado só pela API (o JavaScript nunca vê o token). Um 401 em qualquer chamada leva ao login com `state.expired` (`useAccountError` em `src/components/dashboard/errors.ts`, que também traduz os `code` do back em chaves de i18n). Em produção, `easychat.ia.br` e `api.easychat.ia.br` são o mesmo site e o cookie vai com `SameSite=Lax`. Nos previews da Vercel, o back dev precisa de `SESSION_COOKIE_SAMESITE=none`, e o Safari bloqueia esse cookie: teste os previews no Chrome ou no Firefox.
+- **Componentes** em `src/components/dashboard/`: `DashboardShell` (cabeçalho com e-mail, idioma e sair, sem o EasyBot), `DashboardCard`/`DashboardNotice`, `KeyCard` + `RotateKeyDialog` (troca com 24 h de transição, o padrão, ou na hora), `PlanCard` ("Gerenciar assinatura": sessão do portal do Stripe criada no servidor), `UsageCard` (medidores de sites e localhost), `ActivityCard` (gráfico de 30 dias e a tabela equivalente), `OriginsCard`, `EventsCard`, `SitesCard` (reaproveita o `DomainChipsInput` do checkout) e `ProtectionsCard` (localhost e teto diário por visitante).
+- **Gráficos** (`recharts`, via `ChartContainer` do shadcn): barras empilhadas de no máximo 24 px, ponta de cima arredondada e um vão de 2 px entre os segmentos, legenda com totais, tooltip e um botão que troca o gráfico pela tabela. Cores: `--chart-sites` (#0aa5c0) e `--chart-local` (#9367e9), validadas contra o fundo do card (contraste e daltonismo). O ciano da marca é claro demais para preencher barras no fundo escuro. Os medidores avisam a 80% (`--warning`) e no limite (`--destructive`), sempre com ícone e texto, nunca só pela cor.
+- **Fora dos buscadores:** o [vercel.json](vercel.json) manda `X-Robots-Tag: noindex, nofollow` em `/dashboard*` (vale para robôs que não rodam JavaScript) e o `DashboardShell` troca a meta `robots` enquanto está na tela. O `robots.txt` não bloqueia de propósito: bloqueado, o Google não leria o `noindex` e poderia listar a URL, que tem link em todas as páginas. Fora do `sitemap.xml`.
+- **Links para o painel:** "Minha conta" no cabeçalho, "Painel do cliente" no rodapé, uma seção no `/success`, os e-mails do back (licença, alerta de uso) e os prompts do EasyBot.
+- **Conferir localmente:** contra a API dev, o login precisa de `SESSION_COOKIE_SAMESITE=none` no Railway dev e da origem local no `CORS_ORIGINS` de lá (no Chrome ou no Firefox). Para ver as telas sem API, sirva um build com `VITE_BASE_URL=http://localhost:4173/__api` e responda as chamadas com dados de mentira via CDP (`Fetch.fulfillRequest`), como em `../docs/ambiente-local.md`.
 
 ## Prévia de links e ícones
 

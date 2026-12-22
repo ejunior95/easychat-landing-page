@@ -43,6 +43,11 @@ export default {
           foreground: "hsl(var(--secondary-foreground))",
         },
         violet: "hsl(var(--violet))",
+        warning: "hsl(var(--warning))",
+        chart: {
+          sites: "hsl(var(--chart-sites))",
+          local: "hsl(var(--chart-local))",
+        },
         success: {
           DEFAULT: "hsl(var(--success))",
           foreground: "hsl(var(--success-foreground))",
