@@ -24,8 +24,8 @@ export const isFramework = (value: unknown): value is Framework =>
 /** Import do CSS do widget (só no React): vai uma vez na aplicação (main.tsx ou app/layout.tsx). */
 export const CSS_IMPORT = "import '@ejunior95/easy-chat/dist/style.css';";
 
-/** Chave de exemplo no formato real (`EC-` + 24 caracteres), para os trechos de demonstração. */
-export const LICENSE_PLACEHOLDER = "EC-XXXXXXXXXXXXXXXXXXXXXXXX";
+/** Chave pública de exemplo no formato real (`EC-` + 24 caracteres), para os trechos de demonstração. */
+export const KEY_PLACEHOLDER = "EC-XXXXXXXXXXXXXXXXXXXXXXXX";
 
 const PROXY_EXAMPLE = "https://your-api.com/chat";
 
@@ -44,12 +44,17 @@ const HTML_ATTRIBUTES: Record<OptionKey, string> = {
   primaryColor: "data-primary-color",
 };
 
-/** `licenseKey` sempre; as opções visuais só entram no código quando vierem preenchidas. */
-export type SnippetOptions = Pick<EasyChatConfig, OptionKey> & { licenseKey: string };
+/**
+ * `publicKey` sempre; as opções visuais só entram no código quando vierem preenchidas. O `publicKey`
+ * sai do tipo da lib instalada de propósito: com uma versão anterior à 1.7.0, que não tem a opção, o
+ * build falha, em vez de a landing ensinar um nome que o widget (e a tag do CDN, presa à versão
+ * instalada) ainda não entende.
+ */
+export type SnippetOptions = Pick<EasyChatConfig, OptionKey> & Required<Pick<EasyChatConfig, "publicKey">>;
 
 /** Comentários traduzidos do Playground. Sem eles, o código sai enxuto (passos de instalação). */
 export interface SnippetComments {
-  license: string;
+  key: string;
   proxy: string;
 }
 
@@ -90,8 +95,8 @@ const indent = (lines: string[], spaces: number) => lines.map((line) => `${" ".r
 /** Corpo do objeto `config` (React, Vue e Angular): chave primeiro, depois a aparência. */
 function configLines(options: SnippetOptions, comments?: SnippetComments): string[] {
   const lines: string[] = [];
-  if (comments) lines.push(`// ${comments.license}`);
-  lines.push(`licenseKey: ${jsString(options.licenseKey)},`);
+  if (comments) lines.push(`// ${comments.key}`);
+  lines.push(`publicKey: ${jsString(options.publicKey)},`);
   if (comments) lines.push(`// ${comments.proxy}`, `// api: { proxyUrl: '${PROXY_EXAMPLE}' },`);
   for (const [key, value] of filledOptions(options)) lines.push(`${key}: ${jsString(value)},`);
   lines.push("systemPrompt: '...',");
@@ -157,13 +162,13 @@ export class App {}`;
 function htmlCode(options: SnippetOptions, comments?: SnippetComments): string {
   const attributes = [
     `src="${CDN_URL}"`,
-    `data-license-key="${htmlAttribute(options.licenseKey)}"`,
+    `data-public-key="${htmlAttribute(options.publicKey)}"`,
     ...filledOptions(options).map(([key, value]) => `${HTML_ATTRIBUTES[key]}="${htmlAttribute(value)}"`),
     `data-system-prompt="..."`,
     "async",
   ];
   const notes = comments
-    ? `<!-- ${comments.license} -->\n<!-- ${comments.proxy}\n     data-proxy-url="${PROXY_EXAMPLE}" -->\n`
+    ? `<!-- ${comments.key} -->\n<!-- ${comments.proxy}\n     data-proxy-url="${PROXY_EXAMPLE}" -->\n`
     : "";
   return `${notes}<script\n${indent(attributes, 2)}\n></script>`;
 }
@@ -190,8 +195,8 @@ const INSTALL_PACKAGE: InstallStep = {
 };
 
 /** O caminho mais curto até o widget no ar, com a chave (de exemplo ou a comprada). */
-export function installSteps(framework: Framework, licenseKey: string): InstallStep[] {
-  const options: SnippetOptions = { licenseKey };
+export function installSteps(framework: Framework, publicKey: string): InstallStep[] {
+  const options: SnippetOptions = { publicKey };
   switch (framework) {
     case "react":
       return [
@@ -221,6 +226,6 @@ export function installSteps(framework: Framework, licenseKey: string): InstallS
  * O comando do assistente de instalação (atalho no Playground e no /success). Com a chave comprada,
  * ela já vai no comando (`--key`), e o CLI só pergunta o framework e o idioma.
  */
-export function cliCommand(licenseKey?: string): string {
-  return licenseKey ? `${CLI_COMMAND} --key ${licenseKey}` : CLI_COMMAND;
+export function cliCommand(publicKey?: string): string {
+  return publicKey ? `${CLI_COMMAND} --key ${publicKey}` : CLI_COMMAND;
 }
