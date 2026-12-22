@@ -415,6 +415,8 @@ export const pt: Record<TranslationKey, string> = {
   "dashboard.login.error.code": "Código inválido ou expirado. Confira ou peça outro.",
   "dashboard.login.error.tooManyCodes": "Muitos pedidos de código. Tente de novo daqui a uma hora.",
   "dashboard.login.error.tooManyAttempts": "Muitas tentativas. Tente de novo mais tarde.",
+  "dashboard.login.error.cookie":
+    "Seu navegador não guardou a sessão. Libere os cookies deste site (ou o bloqueio de rastreadores nele) e peça um novo código.",
   "dashboard.error.generic": "Algo deu errado. Tente de novo.",
   "dashboard.error.network": "Sem conexão com o servidor. Confira a internet e tente de novo.",
   "dashboard.error.rateLimit": "Muitas ações em pouco tempo. Aguarde um instante.",
